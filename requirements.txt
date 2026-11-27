@@ -1,0 +1,16 @@
+# Python 3.11 runtime dependencies
+fastapi==0.104.0
+uvicorn==0.24.0
+pydantic==1.10.17
+python-dotenv==1.0.0
+requests==2.31.0
+numpy==1.26.4
+prometheus-client==0.18.0
+chromadb==0.4.24
+sentence-transformers==3.4.1
+langchain-core==0.2.43
+langgraph==0.2.60
+
+# Tests
+pytest==7.4.0
+httpx==0.28.1

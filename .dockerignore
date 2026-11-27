@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+!.env.monitoring.example
+.git
+.pytest_cache
+.venv
+.venv*/
+__pycache__
+*.py[cod]
+outputs
+evaluation/results
+storage
+.storage
+tests

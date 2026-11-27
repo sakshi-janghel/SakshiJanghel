@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>CloudServe Support Review</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #17243b;
+      background: #f3f6fb;
+      font-synthesis: none;
+    }
+
+    * { box-sizing: border-box; }
+
+    body { margin: 0; min-width: 320px; }
+
+    header {
+      padding: 28px max(24px, calc((100% - 1120px) / 2));
+      color: #fff;
+      background: #173b68;
+    }
+
+    header p { margin: 8px 0 0; color: #d7e5f7; }
+    main { max-width: 1120px; margin: 28px auto; padding: 0 24px 48px; }
+
+    .panel, .metric {
+      border: 1px solid #dce4ef;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 2px 8px #18385c0b;
+    }
+
+    .panel { padding: 24px; }
+    h1 { margin: 0; font-size: 1.55rem; }
+    h2 { margin: 0 0 12px; font-size: 1.15rem; }
+    p { line-height: 1.5; }
+    .notice { margin: 0 0 18px; color: #40516a; }
+
+    .upload-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: 12px;
+    }
+
+    label { display: grid; flex: 1 1 320px; gap: 8px; font-weight: 600; }
+    input[type="file"] { max-width: 100%; padding: 10px 0; }
+
+    button {
+      min-height: 42px;
+      padding: 9px 16px;
+      border: 0;
+      border-radius: 8px;
+      color: #fff;
+      background: #1559a6;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    button:hover:not(:disabled) { background: #104983; }
+    button:disabled { cursor: wait; opacity: 0.6; }
+    .secondary { color: #173b68; background: #e8f0fa; }
+    .secondary:hover:not(:disabled) { background: #d8e6f7; }
+    .hint { margin: 12px 0 0; color: #63738a; font-size: 0.9rem; }
+
+    #status { min-height: 24px; margin: 18px 0 0; font-weight: 600; }
+    #status[data-kind="error"] { color: #a3212a; }
+    #status[data-kind="success"] { color: #17613c; }
+    #status[data-kind="info"] { color: #40516a; }
+
+    #results { margin-top: 24px; }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .metric { padding: 18px; }
+    .metric span { display: block; color: #52647e; font-size: 0.9rem; }
+    .metric strong { display: block; margin-top: 8px; font-size: 1.8rem; }
+    .table-wrap { overflow-x: auto; border: 1px solid #dce4ef; border-radius: 10px; }
+    .saved-files { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 14px 0; color: #40516a; }
+    .saved-files a { color: #1559a6; font-weight: 600; overflow-wrap: anywhere; }
+
+    table { width: 100%; border-collapse: collapse; background: #fff; text-align: left; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid #e6ebf2; vertical-align: top; }
+    th { color: #40516a; background: #f7f9fc; font-size: 0.88rem; }
+    tbody tr:last-child td { border-bottom: 0; }
+    td.reason { min-width: 260px; }
+
+    .badge { display: inline-block; padding: 4px 8px; border-radius: 999px; font-size: 0.83rem; font-weight: 650; }
+    .badge.draft { color: #14572f; background: #e3f5e9; }
+    .badge.escalated { color: #7a291c; background: #fff0e8; }
+    .badge.other { color: #42526a; background: #edf1f6; }
+    .table-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 20px 0 12px; }
+    #metrics-panel { margin-top: 24px; }
+    #metrics-interpretation { padding: 14px 16px; border-left: 4px solid #1559a6; background: #f2f7fd; }
+    .metric-group { margin-top: 18px; }
+    .metric-group h3 { margin: 0 0 10px; font-size: 1rem; }
+    .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+    .metric-card { min-width: 0; padding: 14px; border: 1px solid #dce4ef; border-radius: 10px; background: #fff; }
+    .metric-card span { display: block; color: #52647e; font-size: 0.88rem; }
+    .metric-card strong { display: block; margin-top: 7px; overflow-wrap: anywhere; }
+    .metric-card small { display: block; margin-top: 6px; color: #63738a; line-height: 1.4; }
+    td.details-cell { min-width: 230px; }
+    details.ticket-details { max-width: 420px; }
+    details.ticket-details summary { color: #1559a6; cursor: pointer; font-weight: 600; }
+    .detail-content { margin-top: 10px; overflow-wrap: anywhere; }
+    .detail-content pre { max-height: 280px; overflow: auto; padding: 10px; border-radius: 6px; background: #f3f6fb; white-space: pre-wrap; }
+    .detail-content p { margin: 8px 0; }
+    #framework-table { margin-top: 20px; }
+    #framework-table h3 { margin-bottom: 10px; }
+    #framework-table td { min-width: 120px; }
+    #framework-table td:last-child { min-width: 280px; }
+    #technical-appendix { margin-top: 18px; }
+    #technical-appendix summary { color: #1559a6; cursor: pointer; font-weight: 650; }
+
+    @media (max-width: 600px) {
+      header { padding: 24px; }
+      main { margin-top: 18px; padding: 0 14px 32px; }
+      .panel { padding: 18px; }
+      .upload-row button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CloudServe Support Review</h1>
+    <p>Run a ticket batch locally and review simulated responses versus human escalations.</p>
+  </header>
+  <main>
+    <section class="panel" aria-labelledby="upload-title">
+      <h2 id="upload-title">Upload a ticket dataset</h2>
+      <p class="notice">
+        Eligible auto-responses are marked <strong>Sent (simulated)</strong> for this project demonstration.
+        No customer message is transmitted and no ticket resolution is confirmed. Escalations stay in this UI for human review.
+      </p>
+      <form id="upload-form">
+        <div class="upload-row">
+          <label for="ticket-file">
+            Ticket dataset (JSON array)
+            <input id="ticket-file" name="ticket-file" type="file" accept=".json,application/json" required>
+          </label>
+          <button id="run-button" type="submit">Process dataset</button>
+        </div>
+      </form>
+      <p class="hint">Select a JSON file containing an array of ticket objects. Maximum file size: 10 MB.</p>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="results" aria-labelledby="results-title" hidden>
+      <h2 id="results-title">Batch results</h2>
+      <div class="summary" aria-label="Batch summary">
+        <article class="metric"><span>Tickets processed</span><strong id="processed-count">0</strong></article>
+        <article class="metric"><span>Auto-responses marked sent (simulated)</span><strong id="draft-count">0</strong></article>
+        <article class="metric"><span>Escalated for human review</span><strong id="escalated-count">0</strong></article>
+      </div>
+      <div id="saved-files" class="saved-files" aria-live="polite"></div>
+      <section id="metrics-panel" class="panel" aria-labelledby="metrics-title">
+        <h2 id="metrics-title">Metrics and interpretation</h2>
+        <p id="metrics-interpretation"></p>
+        <div id="metrics-content"></div>
+        <section id="framework-table" aria-labelledby="framework-title">
+          <h3 id="framework-title">Evaluation framework results</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Measure</th>
+                  <th scope="col">Baseline</th>
+                  <th scope="col">Target</th>
+                  <th scope="col">Achieved</th>
+                  <th scope="col">Target status</th>
+                  <th scope="col">Confidence</th>
+                  <th scope="col">Notes</th>
+                </tr>
+              </thead>
+              <tbody id="framework-body"></tbody>
+            </table>
+          </div>
+        </section>
+        <details id="technical-appendix">
+          <summary>View per-class precision/recall, confusion matrix, and calibration</summary>
+          <div id="technical-appendix-content"></div>
+        </details>
+      </section>
+      <div class="table-heading">
+        <h2>Decision by ticket</h2>
+        <button id="download-button" class="secondary" type="button">Download results JSON</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Ticket ID</th>
+              <th scope="col">Decision</th>
+              <th scope="col">Intent</th>
+              <th scope="col">Reason</th>
+              <th scope="col">Ticket / response details</th>
+            </tr>
+          </thead>
+          <tbody id="results-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    "use strict";
+
+    const MAX_FILE_BYTES = 10 * 1024 * 1024;
+    const form = document.querySelector("#upload-form");
+    const fileInput = document.querySelector("#ticket-file");
+    const runButton = document.querySelector("#run-button");
+    const status = document.querySelector("#status");
+    const resultsSection = document.querySelector("#results");
+    let downloadPayload = null;
+
+    function showStatus(message, kind) {
+      status.textContent = message;
+      status.dataset.kind = kind;
+    }
+
+    function displayDecision(action) {
+      if (action === "auto_respond") return ["Sent (simulated)", "draft"];
+      if (action === "escalate") return ["Escalated", "escalated"];
+      return [action || "Unknown", "other"];
+    }
+
+    function metricValue(value, percent = false) {
+      if (value === null || value === undefined) return "Unavailable";
+      if (percent && typeof value === "number") return `${(value * 100).toFixed(1)}%`;
+      if (typeof value === "number") return Number.isInteger(value) ? String(value) : value.toFixed(2);
+      return String(value);
+    }
+
+    function appendMetricGroup(container, title, entries) {
+      const section = document.createElement("section");
+      section.className = "metric-group";
+      const heading = document.createElement("h3");
+      heading.textContent = title;
+      const grid = document.createElement("div");
+      grid.className = "metric-grid";
+      for (const [label, value, note] of entries) {
+        const card = document.createElement("article");
+        card.className = "metric-card";
+        const name = document.createElement("span");
+        name.textContent = label;
+        const displayedValue = document.createElement("strong");
+        displayedValue.textContent = value;
+        card.append(name, displayedValue);
+        if (note) {
+          const description = document.createElement("small");
+          description.textContent = note;
+          card.append(description);
+        }
+        grid.append(card);
+      }
+      section.append(heading, grid);
+      container.append(section);
+    }
+
+    function renderMetrics(metrics) {
+      const volume = metrics.volume || {};
+      const business = metrics.business_outcomes || {};
+      const technical = metrics.technical || {};
+      const governance = metrics.governance || {};
+      const latency = technical.latency_ms || {};
+      const interpretation = document.querySelector("#metrics-interpretation");
+      const medianLatency = latency.median === null || latency.median === undefined
+        ? "unavailable"
+        : `${metricValue(latency.median)} ms`;
+      const standardInterpretation = metrics.report_interpretation ||
+        "the figures above should be treated with caution because this run simulates responses and does not observe delivery or ticket outcomes.";
+      interpretation.textContent = `${standardInterpretation} ` +
+        `This batch processed ${metricValue(metrics.tickets_processed)} tickets: ` +
+        `${metricValue(volume.simulated_auto_sends)} were marked sent in simulation and ` +
+        `${metricValue(volume.escalated)} were escalated for local human review. ` +
+        `No customer messages were transmitted. Median workflow processing latency was ${medianLatency}; ` +
+        `this is not arrival-to-first-reply time. Real first-contact resolution and reply time require observed outcomes; ` +
+        `customer satisfaction is a human-scored proxy only when review annotations are supplied.`;
+
+      const content = document.querySelector("#metrics-content");
+      content.replaceChildren();
+      appendMetricGroup(content, "Volume and business outcomes", [
+        ["Tickets processed", metricValue(metrics.tickets_processed)],
+        ["Simulated auto-sends", metricValue(volume.simulated_auto_sends), "Not delivered to customers."],
+        ["Escalated", metricValue(volume.escalated)],
+        ["Blocked by guardrails", metricValue(volume.guardrail_blocked)],
+        ["Decision-log coverage", metricValue(metrics.decision_log_coverage, true)],
+        ["Escalation rate", metricValue(business.escalation_rate, true)],
+        ["First-contact resolution", metricValue(business.first_contact_resolution?.value), business.first_contact_resolution?.reason],
+        ["Actual first-reply time", metricValue(business.first_reply_time_minutes?.mean), business.first_reply_time_minutes?.reason],
+        ["Customer satisfaction", metricValue(business.customer_satisfaction_proxy?.value), business.customer_satisfaction_proxy?.reason],
+      ]);
+      appendMetricGroup(content, "Technical quality", [
+        ["Intent accuracy", metricValue(technical.intent?.accuracy, true)],
+        ["Route agreement", metricValue(technical.route_accuracy_vs_expected_labels, true), "Agreement with supplied expected-route labels."],
+        ["Expected-document hit rate", metricValue(technical.expected_document_retrieval_rate, true)],
+        ["Retrieval/answerability agreement", metricValue(technical.retrieval_answerability_agreement, true)],
+        ["Citation ID accuracy", metricValue(technical.citation_id_accuracy, true), "ID matching does not verify semantic support."],
+        ["Mean processing latency", `${metricValue(latency.mean)} ms`],
+        ["Median processing latency", `${metricValue(latency.median)} ms`],
+        ["95th-percentile processing latency", `${metricValue(latency.p95)} ms`],
+        ["Processing error rate", metricValue(technical.error_rate, true)],
+      ]);
+      const activations = governance.guardrail_activations_by_type || {};
+      appendMetricGroup(content, "Governance", [
+        ["Private-data detections in drafts", metricValue(governance.private_data_detections_in_drafts)],
+        ["Guardrail activations by type", Object.keys(activations).length ? JSON.stringify(activations) : "None recorded"],
+        ["Auto-responses on unanswerable labels", metricValue(governance.auto_response_on_unanswerable_label_count)],
+      ]);
+      const frameworkBody = document.querySelector("#framework-body");
+      frameworkBody.replaceChildren();
+      for (const item of metrics.evaluation_framework_results || []) {
+        const row = document.createElement("tr");
+        const percentMeasures = new Set([
+          "First contact resolution",
+          "Escalation rate",
+          "Classification precision (macro)",
+          "Hallucination rate",
+          "Semantic citation accuracy",
+        ]);
+        const values = [
+          item.measure,
+          item.baseline,
+          item.target,
+          percentMeasures.has(item.measure) && typeof item.achieved === "number"
+            ? metricValue(item.achieved, true)
+            : metricValue(item.achieved),
+          item.target_status,
+          item.confidence_in_figure,
+          item.notes,
+        ];
+        for (const value of values) {
+          const cell = document.createElement("td");
+          cell.textContent = value === null || value === undefined ? "Unavailable" : String(value);
+          row.append(cell);
+        }
+        frameworkBody.append(row);
+      }
+      const appendix = document.querySelector("#technical-appendix-content");
+      appendix.replaceChildren();
+      const intent = technical.intent || {};
+      const classNames = Object.keys(intent.per_class || {});
+      if (classNames.length) {
+        const title = document.createElement("h4");
+        title.textContent = "Intent classification by class";
+        const table = document.createElement("table");
+        table.innerHTML = "<thead><tr><th>Class</th><th>Precision</th><th>Recall</th><th>Support</th></tr></thead>";
+        const rows = document.createElement("tbody");
+        for (const className of classNames) {
+          const item = intent.per_class[className];
+          const row = document.createElement("tr");
+          for (const value of [
+            className,
+            metricValue(item.precision, true),
+            metricValue(item.recall, true),
+            metricValue(item.support),
+          ]) {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.append(cell);
+          }
+          rows.append(row);
+        }
+        table.append(rows);
+        appendix.append(title, table);
+      }
+      const matrix = intent.confusion_matrix;
+      if (matrix && Array.isArray(matrix.labels)) {
+        const title = document.createElement("h4");
+        title.textContent = "Confusion matrix (rows: actual, columns: predicted)";
+        const table = document.createElement("table");
+        const header = document.createElement("tr");
+        for (const label of ["Actual / Predicted", ...matrix.labels]) {
+          const cell = document.createElement("th");
+          cell.textContent = label;
+          header.append(cell);
+        }
+        const head = document.createElement("thead");
+        head.append(header);
+        const rows = document.createElement("tbody");
+        for (const actual of matrix.labels) {
+          const row = document.createElement("tr");
+          const name = document.createElement("th");
+          name.textContent = actual;
+          row.append(name);
+          for (const predicted of matrix.labels) {
+            const cell = document.createElement("td");
+            cell.textContent = metricValue(matrix.rows_actual_columns_predicted?.[actual]?.[predicted] || 0);
+            row.append(cell);
+          }
+          rows.append(row);
+        }
+        table.append(head, rows);
+        appendix.append(title, table);
+      }
+      if (Array.isArray(governance.confidence_calibration)) {
+        const title = document.createElement("h4");
+        title.textContent = "Confidence calibration bands";
+        const table = document.createElement("table");
+        table.innerHTML = "<thead><tr><th>Band</th><th>Tickets</th><th>Mean confidence</th><th>Observed accuracy</th><th>Accuracy minus confidence</th><th>Within 5 pp</th></tr></thead>";
+        const rows = document.createElement("tbody");
+        for (const band of governance.confidence_calibration) {
+          const row = document.createElement("tr");
+          for (const value of [
+            band.band,
+            metricValue(band.n),
+            metricValue(band.mean_confidence, true),
+            metricValue(band.accuracy, true),
+            metricValue(band.accuracy_minus_confidence, true),
+            band.within_five_percentage_points ? "Yes" : "No",
+          ]) {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.append(cell);
+          }
+          rows.append(row);
+        }
+        table.append(rows);
+        appendix.append(title, table);
+      }
+    }
+
+    function appendDetailBlock(container, title, value) {
+      const heading = document.createElement("strong");
+      heading.textContent = title;
+      const content = document.createElement("pre");
+      content.textContent = typeof value === "string" ? value : JSON.stringify(value, null, 2);
+      container.append(heading, content);
+    }
+
+    function createTicketDetails(result) {
+      const details = document.createElement("details");
+      details.className = "ticket-details";
+      const summary = document.createElement("summary");
+      const content = document.createElement("div");
+      content.className = "detail-content";
+      if (result.action === "escalate") {
+        summary.textContent = "View ticket history";
+        const context = result.ticket_context || {};
+        appendDetailBlock(content, "Subject", context.subject || "(none)");
+        appendDetailBlock(content, "Original ticket", context.body || "(none)");
+        if (context.received_at) appendDetailBlock(content, "Received at", context.received_at);
+        if (context.history !== null && context.history !== undefined) {
+          appendDetailBlock(content, "Provided history", context.history);
+        } else {
+          appendDetailBlock(content, "Provided history", "No history data was supplied.");
+        }
+        appendDetailBlock(content, "Internal handoff", result.handoff_summary || "No handoff summary was returned.");
+      } else if (result.action === "auto_respond") {
+        summary.textContent = "View simulated response";
+        appendDetailBlock(content, "Response (not transmitted)", result.answer || "(no response text)");
+        appendDetailBlock(content, "Citations", result.citations || []);
+      } else {
+        summary.textContent = "View details";
+        appendDetailBlock(content, "Result", result);
+      }
+      details.append(summary, content);
+      return details;
+    }
+
+    function renderResults(payload) {
+      const results = payload.results;
+      const outputFiles = payload.output_files;
+      if (!outputFiles || typeof outputFiles.results !== "string" || typeof outputFiles.metrics !== "string") {
+        throw new Error("The server did not report saved evaluation output files.");
+      }
+      const draftCount = results.filter((item) => item.action === "auto_respond").length;
+      const escalatedCount = results.filter((item) => item.action === "escalate").length;
+
+      document.querySelector("#processed-count").textContent = String(results.length);
+      document.querySelector("#draft-count").textContent = String(draftCount);
+      document.querySelector("#escalated-count").textContent = String(escalatedCount);
+      renderMetrics(payload.metrics || {});
+
+      const body = document.querySelector("#results-body");
+      body.replaceChildren();
+      for (const result of results) {
+        const row = document.createElement("tr");
+        const ticketId = document.createElement("td");
+        const decision = document.createElement("td");
+        const intent = document.createElement("td");
+        const reason = document.createElement("td");
+        const detailCell = document.createElement("td");
+        const badge = document.createElement("span");
+        const [decisionText, badgeClass] = displayDecision(result.action);
+
+        ticketId.textContent = result.ticket_id || "Unknown";
+        badge.className = `badge ${badgeClass}`;
+        badge.textContent = decisionText;
+        decision.append(badge);
+        intent.textContent = result.intent || "Unknown";
+        reason.className = "reason";
+        reason.textContent = result.reason || "";
+        detailCell.className = "details-cell";
+        detailCell.append(createTicketDetails(result));
+        row.append(ticketId, decision, intent, reason, detailCell);
+        body.append(row);
+      }
+
+      downloadPayload = {
+        processed_count: results.length,
+        draft_count: draftCount,
+        simulated_sent_count: draftCount,
+        escalated_count: escalatedCount,
+        metrics: payload.metrics,
+        results,
+      };
+      const savedFiles = document.querySelector("#saved-files");
+      savedFiles.replaceChildren();
+      const label = document.createElement("span");
+      label.textContent = "Saved to the configured output folder:";
+      savedFiles.append(label);
+      for (const [kind, filename] of Object.entries(outputFiles)) {
+        const link = document.createElement("a");
+        link.href = `/v1/evaluations/${encodeURIComponent(filename)}`;
+        link.textContent = `${kind === "results" ? "Results" : "Metrics"}: ${filename}`;
+        savedFiles.append(link);
+      }
+      resultsSection.hidden = false;
+      resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const file = fileInput.files[0];
+      if (!file) {
+        showStatus("Choose a JSON dataset first.", "error");
+        return;
+      }
+      if (file.size > MAX_FILE_BYTES) {
+        showStatus("The selected file is over the 10 MB limit.", "error");
+        return;
+      }
+
+      let tickets;
+      try {
+        const text = (await file.text()).replace(/^\uFEFF/, "");
+        tickets = JSON.parse(text);
+      } catch {
+        showStatus("Could not read the file as valid JSON.", "error");
+        return;
+      }
+      if (!Array.isArray(tickets) || tickets.some((ticket) => !ticket || typeof ticket !== "object" || Array.isArray(ticket))) {
+        showStatus("The file must contain a JSON array of ticket objects.", "error");
+        return;
+      }
+
+      runButton.disabled = true;
+      resultsSection.hidden = true;
+      showStatus(`Processing ${tickets.length} tickets. Please wait…`, "info");
+      try {
+        const response = await fetch("/v1/tickets/batch", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ tickets, source_filename: file.name }),
+        });
+        const payload = await response.json();
+        if (!response.ok) {
+          const detail = typeof payload.detail === "string" ? payload.detail : `Request failed (${response.status}).`;
+          throw new Error(detail);
+        }
+        if (!payload || !Array.isArray(payload.results)) {
+          throw new Error("The server returned an invalid batch result.");
+        }
+        renderResults(payload);
+        showStatus("Batch complete. Auto-responses are marked sent in simulation only; escalations remain local for human review. Results and metrics were saved.", "success");
+      } catch (error) {
+        showStatus(error instanceof Error ? error.message : "The batch could not be processed.", "error");
+      } finally {
+        runButton.disabled = false;
+      }
+    });
+
+    document.querySelector("#download-button").addEventListener("click", () => {
+      if (!downloadPayload) return;
+      const blob = new Blob([JSON.stringify(downloadPayload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "cloudserve-batch-results.json";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+  </script>
+</body>
+</html>
