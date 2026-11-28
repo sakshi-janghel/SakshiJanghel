@@ -111,8 +111,6 @@ Run these commands from the `SakshiJanghel` project folder. Use the virtual envi
 python -c "import sentence_transformers; print(sentence_transformers.__version__)"
 ```
 
-If `python -m evaluation.harness` reports `No module named evaluation`, change into the project folder. If it reports a missing dependency such as `langchain_core`, activate the project virtual environment or run `.\.venv\Scripts\python.exe` explicitly. Check `.\.venv\Scripts\python.exe --version` for Python 3.11.
-
 The model provider is optional. To use it, add your own key to `.env`; never commit `.env`. The checked-in `.env.example` contains only a placeholder.
 The local embedding model is downloaded on first use if it is not cached; subsequent runs embed and search locally.
 
@@ -126,13 +124,38 @@ Use the development set to assess implementation changes and tune policy. Do not
 
 The metrics JSON now includes the PDF's baseline/target/achieved/target-status/confidence/notes table, per-class intent precision and recall, confusion matrix, confidence calibration bands, escalation and historical repeat-contact rates, decision-log coverage, processing latency p95, and a pattern scan of generated response text. Real first-contact resolution, arrival-to-confirmed-reply time, availability, and cross-group resolution variation require actual outcomes and confirmed delivery timestamps. Simulated responses do not count as customer replies or ticket closures.
 
-### Optional: verified outcomes
+### Add verified delivery and resolution outcomes
 
-The development and validation evaluations do not require an outcomes file. This POC does not deliver messages or observe closures, so leave actual FCR and reply-time metrics unavailable. The optional `evaluation.outcomes` importer is only for independently observed delivery and resolution outcomes attributable to the exact evaluated run; it checks IDs and hashes but cannot verify that supplied outcomes are true. Do not use simulated drafts or historical outcomes as evidence of this run's delivery or resolution.
+The harness records hashes of the input and results in its metrics file. Once actual outcomes for **that same run** are available, prepare a separate JSON file like this (the values below are illustrative, not measured outcomes):
 
-### Optional: human-scored quality
+```json
+{
+  "run_id": "<run_id from the original metrics file>",
+  "results_sha256": "<run_metadata.results_sha256 from the original metrics file>",
+  "outcomes": [
+    {
+      "ticket_id": "TICKET-1",
+      "closed": true,
+      "escalated": false,
+      "resolved_on_first_contact": true,
+      "delivery_confirmed": true,
+      "replied_at": "2026-01-01T10:02:00Z"
+    }
+  ]
+}
+```
 
-For human-scored quality, create a JSON file with a rubric and two independent assessments per reviewed response, then pass it using `--reviews`. The following is an illustrative format, not a required input for the harness:
+Use the exact original tickets, results, and metrics files, and write to a **new** metrics file:
+
+```powershell
+python -m evaluation.outcomes --input evaluation\datasets\development_tickets.json --results evaluation\results\development_results.json --metrics evaluation\results\development_results.metrics.json --outcomes verified_outcomes.json --output evaluation\results\development_with_outcomes.metrics.json
+```
+
+Each record must have a unique matching ticket ID. `closed`, `escalated` (human escalation), and `resolved_on_first_contact` are independently observed booleans, not routing predictions. Agent FCR counts tickets resolved on first contact and closed without human escalation, divided by all tickets; all three outcomes are required for every ticket. Tier variation requires complete outcomes and known tiers in at least two groups. For reply time, `delivery_confirmed` must mean a real first customer reply was delivered, and `replied_at` and the input's `received_at` must be ISO timestamps with timezones. The first reply can be human or automated. Missing evidence can be omitted; partial reply samples are labelled and cannot establish that the overall target was met.
+
+The importer checks IDs and hashes but cannot verify the truth or provenance of supplied outcomes. Only use outcomes attributable to the actual evaluated decisions and delivery; do not attach unrelated historical outcomes to simulated drafts. Existing metrics created before hashes were recorded cannot be matched reliably and require a new evaluation run. The importer does not rerun routing, modify the original files, or establish that a simulated response was delivered.
+
+For human-scored quality, create a JSON file with a rubric and two independent assessments per reviewed response, then pass it using `--reviews`. For example:
 
 ```json
 {
@@ -166,7 +189,7 @@ The review packets can instead place an `assessment` object directly inside each
 
 ### Run the validation evaluation
 
-This command overwrites the named validation outputs. The supplied validation set has already been used; do not treat another run as a pristine held-out test. Do not tune against it, and confirm the assessor's instructions before using it again. Continue troubleshooting with the development set and a new output filename.
+This command overwrites the named validation outputs. Use it only for the final validation run after implementation is frozen; continue testing with the development set.
 
 ```powershell
 python -m evaluation.harness --input evaluation/datasets/validation_tickets.json --output evaluation/results/validation_results.json --evaluation-set validation
@@ -197,53 +220,21 @@ API endpoints:
 
 The API returns a response marked as a simulated send or a local human handoff. **No customer messages are transmitted.** For escalations, select **View ticket history** to see the original ticket, supplied history, and handoff. The current datasets' `history` field contains aggregate historical outcomes rather than a conversation transcript.
 
-The batch page also displays the generated framework table and a plain-language interpretation. Per-ticket processing latency ends before decision logging; it is not ticket-arrival-to-first-reply time. Actual first-contact resolution remains unavailable without observed ticket closure and escalation outcomes. Customer satisfaction is only a human-scored proxy when a review file with a stated rubric is supplied. Simulated-send counts must not be reported as actual customer deliveries.
-
-After a batch finishes, open **Metrics and interpretation** and **Evaluation framework results** on the page. The saved metrics file is also available through the link displayed by the page. For a command-line run, open the `.metrics.json` file alongside the results file. The raw JSON stores rates as fractions, so `0.442` means 44.2%. Missing outcome or review evidence is reported as unavailable; it is not a processing error.
-
-To display the existing two-person review with the matching development batch, expand **Use existing independent reviews** and select these files before processing:
-
-- Dataset: `evaluation\datasets\development_tickets.json`
-- Original reviewed results: `evaluation\results\development_routing_20261128.json`
-- Reviewers: `evaluation\results\human_review_routing_20261128_reviewer_1.json` and `human_review_routing_20261128_reviewer_2.json`
-
-The application verifies the dataset, documentation and original-results hashes, the recorded random sample, both reviewer IDs, the full batch's ticket IDs and routes, and the 50 reviewed draft texts and citations. If any check fails, the batch is still saved but the page states that review evidence was not applied. With matching results, the **human review score** is the reviewers' average out of 5, not a live customer survey. The separate **illustrative automated-resolution scenario** multiplies the draft share by the share of sampled drafts both reviewers marked route-appropriate and citation-supported. For the existing evidence this is `(279/500) × (48/50) = 53.57%`; it assumes each passing draft resolved the issue without follow-up. Neither review check establishes resolution, so actual FCR remains unavailable and the scenario is not an FCR target pass. The saved batch metrics retain the review results, scenario, hashes, sample counts, and limitations.
+The batch page also displays the generated framework table and a plain-language interpretation. Processing latency measures the system's run time only; it is not ticket-arrival-to-first-reply time. Actual first-contact resolution remains unavailable without observed ticket closure and escalation outcomes. Customer satisfaction is only a human-scored proxy when a review file with a stated rubric is supplied. Simulated-send counts must not be reported as actual customer deliveries.
 
 ### Start local Prometheus and Grafana
 
-Docker Desktop is required for this optional local stack. Grafana and Prometheus are started as containers by Compose; they do not need separate installations.
-
-On Windows, if WSL is not already installed, open PowerShell as Administrator and run:
+Docker Desktop is required for this optional local stack. Compose builds and starts the API, Prometheus, and Grafana; stop any separately running API first. In PowerShell:
 
 ```powershell
-wsl --install
-```
-
-Restart Windows if prompted and complete the WSL setup. Install Docker Desktop with Windows Package Manager:
-
-```powershell
-winget install --id Docker.DockerDesktop --exact
-```
-
-If `winget` is unavailable, download Docker Desktop using the [official Windows installation guide](https://docs.docker.com/desktop/setup/install/windows-install/). Check its WSL, virtualization, Windows, and hardware requirements. Start Docker Desktop from the Start menu, wait until it is running, and open a new PowerShell terminal. Check that the Docker server is running:
-
-```powershell
-docker version
-docker compose version
-```
-
-`docker version` should show both Client and Server. Compose builds and starts the API, Prometheus, and Grafana; stop any separately running API first (for example, press Ctrl+C in its terminal) to free port 8000. From the project folder:
-
-```powershell
-if (-not (Test-Path .env.monitoring)) { Copy-Item .env.monitoring.example .env.monitoring }
+Copy-Item .env.monitoring.example .env.monitoring
 notepad .env.monitoring
 ```
 
-Set `GRAFANA_ADMIN_PASSWORD` to a unique local password and save the file. The command above does not overwrite an existing configuration. `OPENROUTER_API_KEY` is optional; without it, the API uses its local fallback. Then start and check the services:
+Replace the placeholder with a unique local Grafana password and save the file. `OPENROUTER_API_KEY` is optional; without it, the API uses its local fallback. Then start the services:
 
 ```powershell
 docker compose --env-file .env.monitoring up --build -d
-docker compose --env-file .env.monitoring ps
 ```
 
 On first startup, the API may take time to download the local embedding model. Open the provisioned dashboard at `http://localhost:3000` (user `admin`, password from `.env.monitoring`). Prometheus is available at `http://localhost:9090`; check **Status → Targets** and confirm `cloudserve-api` is `UP`. The API is available at `http://localhost:8000`, and its Prometheus endpoint is `http://localhost:8000/metrics`. After processing tickets through the API, the dashboard displays drafts, handoffs, processing latency, and guardrail blocks. Stop the local stack with:
@@ -253,12 +244,6 @@ docker compose --env-file .env.monitoring down
 ```
 
 The dashboard reports workflow decisions, handoffs, processing latency, and guardrail blocks. `auto_respond` is marked sent only in the local simulation; no reply is delivered and no ticket resolution is established. Prometheus/Grafana do not measure weekly business intake, first-reply time, first-contact resolution, customer satisfaction, or staff attrition: those require live ticketing timestamps/outcomes, customer survey responses, and workforce data respectively. Dataset size and simulated-send rate are not substitutes for those outcomes.
-
-Without Docker, start the API as described above and open `http://127.0.0.1:8000/metrics` for its raw operational metrics; Grafana is not available through that endpoint. Process tickets through that running API to populate its counters.
-
-If the dashboard has no data, first check `docker compose --env-file .env.monitoring ps` and the Prometheus target. Wait for at least two 15-second scrapes, process tickets through the Compose API at `http://localhost:8000`, and wait for the next scrape and dashboard refresh. Some panels use rates over recent minutes, so they can be empty or return to zero when there is no recent activity; a guardrail series appears only after that guardrail blocks a ticket. Running the command-line evaluation in a separate Python process does not populate the API's in-memory Prometheus counters.
-
-The Compose API stores its evaluation files in the Docker `evaluation_results` volume, not in the host project's `evaluation\results` folder. Use the batch page's links to download them, or copy a named file with `docker compose --env-file .env.monitoring cp api:/app/evaluation/results/<filename> .\`. The host-run API and harness instead write to the local `evaluation\results` folder by default. Keep results and decision logs private when they contain ticket information.
 
 ### Run the tests
 
