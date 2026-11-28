@@ -1,8 +1,8 @@
 """Grounded answer generation with a safe extractive fallback."""
 from pathlib import Path
-import re
 from typing import Any
 
+from src.grounding import extractive_draft
 from src.guardrails import scrub_for_log
 from src.model_client import ModelClient, ProviderError
 
@@ -20,41 +20,14 @@ def _warm_opening(answer: str) -> str:
     return "Thanks for reaching out. I'm sorry you're running into this. " + answer
 
 
-def _resolution_text(source: dict[str, Any]) -> str | None:
-    text = " ".join(str(source.get("text", "")).split())
-    match = re.search(r"(?:^|\s)##\s+Resolution\b[:\s]*(.*?)(?=\s##\s|\Z)", text, re.I)
-    if match and match.group(1).strip():
-        return match.group(1).strip()[:700].rstrip()
-    return None
-
-
-def _notes_text(source: dict[str, Any]) -> str | None:
-    text = " ".join(str(source.get("text", "")).split())
-    sections = re.findall(r"(?:^|\s)##\s+Notes\b[:\s]*(.*?)(?=\s##\s|\Z)", text, re.I)
-    notes = " ".join(section.strip() for section in sections if section.strip())
-    return notes or None
-
-
 def _extractive(ticket: dict[str, Any], passages: list[dict[str, Any]]) -> dict[str, Any]:
     if not passages:
         return {"answer": "", "citations": [], "method": "no_source"}
-    source_and_excerpt = next(
-        ((passage, excerpt) for passage in passages if (excerpt := _resolution_text(passage))),
-        None,
-    )
-    if source_and_excerpt is None:
-        return {"answer": "", "citations": [], "method": "no_resolution_guidance"}
-    source, excerpt = source_and_excerpt
-    notes = _notes_text(source)
-    note_text = f"Note: {notes} " if notes else ""
-    answer = (
-        f"Thanks for reaching out. I'm sorry you're running into this. "
-        f"Based on our approved guidance, please try these steps: {excerpt} "
-        f"{note_text}"
-        f"If the issue continues, please share what you observed so the support team can review it. "
-        f"This is an automated draft for review. (Source: {source['doc_id']})."
-    )
-    return {"answer": answer, "citations": [source["doc_id"]], "method": "extractive_fallback"}
+    for passage in passages:
+        draft = extractive_draft(passage)
+        if draft:
+            return draft
+    return {"answer": "", "citations": [], "method": "no_resolution_guidance"}
 
 
 def generate_answer(ticket: dict[str, Any], passages: list[dict[str, Any]], client: ModelClient | None = None) -> dict[str, Any]:

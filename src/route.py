@@ -1,4 +1,5 @@
 """Pure routing policy: same classification/context always yields the same action."""
+import math
 import re
 from typing import Any
 
@@ -16,7 +17,15 @@ BILLING_RISK = re.compile(
     re.I,
 )
 DATA_RISK = re.compile(r"\b(data residency|data location|where (?:is|are) .* stored|data region)\b", re.I)
-FEATURE_RISK = re.compile(r"\b(feature request|roadmap|when will you support|could you add|please add)\b", re.I)
+FEATURE_RISK = re.compile(
+    r"\b(feature request|roadmap|when will you support|could you add|please add|"
+    r"would be (?:very |really )?(?:useful|helpful|great|nice) to|"
+    r"(?:wish|hope) (?:we|you|i) could)\b", re.I
+)
+NOVEL_RISK = re.compile(
+    r"\b(?:never[- ]before[- ]seen|never (?:seen|encountered)|"
+    r"first time (?:we|i)(?:'ve| have) (?:seen|encountered)|novel incident)\b", re.I
+)
 SECURITY_RISK = re.compile(
     r"\b(public repositor\w*|exposed key|key.*(?:leaked|exposed)|credentials?.*exposed|"
     r"data breach|suspicious login|unrecognised address|unrecognized address|"
@@ -80,6 +89,8 @@ def requires_human(ticket: dict[str, Any], classification: dict[str, Any]) -> tu
         return True, "data-location question requires human review"
     if FEATURE_RISK.search(text):
         return True, "feature or roadmap request requires human review"
+    if NOVEL_RISK.search(text):
+        return True, "novel incident requires human review"
     if classification.get("must_escalate"):
         return True, "classifier marked the ticket for human review"
     return False, "no mandatory human-review rule matched"
@@ -93,7 +104,14 @@ def decide_route(ticket: dict[str, Any], classification: dict[str, Any], passage
     required, reason = requires_human(ticket, classification)
     if required:
         return {"action": "escalate", "reason": reason}
-    if float(classification.get("confidence", 0)) < threshold:
+    confidence = classification.get("confidence")
+    if (isinstance(confidence, bool) or not isinstance(confidence, (int, float))
+            or not math.isfinite(confidence) or not 0 <= confidence <= 1):
+        return {"action": "escalate", "reason": "confidence is missing or invalid"}
+    if (isinstance(threshold, bool) or not isinstance(threshold, (int, float))
+            or not math.isfinite(threshold) or not 0 <= threshold <= 1):
+        return {"action": "escalate", "reason": "configured confidence threshold is invalid"}
+    if confidence < threshold:
         return {"action": "escalate", "reason": "confidence is below configured threshold"}
     intent = classification.get("intent", "unclear_request")
     accepted_doc_ids = INTENT_SOURCE_DOCS.get(intent, set())

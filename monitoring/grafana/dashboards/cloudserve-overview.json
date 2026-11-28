@@ -70,7 +70,7 @@
         "type": "prometheus",
         "uid": "cloudserve-prometheus"
       },
-      "description": "End-to-end pipeline latency, including classification, retrieval, generation/fallback, guardrails, and decision logging.",
+      "description": "Workflow processing latency through result construction, excluding decision logging and customer reply time.",
       "fieldConfig": {
         "defaults": {
           "color": {

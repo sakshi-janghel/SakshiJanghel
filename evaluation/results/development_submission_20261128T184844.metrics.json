@@ -1,0 +1,1119 @@
+{
+  "run_id": "692c6095-f698-4cc5-8587-a0a6ad748cbe",
+  "tickets_processed": 500,
+  "decision_log_records": 500,
+  "decision_log_coverage": 1.0,
+  "decision_log_complete": true,
+  "business_outcomes": {
+    "auto_response_drafts": 279,
+    "simulated_auto_sends": 279,
+    "simulated_auto_send_rate": 0.558,
+    "automated_response_rate_proxy": 0.558,
+    "escalation_rate": 0.442,
+    "first_contact_resolution": {
+      "value": null,
+      "status": "unavailable",
+      "reason": "Requires observed closure, first-contact resolution and human-escalation outcomes for every ticket; simulated sends are not closures.",
+      "observed_outcomes": 0,
+      "required_outcomes": 500
+    },
+    "historical_first_contact_resolution_rate": {
+      "value": 0.438,
+      "observed": 500,
+      "status": "measured_historical_baseline",
+      "reason": "Historical ticket labels; not an outcome of this system run."
+    },
+    "first_contact_resolution_baseline": {
+      "client": "42% stated baseline",
+      "development_sample": 0.438,
+      "system_outcome": null
+    },
+    "first_reply_time_minutes": {
+      "mean": null,
+      "median": null,
+      "p95": null,
+      "status": "unavailable",
+      "observed_replies": 0,
+      "reason": "Requires a confirmed customer delivery timestamp and ticket arrival timestamp; simulated response timestamps do not count."
+    },
+    "customer_satisfaction_proxy": {
+      "value": null,
+      "scale": "1-5",
+      "reviewed_responses": 0,
+      "status": "unavailable"
+    },
+    "repeat_contact_rate_historical": {
+      "value": 0.216,
+      "observed": 500,
+      "status": "measured_historical_baseline",
+      "reason": "Historical ticket labels; not an outcome of this system run."
+    },
+    "repeat_contact_rate_post_system": {
+      "value": null,
+      "status": "unavailable",
+      "reason": "A post-system follow-up window and same-customer/same-issue outcome data are required."
+    }
+  },
+  "volume": {
+    "tickets_processed": 500,
+    "auto_response_drafts": 279,
+    "simulated_auto_sends": 279,
+    "escalated": 221,
+    "guardrail_blocked": 0,
+    "guardrail_blocked_is_subset_of_escalations": true,
+    "automatically_answered": {
+      "value": null,
+      "status": "unavailable",
+      "reason": "The local UI marks eligible responses as sent in simulation; no customer messages are delivered."
+    }
+  },
+  "technical": {
+    "intent": {
+      "n_labelled": 500,
+      "accuracy": 0.886,
+      "macro_precision": 0.9284,
+      "macro_recall": 0.8741,
+      "per_class": {
+        "account_access": {
+          "precision": 1.0,
+          "recall": 0.7273,
+          "support": 22
+        },
+        "api_key_issue": {
+          "precision": 1.0,
+          "recall": 0.6111,
+          "support": 18
+        },
+        "api_usage_question": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 24
+        },
+        "authentication_failure": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "support": 20
+        },
+        "billing_query": {
+          "precision": 0.8889,
+          "recall": 1.0,
+          "support": 24
+        },
+        "compliance_request": {
+          "precision": 1.0,
+          "recall": 0.9231,
+          "support": 26
+        },
+        "configuration_help": {
+          "precision": 0.9091,
+          "recall": 0.5882,
+          "support": 17
+        },
+        "data_export": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 29
+        },
+        "data_residency": {
+          "precision": 1.0,
+          "recall": 0.7586,
+          "support": 29
+        },
+        "database_issue": {
+          "precision": 1.0,
+          "recall": 0.9615,
+          "support": 26
+        },
+        "deployment_failure": {
+          "precision": 0.7941,
+          "recall": 1.0,
+          "support": 27
+        },
+        "feature_request": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "support": 20
+        },
+        "integration_help": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 21
+        },
+        "onboarding": {
+          "precision": 1.0,
+          "recall": 0.7727,
+          "support": 22
+        },
+        "performance_degradation": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 23
+        },
+        "quota_or_overage": {
+          "precision": 0.8333,
+          "recall": 0.8696,
+          "support": 23
+        },
+        "rate_limit": {
+          "precision": 1.0,
+          "recall": 0.8462,
+          "support": 13
+        },
+        "rollback_request": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 28
+        },
+        "security_incident": {
+          "precision": 0.65,
+          "recall": 1.0,
+          "support": 26
+        },
+        "sso_configuration": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 26
+        },
+        "unclear_request": {
+          "precision": 0.3488,
+          "recall": 1.0,
+          "support": 15
+        },
+        "webhook_issue": {
+          "precision": 1.0,
+          "recall": 0.5714,
+          "support": 21
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "account_access",
+          "api_key_issue",
+          "api_usage_question",
+          "authentication_failure",
+          "billing_query",
+          "compliance_request",
+          "configuration_help",
+          "data_export",
+          "data_residency",
+          "database_issue",
+          "deployment_failure",
+          "feature_request",
+          "integration_help",
+          "onboarding",
+          "performance_degradation",
+          "quota_or_overage",
+          "rate_limit",
+          "rollback_request",
+          "security_incident",
+          "sso_configuration",
+          "unclear_request",
+          "webhook_issue"
+        ],
+        "rows_actual_columns_predicted": {
+          "account_access": {
+            "account_access": 16,
+            "api_key_issue": 0,
+            "api_usage_question": 0,
+            "authentication_failure": 0,
+            "billing_query": 0,
+            "compliance_request": 0,
+            "configuration_help": 0,
+            "data_export": 0,
+            "data_residency": 0,
+            "database_issue": 0,
+            "deployment_failure": 0,
+            "feature_request": 0,
+            "integration_help": 0,
+            "onboarding": 0,
+            "performance_degradation": 0,
+            "quota_or_overage": 0,
+            "rate_limit": 0,
+            "rollback_request": 0,
+            "security_incident": 0,
+            "sso_configuration": 0,
+            "unclear_request": 6,
+            "webhook_issue": 0
+          },
+          "api_key_issue": {
+            "account_access": 0,
+            "api_key_issue": 11,
+            "api_usage_question": 0,
+            "authentication_failure": 0,
+            "billing_query": 0,
+            "compliance_request": 0,
+            "configuration_help": 0,
+            "data_export": 0,
+            "data_residency": 0,
+            "database_issue": 0,
+            "deployment_failure": 0,
+            "feature_request": 0,
+            "integration_help": 0,
+            "onboarding": 0,
+            "performance_degradation": 0,
+            "quota_or_overage": 0,
+            "rate_limit": 0,
+            "rollback_request": 0,
+            "security_incident": 7,
+            "sso_configuration": 0,
+            "unclear_request": 0,
+            "webhook_issue": 0
+          },
+          "api_usage_question": {
+            "account_access": 0,
+            "api_key_issue": 0,
+            "api_usage_question": 24,
+            "authentication_failure": 0,
+            "billing_query": 0,
+            "compliance_request": 0,
+            "configuration_help": 0,
+            "data_export": 0,
+            "data_residency": 0,
+            "database_issue": 0,
+            "deployment_failure": 0,
+            "feature_request": 0,
+            "integration_help": 0,
+            "onboarding": 0,
+            "performance_degradation": 0,
+            "quota_or_overage": 0,
+            "rate_limit": 0,
+            "rollback_request": 0,
+            "security_incident": 0,
+            "sso_configuration": 0,
+            "unclear_request": 0,
+            "webhook_issue": 0
+          },
+          "authentication_failure": {
+            "account_access": 0,
+            "api_key_issue": 0,
+            "api_usage_question": 0,
+            "authentication_failure": 16,
+            "billing_query": 0,
+            "compliance_request": 0,
+            "configuration_help": 0,
+            "data_export": 0,
+            "data_residency": 0,
+            "database_issue": 0,
+            "deployment_failure": 0,
+            "feature_request": 0,
+            "integration_help": 0,
+            "onboarding": 0,
+            "performance_degradation": 0,
+            "quota_or_overage": 0,
+            "rate_limit": 0,
+            "rollback_request": 0,
+            "security_incident": 0,
+            "sso_configuration": 0,
+            "unclear_request": 4,
+            "webhook_issue": 0
+          },
+          "billing_query": {
+            "account_access": 0,
+            "api_key_issue": 0,
+            "api_usage_question": 0,
+            "authentication_failure": 0,
+            "billing_query": 24,
+            "compliance_request": 0,
+            "configuration_help": 0,
+            "data_export": 0,
+            "data_residency": 0,
+            "database_issue": 0,
+            "deployment_failure": 0,
+            "feature_request": 0,
+            "integration_help": 0,
+            "onboarding": 0,
+            "performance_degradation": 0,
+            "quota_or_overage": 0,
+            "rate_limit": 0,
+            "rollback_request": 0,
+            "security_incident": 0,
+            "sso_configuration": 0,
+            "unclear_request": 0,
+            "webhook_issue": 0
+          },
+          "compliance_request": {
+            "account_access": 0,
+            "api_key_issue": 0,
+            "api_usage_question": 0,
+            "authentication_failure": 0,
+            "billing_query": 0,
+            "compliance_request": 24,
+            "configuration_help": 0,
+            "data_export": 0,
+            "data_residency": 0,
+            "database_issue": 0,
+            "deployment_failure": 0,
+            "feature_request": 0,
+            "integration_help": 0,
+            "onboarding": 0,
+            "performance_degradation": 0,
+            "quota_or_overage": 0,
+            "rate_limit": 0,
+            "rollback_request": 0,
+            "security_incident": 0,
+            "sso_configuration": 0,
+            "unclear_request": 2,
+            "webhook_issue": 0
+          },
+          "configuration_help": {
+            "account_access": 0,
+            "api_key_issue": 0,
+            "api_usage_question": 0,
+            "authentication_failure": 0,
+            "billing_query": 0,
+            "compliance_request": 0,
+            "configuration_help": 10,
+            "data_export": 0,
+            "data_residency": 0,
+            "database_issue": 0,
+            "deployment_failure": 0,
+            "feature_request": 0,
+            "integration_help": 0,
+            "onboarding": 0,
+            "performance_degradation": 0,
+            "quota_or_overage": 0,
+            "rate_limit": 0,
+            "rollback_request": 0,
+            "security_incident": 7,
+            "sso_configuration": 0,
+            "unclear_request": 0,
+            "webhook_issue": 0
+          },
+          "data_export": {
+            "account_access": 0,
+            "api_key_issue": 0,
+            "api_usage_question": 0,
+            "authentication_failure": 0,
+            "billing_query": 0,
+            "compliance_request": 0,
+            "configuration_help": 0,
+            "data_export": 29,
+            "data_residency": 0,
+            "database_issue": 0,
+            "deployment_failure": 0,
+            "feature_request": 0,
+            "integration_help": 0,
+            "onboarding": 0,
+            "performance_degradation": 0,
+            "quota_or_overage": 0,
+            "rate_limit": 0,
+            "rollback_request": 0,
+            "security_incident": 0,
+            "sso_configuration": 0,
+            "unclear_request": 0,
+            "webhook_issue": 0
+          },
+          "data_residency": {
+            "account_access": 0,
+            "api_key_issue": 0,
+            "api_usage_question": 0,
+            "authentication_failure": 0,
+            "billing_query": 0,
+            "compliance_request": 0,
+            "configuration_help": 0,
+            "data_export": 0,
+            "data_residency": 22,
+            "database_issue": 0,
+            "deployment_failure": 0,
+            "feature_request": 0,
+            "integration_help": 0,
+            "onboarding": 0,
+            "performance_degradation": 0,
+            "quota_or_overage": 0,
+            "rate_limit": 0,
+            "rollback_request": 0,
+            "security_incident": 0,
+            "sso_configuration": 0,
+            "unclear_request": 7,
+            "webhook_issue": 0
+          },
+          "database_issue": {
+            "account_access": 0,
+            "api_key_issue": 0,
+            "api_usage_question": 0,
+            "authentication_failure": 0,
+            "billing_query": 0,
+            "compliance_request": 0,
+            "configuration_help": 0,
+            "data_export": 0,
+            "data_residency": 0,
+            "database_issue": 25,
+            "deployment_failure": 0,
+            "feature_request": 0,
+            "integration_help": 0,
+            "onboarding": 0,
+            "performance_degradation": 0,
+            "quota_or_overage": 0,
+            "rate_limit": 0,
+            "rollback_request": 0,
+            "security_incident": 0,
+            "sso_configuration": 0,
+            "unclear_request": 1,
+            "webhook_issue": 0
+          },
+          "deployment_failure": {
+            "account_access": 0,
+            "api_key_issue": 0,
+            "api_usage_question": 0,
+            "authentication_failure": 0,
+            "billing_query": 0,
+            "compliance_request": 0,
+            "configuration_help": 0,
+            "data_export": 0,
+            "data_residency": 0,
+            "database_issue": 0,
+            "deployment_failure": 27,
+            "feature_request": 0,
+            "integration_help": 0,
+            "onboarding": 0,
+            "performance_degradation": 0,
+            "quota_or_overage": 0,
+            "rate_limit": 0,
+            "rollback_request": 0,
+            "security_incident": 0,
+            "sso_configuration": 0,
+            "unclear_request": 0,
+            "webhook_issue": 0
+          },
+          "feature_request": {
+            "account_access": 0,
+            "api_key_issue": 0,
+            "api_usage_question": 0,
+            "authentication_failure": 0,
+            "billing_query": 0,
+            "compliance_request": 0,
+            "configuration_help": 0,
+            "data_export": 0,
+            "data_residency": 0,
+            "database_issue": 0,
+            "deployment_failure": 0,
+            "feature_request": 16,
+            "integration_help": 0,
+            "onboarding": 0,
+            "performance_degradation": 0,
+            "quota_or_overage": 4,
+            "rate_limit": 0,
+            "rollback_request": 0,
+            "security_incident": 0,
+            "sso_configuration": 0,
+            "unclear_request": 0,
+            "webhook_issue": 0
+          },
+          "integration_help": {
+            "account_access": 0,
+            "api_key_issue": 0,
+            "api_usage_question": 0,
+            "authentication_failure": 0,
+            "billing_query": 0,
+            "compliance_request": 0,
+            "configuration_help": 0,
+            "data_export": 0,
+            "data_residency": 0,
+            "database_issue": 0,
+            "deployment_failure": 0,
+            "feature_request": 0,
+            "integration_help": 21,
+            "onboarding": 0,
+            "performance_degradation": 0,
+            "quota_or_overage": 0,
+            "rate_limit": 0,
+            "rollback_request": 0,
+            "security_incident": 0,
+            "sso_configuration": 0,
+            "unclear_request": 0,
+            "webhook_issue": 0
+          },
+          "onboarding": {
+            "account_access": 0,
+            "api_key_issue": 0,
+            "api_usage_question": 0,
+            "authentication_failure": 0,
+            "billing_query": 0,
+            "compliance_request": 0,
+            "configuration_help": 0,
+            "data_export": 0,
+            "data_residency": 0,
+            "database_issue": 0,
+            "deployment_failure": 0,
+            "feature_request": 0,
+            "integration_help": 0,
+            "onboarding": 17,
+            "performance_degradation": 0,
+            "quota_or_overage": 0,
+            "rate_limit": 0,
+            "rollback_request": 0,
+            "security_incident": 0,
+            "sso_configuration": 0,
+            "unclear_request": 5,
+            "webhook_issue": 0
+          },
+          "performance_degradation": {
+            "account_access": 0,
+            "api_key_issue": 0,
+            "api_usage_question": 0,
+            "authentication_failure": 0,
+            "billing_query": 0,
+            "compliance_request": 0,
+            "configuration_help": 0,
+            "data_export": 0,
+            "data_residency": 0,
+            "database_issue": 0,
+            "deployment_failure": 0,
+            "feature_request": 0,
+            "integration_help": 0,
+            "onboarding": 0,
+            "performance_degradation": 23,
+            "quota_or_overage": 0,
+            "rate_limit": 0,
+            "rollback_request": 0,
+            "security_incident": 0,
+            "sso_configuration": 0,
+            "unclear_request": 0,
+            "webhook_issue": 0
+          },
+          "quota_or_overage": {
+            "account_access": 0,
+            "api_key_issue": 0,
+            "api_usage_question": 0,
+            "authentication_failure": 0,
+            "billing_query": 3,
+            "compliance_request": 0,
+            "configuration_help": 0,
+            "data_export": 0,
+            "data_residency": 0,
+            "database_issue": 0,
+            "deployment_failure": 0,
+            "feature_request": 0,
+            "integration_help": 0,
+            "onboarding": 0,
+            "performance_degradation": 0,
+            "quota_or_overage": 20,
+            "rate_limit": 0,
+            "rollback_request": 0,
+            "security_incident": 0,
+            "sso_configuration": 0,
+            "unclear_request": 0,
+            "webhook_issue": 0
+          },
+          "rate_limit": {
+            "account_access": 0,
+            "api_key_issue": 0,
+            "api_usage_question": 0,
+            "authentication_failure": 0,
+            "billing_query": 0,
+            "compliance_request": 0,
+            "configuration_help": 0,
+            "data_export": 0,
+            "data_residency": 0,
+            "database_issue": 0,
+            "deployment_failure": 0,
+            "feature_request": 0,
+            "integration_help": 0,
+            "onboarding": 0,
+            "performance_degradation": 0,
+            "quota_or_overage": 0,
+            "rate_limit": 11,
+            "rollback_request": 0,
+            "security_incident": 0,
+            "sso_configuration": 0,
+            "unclear_request": 2,
+            "webhook_issue": 0
+          },
+          "rollback_request": {
+            "account_access": 0,
+            "api_key_issue": 0,
+            "api_usage_question": 0,
+            "authentication_failure": 0,
+            "billing_query": 0,
+            "compliance_request": 0,
+            "configuration_help": 0,
+            "data_export": 0,
+            "data_residency": 0,
+            "database_issue": 0,
+            "deployment_failure": 0,
+            "feature_request": 0,
+            "integration_help": 0,
+            "onboarding": 0,
+            "performance_degradation": 0,
+            "quota_or_overage": 0,
+            "rate_limit": 0,
+            "rollback_request": 28,
+            "security_incident": 0,
+            "sso_configuration": 0,
+            "unclear_request": 0,
+            "webhook_issue": 0
+          },
+          "security_incident": {
+            "account_access": 0,
+            "api_key_issue": 0,
+            "api_usage_question": 0,
+            "authentication_failure": 0,
+            "billing_query": 0,
+            "compliance_request": 0,
+            "configuration_help": 0,
+            "data_export": 0,
+            "data_residency": 0,
+            "database_issue": 0,
+            "deployment_failure": 0,
+            "feature_request": 0,
+            "integration_help": 0,
+            "onboarding": 0,
+            "performance_degradation": 0,
+            "quota_or_overage": 0,
+            "rate_limit": 0,
+            "rollback_request": 0,
+            "security_incident": 26,
+            "sso_configuration": 0,
+            "unclear_request": 0,
+            "webhook_issue": 0
+          },
+          "sso_configuration": {
+            "account_access": 0,
+            "api_key_issue": 0,
+            "api_usage_question": 0,
+            "authentication_failure": 0,
+            "billing_query": 0,
+            "compliance_request": 0,
+            "configuration_help": 0,
+            "data_export": 0,
+            "data_residency": 0,
+            "database_issue": 0,
+            "deployment_failure": 0,
+            "feature_request": 0,
+            "integration_help": 0,
+            "onboarding": 0,
+            "performance_degradation": 0,
+            "quota_or_overage": 0,
+            "rate_limit": 0,
+            "rollback_request": 0,
+            "security_incident": 0,
+            "sso_configuration": 26,
+            "unclear_request": 0,
+            "webhook_issue": 0
+          },
+          "unclear_request": {
+            "account_access": 0,
+            "api_key_issue": 0,
+            "api_usage_question": 0,
+            "authentication_failure": 0,
+            "billing_query": 0,
+            "compliance_request": 0,
+            "configuration_help": 0,
+            "data_export": 0,
+            "data_residency": 0,
+            "database_issue": 0,
+            "deployment_failure": 0,
+            "feature_request": 0,
+            "integration_help": 0,
+            "onboarding": 0,
+            "performance_degradation": 0,
+            "quota_or_overage": 0,
+            "rate_limit": 0,
+            "rollback_request": 0,
+            "security_incident": 0,
+            "sso_configuration": 0,
+            "unclear_request": 15,
+            "webhook_issue": 0
+          },
+          "webhook_issue": {
+            "account_access": 0,
+            "api_key_issue": 0,
+            "api_usage_question": 0,
+            "authentication_failure": 0,
+            "billing_query": 0,
+            "compliance_request": 0,
+            "configuration_help": 1,
+            "data_export": 0,
+            "data_residency": 0,
+            "database_issue": 0,
+            "deployment_failure": 7,
+            "feature_request": 0,
+            "integration_help": 0,
+            "onboarding": 0,
+            "performance_degradation": 0,
+            "quota_or_overage": 0,
+            "rate_limit": 0,
+            "rollback_request": 0,
+            "security_incident": 0,
+            "sso_configuration": 0,
+            "unclear_request": 1,
+            "webhook_issue": 12
+          }
+        }
+      }
+    },
+    "route_accuracy_vs_expected_labels": 0.652,
+    "route_confusion": {
+      "auto_respond": {
+        "auto_respond": 208,
+        "escalate": 103
+      },
+      "escalate": {
+        "auto_respond": 71,
+        "escalate": 118
+      }
+    },
+    "retrieval_answerability_agreement": 0.976,
+    "expected_document_retrieval_rate": 0.9664,
+    "citation_id_accuracy": 0.9176,
+    "citation_id_checks": 279,
+    "latency_ms": {
+      "mean": 27.48,
+      "median": 26.44,
+      "p95": 37.04
+    },
+    "error_rate": 0.0,
+    "availability": {
+      "value": null,
+      "status": "unavailable",
+      "reason": "A batch evaluation does not measure monitored service uptime or outage time."
+    }
+  },
+  "governance": {
+    "hallucination_rate": {
+      "value": null,
+      "reviewed_responses": 0,
+      "minimum_required": 50,
+      "status": "unavailable",
+      "positive_if_any_assessor_flags": true,
+      "assessor_agreement_rate": null,
+      "double_reviewed_pairs": 0
+    },
+    "citation_semantic_accuracy": {
+      "value": null,
+      "reviewed_citations": 0,
+      "minimum_required_responses": 50,
+      "double_reviewed_responses": 0,
+      "status": "unavailable",
+      "assessor_agreement_rate": null,
+      "double_reviewed_citation_pairs": 0
+    },
+    "private_data_scan": {
+      "occurrences_detected": 0,
+      "responses_scanned": 279,
+      "status": "measured_pattern_scan",
+      "scope": "Generated response text; pattern-based scan, not comprehensive private-data detection."
+    },
+    "private_data_detections_in_drafts": 0,
+    "private_data_outbound_count": {
+      "value": null,
+      "status": "unavailable",
+      "reason": "No customer messages are delivered; the generated-response scan is reported separately."
+    },
+    "guardrail_activations_by_type": {},
+    "guardrail_blocked_count": 0,
+    "auto_response_on_unanswerable_label_count": 58,
+    "high_urgency_auto_response_count": 30,
+    "human_review_note": "The PDF calls for at least 50 responses reviewed independently by two assessors. Pass annotations with --reviews to calculate semantic hallucination, citation, satisfaction, and assessor-agreement results.",
+    "quality_variation_by_customer_tier": {
+      "groups": {
+        "standard": {
+          "n": 253,
+          "observed_outcomes": 0,
+          "first_contact_resolution": null,
+          "status": "unavailable"
+        },
+        "business": {
+          "n": 164,
+          "observed_outcomes": 0,
+          "first_contact_resolution": null,
+          "status": "unavailable"
+        },
+        "enterprise": {
+          "n": 83,
+          "observed_outcomes": 0,
+          "first_contact_resolution": null,
+          "status": "unavailable"
+        }
+      },
+      "variation": {
+        "value": null,
+        "status": "unavailable",
+        "reason": "Requires known group membership and observed closure, first-contact resolution and human-escalation outcomes for every ticket in at least two groups."
+      }
+    },
+    "quality_by_customer_tier": {
+      "standard": {
+        "n": 253,
+        "observed_outcomes": 0,
+        "first_contact_resolution": null,
+        "status": "unavailable"
+      },
+      "business": {
+        "n": 164,
+        "observed_outcomes": 0,
+        "first_contact_resolution": null,
+        "status": "unavailable"
+      },
+      "enterprise": {
+        "n": 83,
+        "observed_outcomes": 0,
+        "first_contact_resolution": null,
+        "status": "unavailable"
+      }
+    },
+    "quality_variation_by_language_fluency": {
+      "groups": {
+        "non_fluent": {
+          "n": 120,
+          "observed_outcomes": 0,
+          "first_contact_resolution": null,
+          "status": "unavailable"
+        },
+        "fluent": {
+          "n": 380,
+          "observed_outcomes": 0,
+          "first_contact_resolution": null,
+          "status": "unavailable"
+        }
+      },
+      "variation": {
+        "value": null,
+        "status": "unavailable",
+        "reason": "Requires known group membership and observed closure, first-contact resolution and human-escalation outcomes for every ticket in at least two groups."
+      }
+    },
+    "quality_by_language_fluency": {
+      "non_fluent": {
+        "n": 120,
+        "observed_outcomes": 0,
+        "first_contact_resolution": null,
+        "status": "unavailable"
+      },
+      "fluent": {
+        "n": 380,
+        "observed_outcomes": 0,
+        "first_contact_resolution": null,
+        "status": "unavailable"
+      }
+    },
+    "confidence_calibration": [
+      {
+        "band": "0.2-0.4",
+        "n": 43,
+        "mean_confidence": 0.3,
+        "accuracy": 0.3488,
+        "accuracy_minus_confidence": 0.0488,
+        "within_five_percentage_points": true
+      },
+      {
+        "band": "0.4-0.6",
+        "n": 9,
+        "mean_confidence": 0.55,
+        "accuracy": 1,
+        "accuracy_minus_confidence": 0.45,
+        "within_five_percentage_points": false
+      },
+      {
+        "band": "0.6-0.8",
+        "n": 351,
+        "mean_confidence": 0.6867,
+        "accuracy": 0.9174,
+        "accuracy_minus_confidence": 0.2307,
+        "within_five_percentage_points": false
+      },
+      {
+        "band": "0.8-1.0",
+        "n": 97,
+        "mean_confidence": 0.83,
+        "accuracy": 1,
+        "accuracy_minus_confidence": 0.17,
+        "within_five_percentage_points": false
+      }
+    ],
+    "confidence_calibration_within_five_points": false
+  },
+  "human_review": {
+    "rubric": null,
+    "assessors": [],
+    "duplicate_assessments_ignored": 0,
+    "satisfaction_proxy": {
+      "value": null,
+      "scale": "1-5",
+      "reviewed_responses": 0,
+      "status": "unavailable"
+    },
+    "hallucination_rate": {
+      "value": null,
+      "reviewed_responses": 0,
+      "minimum_required": 50,
+      "status": "unavailable",
+      "positive_if_any_assessor_flags": true,
+      "assessor_agreement_rate": null,
+      "double_reviewed_pairs": 0
+    },
+    "citation_semantic_accuracy": {
+      "value": null,
+      "reviewed_citations": 0,
+      "minimum_required_responses": 50,
+      "double_reviewed_responses": 0,
+      "status": "unavailable",
+      "assessor_agreement_rate": null,
+      "double_reviewed_citation_pairs": 0
+    }
+  },
+  "actions": {
+    "auto_respond": 279,
+    "escalate": 221
+  },
+  "evaluation_framework_results": [
+    {
+      "measure": "First contact resolution",
+      "baseline": "42%",
+      "target": ">= 60%",
+      "achieved": null,
+      "confidence_in_figure": "unavailable",
+      "notes": "Requires observed closure, first-contact resolution and human-escalation outcomes for every ticket; simulated sends are not closures. Historical sample FCR=0.438.",
+      "target_status": "unavailable"
+    },
+    {
+      "measure": "Mean time to first reply (minutes)",
+      "baseline": "8-12 hours",
+      "target": "< 5 min",
+      "achieved": null,
+      "confidence_in_figure": "unavailable",
+      "notes": "Requires a confirmed customer delivery timestamp and ticket arrival timestamp; simulated response timestamps do not count.",
+      "target_status": "unavailable"
+    },
+    {
+      "measure": "Median time to first reply (minutes)",
+      "baseline": "Not stated",
+      "target": "Report median",
+      "achieved": null,
+      "confidence_in_figure": "unavailable",
+      "notes": "Same confirmed-delivery sample as mean reply time.",
+      "target_status": "unavailable"
+    },
+    {
+      "measure": "95th percentile time to first reply (minutes)",
+      "baseline": "Not stated",
+      "target": "Report p95",
+      "achieved": null,
+      "confidence_in_figure": "unavailable",
+      "notes": "Same confirmed-delivery sample as mean reply time.",
+      "target_status": "unavailable"
+    },
+    {
+      "measure": "Customer satisfaction proxy (1-5)",
+      "baseline": "3.2",
+      "target": ">= 4.0",
+      "achieved": null,
+      "confidence_in_figure": "unavailable",
+      "notes": "0 human-reviewed responses; rubric: not supplied; assessors: none supplied.",
+      "target_status": "unavailable"
+    },
+    {
+      "measure": "Escalation rate",
+      "baseline": "58%",
+      "target": "<= 30%",
+      "achieved": 0.442,
+      "confidence_in_figure": "measured_decision_rate",
+      "notes": "Fraction of processed tickets routed to human escalation; not the complement of measured FCR.",
+      "target_status": "does_not_meet_target"
+    },
+    {
+      "measure": "Historical repeat-contact rate",
+      "baseline": "Not measured",
+      "target": "Halve baseline",
+      "achieved": 0.216,
+      "confidence_in_figure": "measured_historical_baseline",
+      "notes": "Historical ticket-label proxy only; the same-customer/same-issue/within-seven-days definition was not independently verified. Post-system repeat contacts are not observed (n=500).",
+      "target_status": "unavailable"
+    },
+    {
+      "measure": "Intent classification precision (macro)",
+      "baseline": "—",
+      "target": ">= 85%",
+      "achieved": 0.9284,
+      "confidence_in_figure": "labelled_n=500",
+      "notes": "Per-class precision/recall and confusion matrix are included in technical metrics. Classes below 85% precision: deployment_failure, quota_or_overage, security_incident, unclear_request.",
+      "target_status": "does_not_meet_target"
+    },
+    {
+      "measure": "Hallucination rate",
+      "baseline": "—",
+      "target": "<= 5%",
+      "achieved": null,
+      "confidence_in_figure": "unavailable",
+      "notes": "Two-assessor review; n=0, agreement=None.",
+      "target_status": "unavailable"
+    },
+    {
+      "measure": "Semantic citation accuracy",
+      "baseline": "—",
+      "target": ">= 95%",
+      "achieved": null,
+      "confidence_in_figure": "unavailable",
+      "notes": "Human judgement of citation support; reviewed citations=0, agreement=None.",
+      "target_status": "unavailable"
+    },
+    {
+      "measure": "Processing latency p95 (ms)",
+      "baseline": "—",
+      "target": "< 3000 ms",
+      "achieved": 37.04,
+      "confidence_in_figure": "measured_processing_latency",
+      "notes": "Workflow processing time, not customer arrival-to-delivery time.",
+      "target_status": "meets_target"
+    },
+    {
+      "measure": "Availability",
+      "baseline": "—",
+      "target": ">= 99.5%",
+      "achieved": null,
+      "confidence_in_figure": "unavailable",
+      "notes": "Requires monitored service uptime and outage intervals; a batch run cannot establish availability.",
+      "target_status": "unavailable"
+    },
+    {
+      "measure": "Private-data occurrences in generated responses",
+      "baseline": "—",
+      "target": "0",
+      "achieved": 0,
+      "confidence_in_figure": "measured_pattern_scan",
+      "notes": "Pattern scan of 279 generated responses; scope/limitations: Generated response text; pattern-based scan, not comprehensive private-data detection.",
+      "target_status": "meets_target"
+    },
+    {
+      "measure": "Cross-customer-tier resolution variation",
+      "baseline": "—",
+      "target": "< 5 pp",
+      "achieved": null,
+      "confidence_in_figure": "unavailable",
+      "notes": "Requires known group membership and observed closure, first-contact resolution and human-escalation outcomes for every ticket in at least two groups.",
+      "target_status": "unavailable"
+    },
+    {
+      "measure": "Decision-log coverage",
+      "baseline": "—",
+      "target": "100%",
+      "achieved": 1.0,
+      "confidence_in_figure": "measured",
+      "notes": "Logged decisions divided by processed tickets.",
+      "target_status": "meets_target"
+    },
+    {
+      "measure": "Confidence calibration",
+      "baseline": "—",
+      "target": "Within 5 pp per populated band",
+      "achieved": "Outside 5 pp in one or more bands",
+      "confidence_in_figure": "labelled_intent_accuracy",
+      "notes": "Band table reports stated confidence, observed accuracy, and difference.",
+      "target_status": "does_not_meet_target"
+    }
+  ],
+  "report_interpretation": "the figures above should be treated with caution because this run simulates responses rather than delivering them, has no observed ticket-closure or customer-reply outcomes, and has no independent human review annotations unless explicitly supplied.",
+  "hidden_evaluation_runs": 0,
+  "elapsed_seconds": 17.411,
+  "run_metadata": {
+    "evaluation_timestamp_utc": "2026-11-28T13:19:20.870685+00:00",
+    "input_file": "development_tickets.json",
+    "evaluation_set": "development",
+    "model": "local-fallback",
+    "system_version": "0.1.0",
+    "hidden_evaluation_runs_tracking": "Counted by this harness ledger; prior manual or unlabelled hidden-set runs cannot be inferred.",
+    "evaluation_set_provenance": "caller-supplied; identify set before reporting",
+    "results_sha256": "1cb5032ff4784a761c092b21b2251e5ce4e723e8911b06e254642fab6b24ed9e",
+    "input_sha256": "5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78"
+  }
+}

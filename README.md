@@ -26,8 +26,8 @@ The project proposes a retrieval-augmented support agent that normalizes incomin
 - `src/classify.py` supports 22 intent categories, urgency, an optional model-based classifier, and a deterministic local fallback.
 - `src/retrieve.py` chunks the approved documentation, searches local `all-MiniLM-L6-v2` embeddings in an ephemeral Chroma vector store, and combines those rankings with BM25. Embeddings are computed locally; ticket text is not sent to an embedding service. The model may download on first run if it is not cached.
 - `src/route.py` makes the route decision in Python using mandatory human-review policy, confidence, retrieval thresholds, and intent-to-document mappings; model output cannot override those checks.
-- `src/generate.py` drafts warm, actionable answers from the relevant retrieved resolution guidance. If the optional provider is unavailable, it uses an extractive draft from an approved source.
-- `src/guardrails.py` checks for common PII/secrets in outbound drafts, citations outside retrieved sources, unsupported scope/commitments, instruction-integrity risks, and abusive, blaming, cold, or non-warm wording.
+- `src/generate.py` drafts warm, actionable answers from retrieved resolution guidance. The fallback is extractive; any provider-written draft must pass the same extractive verification.
+- `src/guardrails.py` checks for common PII/secrets in drafts, valid citation IDs, exact approved-source excerpts, certain commitments, instruction-integrity risks, and abusive, blaming, cold, or non-warm wording.
 - `src/pipeline.py` runs a LangGraph state graph for normalize, classify, retrieve, route, generate/validate, result construction, and decision logging.
 - `src/logging_store.py` stores decisions in SQLite, including the run and decision IDs, redacted input summary, source IDs, action, reason, guardrail results, and prompt version.
 - `src/api.py` serves a local batch-review UI and exposes health, single-ticket, and batch endpoints. Each UI batch saves timestamped per-ticket results and evaluation metrics under `evaluation/results/`, shows simulated-send/escalation counts, available metrics with interpretation, expandable ticket details, and links to the saved files. The API does not dispatch responses.
@@ -72,18 +72,22 @@ The interface milestone is deliberately deferred until the graph, guardrails, an
 
 ## Safety, privacy, and governance
 
-- Explicit high-impact production incidents, unresolved issues after documented remedies were tried, security incidents, possible account compromise, account-specific billing concerns, data-location questions, feature/roadmap requests, unclear intents, explicit mandatory-review flags, and other low-confidence or unsupported tickets are sent for human review. A high urgency label alone does not force escalation; routine supported tickets can still receive a cited draft.
-- Answers are only drafted when policy, confidence, and retrieval thresholds pass. A draft must cite document IDs found in retrieved passages; a failed guardrail changes the result to escalation.
-- The default confidence threshold is 0.60 and the retrieval floor is 0.08. Automatic drafts additionally require a retrieved document ID mapped to that intent. Mandatory review for high-urgency, security, data-location, compliance, roadmap, billing-dispute, and unclear cases is applied before these thresholds.
+- Explicit high-impact production incidents, unresolved issues after documented remedies were tried, security incidents, possible account compromise, account-specific billing disputes, data-location questions, feature/roadmap requests, novel incidents, unclear intents, explicit mandatory-review flags, and other low-confidence or unsupported tickets require human review. Recognition from ticket text is pattern-based and can miss cases. A high urgency label alone does not force escalation.
+- Trusted intake must set `policy_flags.must_escalate` or `policy_flags.must_not_auto_respond` to `true` for a known restricted ticket. Both are boolean-only and override confidence and retrieval; malformed policy flags escalate. Evaluation `labels.must_not_auto_respond` is ground truth, not a trusted runtime flag, and is never used for routing. Therefore the application cannot guarantee it detects every restricted case from unlabelled text.
+- Automatic drafts require a valid confidence at or above the configured threshold, a sufficiently relevant intent-matched source and passing output checks. Per-ticket approval is not required. Grounding requires the entire draft and citation to match the deterministic extractive template for one retrieved source; unverified provider-written drafts are blocked and escalated, not silently replaced. This checks provenance, not whether the source is correct or relevant to every nuance of a ticket.
+- The 28 November development routing run drafted answers for 58 tickets labelled unanswerable from the documentation. Source matching and extractive grounding alone do not establish answerability; those drafts need human review and the system is not ready for unattended customer delivery.
+- The default confidence threshold is 0.60 and the retrieval floor is 0.08; the confidence threshold has not been demonstrated to be calibrated. Missing, invalid, non-finite or below-threshold confidence and invalid provider classification results escalate.
 - Every customer-facing draft uses a warm, respectful opening. The tone guardrail blocks common abusive or blaming language and drafts that do not have a warm opening; any such block becomes a human escalation.
 - Customer text is treated as untrusted input. Basic instruction-integrity checks help prevent ticket content from changing system behavior.
-- Common email addresses, phone numbers, and API-key-like strings are redacted from provider inputs, decision-log summaries, and checked in outbound drafts. This is pattern-based protection, not comprehensive PII detection. Review data handling before using real customer information.
-- Model use is optional and configured through an environment variable. With no configured provider, deterministic local rules and extractive answers are used. In that mode, non-fluent, limited, or unknown fluency metadata caps classification confidence at 0.64; an otherwise-supported ticket can still receive a warm, source-grounded draft if it clears the routing threshold. Multilingual understanding and generation depend on a configured language-capable provider and still need evaluation.
+- Common email addresses, phone numbers, and API-key-like strings are redacted from provider inputs and decision-log summaries. Draft checks additionally detect some street addresses and labeled names. These are pattern-based protections, not comprehensive private-data detection; human review is required before any real delivery.
+- Model use is optional and configured through an environment variable. With no configured provider, deterministic local rules and extractive answers are used. In that mode, non-fluent, limited, or unknown fluency metadata caps classification confidence at 0.64; an otherwise-supported ticket can still receive an extractive draft if it clears the routing threshold. Multilingual understanding remains unverified, and a translated provider-written draft will fail the exact-excerpt check.
 - The current prototype does not connect to production ticket channels, does not use handwritten notes or private/unreviewed snippets as a knowledge source, and does not send customer messages.
 
 ## Evaluation and what is not yet proven
 
 Run the harness against a labeled ticket file to produce observed results. Retrieval metrics check whether expected document IDs occur in the retrieved passages; citation-ID agreement is reported separately from semantic citation support, which needs human review. Other measures include intent classification, expected-route agreement, mean, median, and p95 processing latency, error rate, decision-log coverage, simulated-send/escalation/guardrail-block counts, confidence bands, and response/escalation breakdowns by available customer tier and language-fluency fields. The report explicitly marks first-contact resolution and actual customer reply time unavailable: the local UI simulates send status but does not transmit responses, and the supplied data has no confirmed first-response timestamps. Simulated-send rate must not be presented as actual delivery or first-contact resolution.
+
+The harness stops with an explicit error if the ticket file cannot be read or parsed as a JSON array, or if the documentation corpus is unreadable or contains invalid or duplicate document IDs. Individual malformed ticket records still fail closed to human review so the rest of the batch can continue.
 
 The capstone materials give two first-contact-resolution targets: 60% in the Evaluation Framework and 65% in the Project Brief. Use 60% as the comparable capstone evaluation threshold; treat 65% as the higher client aspiration from the brief. Report both sources rather than silently choosing one. The harness cannot establish semantic correctness or real business impact by itself. Hallucination and semantic citation support require human review (the project evaluation guidance calls for at least 50 reviewed responses and two reviewers). Historical baselines and development/validation scores must be labeled separately from future system outcomes. Do not describe a proposed reduction, the two-hour SLA, or other targets as achieved until supported by evaluation evidence.
 
@@ -107,6 +111,8 @@ Run these commands from the `SakshiJanghel` project folder. Use the virtual envi
 python -c "import sentence_transformers; print(sentence_transformers.__version__)"
 ```
 
+If `python -m evaluation.harness` reports `No module named evaluation`, change into the project folder. If it reports a missing dependency such as `langchain_core`, activate the project virtual environment or run `.\.venv\Scripts\python.exe` explicitly. Check `.\.venv\Scripts\python.exe --version` for Python 3.11.
+
 The model provider is optional. To use it, add your own key to `.env`; never commit `.env`. The checked-in `.env.example` contains only a placeholder.
 The local embedding model is downloaded on first use if it is not cached; subsequent runs embed and search locally.
 
@@ -118,9 +124,15 @@ python -m evaluation.harness --input evaluation/datasets/development_tickets.jso
 
 Use the development set to assess implementation changes and tune policy. Do not tune against the validation set or the hidden assessment set.
 
-The metrics JSON now includes the PDF's baseline/target/achieved/target-status/confidence/notes table, per-class intent precision and recall, confusion matrix, confidence calibration bands, escalation and historical repeat-contact rates, decision-log coverage, processing latency p95, and a pattern scan of generated response text. It explicitly marks real first-contact resolution, arrival-to-confirmed-reply time, availability, and cross-group resolution variation unavailable unless the input includes actual outcomes and confirmed delivery timestamps. Simulated responses do not count as customer replies or ticket closures.
+The metrics JSON now includes the PDF's baseline/target/achieved/target-status/confidence/notes table, per-class intent precision and recall, confusion matrix, confidence calibration bands, escalation and historical repeat-contact rates, decision-log coverage, processing latency p95, and a pattern scan of generated response text. Real first-contact resolution, arrival-to-confirmed-reply time, availability, and cross-group resolution variation require actual outcomes and confirmed delivery timestamps. Simulated responses do not count as customer replies or ticket closures.
 
-For human-scored quality, create a JSON file with a rubric and two independent assessments per reviewed response, then pass it using `--reviews`. For example:
+### Optional: verified outcomes
+
+The development and validation evaluations do not require an outcomes file. This POC does not deliver messages or observe closures, so leave actual FCR and reply-time metrics unavailable. The optional `evaluation.outcomes` importer is only for independently observed delivery and resolution outcomes attributable to the exact evaluated run; it checks IDs and hashes but cannot verify that supplied outcomes are true. Do not use simulated drafts or historical outcomes as evidence of this run's delivery or resolution.
+
+### Optional: human-scored quality
+
+For human-scored quality, create a JSON file with a rubric and two independent assessments per reviewed response, then pass it using `--reviews`. The following is an illustrative format, not a required input for the harness:
 
 ```json
 {
@@ -150,9 +162,11 @@ For human-scored quality, create a JSON file with a rubric and two independent a
 
 Each assessment scores one ticket. `hallucination` means the response contains an unsupported factual claim; every cited passage must have a corresponding `citation_checks` verdict. The report includes sample sizes, assessor IDs, rubric, and agreement. Results remain marked insufficient until the PDF's minimum of 50 responses has been double-reviewed.
 
+The review packets can instead place an `assessment` object directly inside each item in a `tickets` array; its `ticket_id` must match that ticket. Each reviewer should complete a separate packet independently. Before using `--reviews` for agreement, combine the two completed packets' ticket entries into one file; do not mix the nested and flat assessment formats. The harness runs the pipeline again, so verify that the reviewed drafts match the results being reported rather than attributing older reviews to a different run.
+
 ### Run the validation evaluation
 
-This command overwrites the named validation outputs. Use it only for the final validation run after implementation is frozen; continue testing with the development set.
+This command overwrites the named validation outputs. The supplied validation set has already been used; do not treat another run as a pristine held-out test. Do not tune against it, and confirm the assessor's instructions before using it again. Continue troubleshooting with the development set and a new output filename.
 
 ```powershell
 python -m evaluation.harness --input evaluation/datasets/validation_tickets.json --output evaluation/results/validation_results.json --evaluation-set validation
@@ -183,21 +197,53 @@ API endpoints:
 
 The API returns a response marked as a simulated send or a local human handoff. **No customer messages are transmitted.** For escalations, select **View ticket history** to see the original ticket, supplied history, and handoff. The current datasets' `history` field contains aggregate historical outcomes rather than a conversation transcript.
 
-The batch page also displays the generated framework table and a plain-language interpretation. Processing latency measures the system's run time only; it is not ticket-arrival-to-first-reply time. Actual first-contact resolution remains unavailable without observed ticket closure and escalation outcomes. Customer satisfaction is only a human-scored proxy when a review file with a stated rubric is supplied. Simulated-send counts must not be reported as actual customer deliveries.
+The batch page also displays the generated framework table and a plain-language interpretation. Per-ticket processing latency ends before decision logging; it is not ticket-arrival-to-first-reply time. Actual first-contact resolution remains unavailable without observed ticket closure and escalation outcomes. Customer satisfaction is only a human-scored proxy when a review file with a stated rubric is supplied. Simulated-send counts must not be reported as actual customer deliveries.
+
+After a batch finishes, open **Metrics and interpretation** and **Evaluation framework results** on the page. The saved metrics file is also available through the link displayed by the page. For a command-line run, open the `.metrics.json` file alongside the results file. The raw JSON stores rates as fractions, so `0.442` means 44.2%. Missing outcome or review evidence is reported as unavailable; it is not a processing error.
+
+To display the existing two-person review with the matching development batch, expand **Use existing independent reviews** and select these files before processing:
+
+- Dataset: `evaluation\datasets\development_tickets.json`
+- Original reviewed results: `evaluation\results\development_routing_20261128.json`
+- Reviewers: `evaluation\results\human_review_routing_20261128_reviewer_1.json` and `human_review_routing_20261128_reviewer_2.json`
+
+The application verifies the dataset, documentation and original-results hashes, the recorded random sample, both reviewer IDs, the full batch's ticket IDs and routes, and the 50 reviewed draft texts and citations. If any check fails, the batch is still saved but the page states that review evidence was not applied. With matching results, the **human review score** is the reviewers' average out of 5, not a live customer survey. The separate **illustrative automated-resolution scenario** multiplies the draft share by the share of sampled drafts both reviewers marked route-appropriate and citation-supported. For the existing evidence this is `(279/500) × (48/50) = 53.57%`; it assumes each passing draft resolved the issue without follow-up. Neither review check establishes resolution, so actual FCR remains unavailable and the scenario is not an FCR target pass. The saved batch metrics retain the review results, scenario, hashes, sample counts, and limitations.
 
 ### Start local Prometheus and Grafana
 
-Docker Desktop is required for this optional local stack. Compose builds and starts the API, Prometheus, and Grafana; stop any separately running API first. In PowerShell:
+Docker Desktop is required for this optional local stack. Grafana and Prometheus are started as containers by Compose; they do not need separate installations.
+
+On Windows, if WSL is not already installed, open PowerShell as Administrator and run:
 
 ```powershell
-Copy-Item .env.monitoring.example .env.monitoring
+wsl --install
+```
+
+Restart Windows if prompted and complete the WSL setup. Install Docker Desktop with Windows Package Manager:
+
+```powershell
+winget install --id Docker.DockerDesktop --exact
+```
+
+If `winget` is unavailable, download Docker Desktop using the [official Windows installation guide](https://docs.docker.com/desktop/setup/install/windows-install/). Check its WSL, virtualization, Windows, and hardware requirements. Start Docker Desktop from the Start menu, wait until it is running, and open a new PowerShell terminal. Check that the Docker server is running:
+
+```powershell
+docker version
+docker compose version
+```
+
+`docker version` should show both Client and Server. Compose builds and starts the API, Prometheus, and Grafana; stop any separately running API first (for example, press Ctrl+C in its terminal) to free port 8000. From the project folder:
+
+```powershell
+if (-not (Test-Path .env.monitoring)) { Copy-Item .env.monitoring.example .env.monitoring }
 notepad .env.monitoring
 ```
 
-Replace the placeholder with a unique local Grafana password and save the file. `OPENROUTER_API_KEY` is optional; without it, the API uses its local fallback. Then start the services:
+Set `GRAFANA_ADMIN_PASSWORD` to a unique local password and save the file. The command above does not overwrite an existing configuration. `OPENROUTER_API_KEY` is optional; without it, the API uses its local fallback. Then start and check the services:
 
 ```powershell
 docker compose --env-file .env.monitoring up --build -d
+docker compose --env-file .env.monitoring ps
 ```
 
 On first startup, the API may take time to download the local embedding model. Open the provisioned dashboard at `http://localhost:3000` (user `admin`, password from `.env.monitoring`). Prometheus is available at `http://localhost:9090`; check **Status → Targets** and confirm `cloudserve-api` is `UP`. The API is available at `http://localhost:8000`, and its Prometheus endpoint is `http://localhost:8000/metrics`. After processing tickets through the API, the dashboard displays drafts, handoffs, processing latency, and guardrail blocks. Stop the local stack with:
@@ -207,6 +253,12 @@ docker compose --env-file .env.monitoring down
 ```
 
 The dashboard reports workflow decisions, handoffs, processing latency, and guardrail blocks. `auto_respond` is marked sent only in the local simulation; no reply is delivered and no ticket resolution is established. Prometheus/Grafana do not measure weekly business intake, first-reply time, first-contact resolution, customer satisfaction, or staff attrition: those require live ticketing timestamps/outcomes, customer survey responses, and workforce data respectively. Dataset size and simulated-send rate are not substitutes for those outcomes.
+
+Without Docker, start the API as described above and open `http://127.0.0.1:8000/metrics` for its raw operational metrics; Grafana is not available through that endpoint. Process tickets through that running API to populate its counters.
+
+If the dashboard has no data, first check `docker compose --env-file .env.monitoring ps` and the Prometheus target. Wait for at least two 15-second scrapes, process tickets through the Compose API at `http://localhost:8000`, and wait for the next scrape and dashboard refresh. Some panels use rates over recent minutes, so they can be empty or return to zero when there is no recent activity; a guardrail series appears only after that guardrail blocks a ticket. Running the command-line evaluation in a separate Python process does not populate the API's in-memory Prometheus counters.
+
+The Compose API stores its evaluation files in the Docker `evaluation_results` volume, not in the host project's `evaluation\results` folder. Use the batch page's links to download them, or copy a named file with `docker compose --env-file .env.monitoring cp api:/app/evaluation/results/<filename> .\`. The host-run API and harness instead write to the local `evaluation\results` folder by default. Keep results and decision logs private when they contain ticket information.
 
 ### Run the tests
 

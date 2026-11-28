@@ -100,17 +100,19 @@ def _first_contact_resolution(results: list[dict[str, Any]]) -> dict[str, Any]:
         result
         for result in results
         if isinstance(result.get("closed"), bool)
-        and (isinstance(result.get("escalated"), bool) or result.get("action") in {"auto_respond", "escalate"})
+        and isinstance(result.get("escalated"), bool)
+        and isinstance(result.get("resolved_on_first_contact"), bool)
     ]
     if len(observed) != len(results) or not results:
         return _unavailable(
-            "Requires an observed closed outcome and human-escalation outcome for every ticket; simulated sends are not closures.",
+            "Requires observed closure, first-contact resolution and human-escalation outcomes for every ticket; simulated sends are not closures.",
             observed_outcomes=len(observed),
             required_outcomes=len(results),
         )
     resolved_without_human = sum(
         result["closed"]
-        and not result.get("escalated", result.get("action") == "escalate")
+        and result["resolved_on_first_contact"]
+        and not result["escalated"]
         for result in observed
     )
     return {
@@ -118,7 +120,7 @@ def _first_contact_resolution(results: list[dict[str, Any]]) -> dict[str, Any]:
         "status": "measured",
         "resolved_without_human": resolved_without_human,
         "observed_outcomes": len(observed),
-        "reason": "Closed tickets with no human escalation divided by all tickets with observed outcomes.",
+        "reason": "Tickets resolved on first contact and closed without human escalation divided by all tickets with observed outcomes.",
     }
 
 
@@ -147,17 +149,41 @@ def _reply_time_metrics(
         "mean": round(mean(durations_minutes), 2),
         "median": round(median(durations_minutes), 2),
         "p95": round(_percentile(durations_minutes, 0.95), 2),
-        "status": "measured",
+        "status": "measured" if len(durations_minutes) == len(results) else "partial_sample",
         "observed_replies": len(durations_minutes),
-        "reason": "Arrival-to-confirmed-delivery duration in minutes.",
+        "required_replies": len(results),
+        "reason": "Arrival-to-confirmed-first-delivery duration in minutes; partial samples may not represent all tickets.",
     }
+
+
+def review_assessments(reviews: dict[str, Any]) -> list[dict[str, Any]]:
+    if "assessments" in reviews:
+        assessments = reviews["assessments"]
+        if not isinstance(assessments, list) or any(not isinstance(row, dict) for row in assessments):
+            raise ValueError("human review assessments must be an array of objects")
+        tickets = reviews.get("tickets", [])
+        if not isinstance(tickets, list):
+            raise ValueError("human review tickets must be an array")
+        if any(isinstance(ticket, dict) and "assessment" in ticket for ticket in tickets):
+            raise ValueError("human review file cannot mix flat and per-ticket assessments")
+        return assessments
+    tickets = reviews.get("tickets")
+    if not isinstance(tickets, list):
+        raise ValueError("human review file must contain assessments or per-ticket reviews")
+    assessments = []
+    for ticket in tickets:
+        if not isinstance(ticket, dict) or not isinstance(ticket.get("assessment"), dict):
+            raise ValueError("each review ticket must contain an assessment object")
+        assessment = ticket["assessment"]
+        if not isinstance(ticket.get("ticket_id"), str) or assessment.get("ticket_id") != ticket["ticket_id"]:
+            raise ValueError("review ticket and assessment IDs must match")
+        assessments.append(assessment)
+    return assessments
 
 
 def _human_review_metrics(human_reviews: dict[str, Any] | None) -> dict[str, Any]:
     reviews = human_reviews if isinstance(human_reviews, dict) else {}
-    assessments = reviews.get("assessments", [])
-    if not isinstance(assessments, list):
-        assessments = []
+    assessments = review_assessments(reviews) if human_reviews is not None else []
     by_ticket: dict[str, list[dict[str, Any]]] = defaultdict(list)
     seen_assessors: set[tuple[str, str]] = set()
     duplicate_assessments = 0
@@ -300,8 +326,9 @@ def _resolution_by_group(
 ) -> dict[str, Any]:
     groups: dict[str, list[tuple[dict[str, Any], dict[str, Any]]]] = defaultdict(list)
     for ticket, result in zip(tickets, results):
-        value = ticket.get(field, "unknown") if isinstance(ticket, dict) else "unknown"
-        groups[str(value)].append((ticket, result))
+        value = ticket.get(field) if isinstance(ticket, dict) else None
+        group = value.strip() if isinstance(value, str) and value.strip() else "unknown"
+        groups[group].append((ticket, result))
     group_outcomes: dict[str, dict[str, Any]] = {}
     rates = []
     for group, values in groups.items():
@@ -309,6 +336,8 @@ def _resolution_by_group(
             result
             for _, result in values
             if isinstance(result.get("closed"), bool)
+            and isinstance(result.get("escalated"), bool)
+            and isinstance(result.get("resolved_on_first_contact"), bool)
         ]
         if len(outcomes) != len(values):
             group_outcomes[group] = {
@@ -321,7 +350,8 @@ def _resolution_by_group(
         rate = _ratio(
             sum(
                 result["closed"]
-                and not result.get("escalated", result.get("action") == "escalate")
+                and result["resolved_on_first_contact"]
+                and not result["escalated"]
                 for result in outcomes
             ),
             len(outcomes),
@@ -334,9 +364,9 @@ def _resolution_by_group(
         }
         if rate is not None:
             rates.append(rate)
-    if not rates:
+    if len(rates) < 2 or len(rates) != len(groups) or "unknown" in groups:
         variation = _unavailable(
-            "Requires observed closed and escalation outcomes to compare resolution quality across groups."
+            "Requires known group membership and observed closure, first-contact resolution and human-escalation outcomes for every ticket in at least two groups."
         )
     else:
         delta = max(rates) - min(rates)
@@ -455,7 +485,7 @@ def _framework_table(
          "notes": "Same confirmed-delivery sample as mean reply time."},
         {"measure": "Customer satisfaction proxy (1-5)", "baseline": "3.2", "target": ">= 4.0",
          "achieved": satisfaction["value"], "confidence_in_figure": satisfaction["status"],
-         "notes": f"{satisfaction['reviewed_responses']} human-reviewed responses; rubric: {review['rubric'] or 'not supplied'}; assessors: {', '.join(review['assessors']) or 'none supplied'}."},
+         "notes": f"Human-review score, not live customer satisfaction. {satisfaction['reviewed_responses']} reviewed responses; rubric: {review['rubric'] or 'not supplied'}; assessors: {', '.join(review['assessors']) or 'none supplied'}."},
         {"measure": "Escalation rate", "baseline": "58%", "target": "<= 30%",
          "achieved": business["escalation_rate"], "confidence_in_figure": "measured_decision_rate",
          "notes": "Fraction of processed tickets routed to human escalation; not the complement of measured FCR."},
@@ -556,8 +586,8 @@ def _framework_table(
         value, predicate = checks[row["measure"]]
         if value is None:
             row["target_status"] = "unavailable"
-        elif row["confidence_in_figure"] == "insufficient_sample":
-            row["target_status"] = "insufficient_sample"
+        elif row["confidence_in_figure"] in {"insufficient_sample", "partial_sample"}:
+            row["target_status"] = row["confidence_in_figure"]
         else:
             row["target_status"] = (
                 "meets_target" if predicate(value) else "does_not_meet_target"

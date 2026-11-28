@@ -1,6 +1,7 @@
 """FastAPI interface for locally simulated responses and human handoffs."""
 from functools import lru_cache
 from datetime import datetime, timezone
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
@@ -14,6 +15,7 @@ from pydantic import BaseModel, Field
 from prometheus_client import make_asgi_app
 
 from evaluation.metrics import build_metrics
+from evaluation.review_evidence import verified_review_evidence
 from src.config import Settings
 from src.retrieve import HybridRetriever, load_documents
 from src.logging_store import DecisionLogStore
@@ -33,6 +35,9 @@ def home():
 class BatchRequest(BaseModel):
     tickets: list[dict[str, Any]] = Field(default_factory=list)
     source_filename: str | None = None
+    dataset_text: str | None = None
+    reference_results_text: str | None = None
+    review_texts: list[str] | None = None
 
 
 def _output_stem(source_filename: str | None) -> str:
@@ -83,14 +88,44 @@ def process_batch(request: BatchRequest):
         for ticket in request.tickets
     ]
     elapsed_seconds = perf_counter() - started
+    human_reviews = None
+    scenario = None
+    review_message = "No review files were supplied; review-based figures are unavailable."
+    if request.review_texts is not None:
+        try:
+            if request.dataset_text is None or request.reference_results_text is None:
+                raise ValueError("The dataset and reference results are required to verify reviews")
+            human_reviews, scenario = verified_review_evidence(
+                request.tickets, results, request.dataset_text, request.reference_results_text,
+                request.review_texts, settings.docs_path,
+            )
+            review_message = (
+                f"Verified two independent reviews of {scenario['reviewed_drafts']} matching drafts. "
+                "The FCR scenario is illustrative, and the score is not live customer satisfaction."
+            )
+        except ValueError as exc:
+            review_message = f"Review evidence was not applied: {exc}"
     metrics = build_metrics(
         request.tickets,
         results,
         [float(result.get("latency_ms", 0)) for result in results],
         store.count_for_run(run_id),
         run_id,
+        human_reviews=human_reviews,
     )
     metrics["elapsed_seconds"] = round(elapsed_seconds, 3)
+    metrics["review_evidence_message"] = review_message
+    if scenario is not None:
+        metrics["illustrative_fcr_scenario"] = scenario
+        metrics["evaluation_framework_results"].append({
+            "measure": "Illustrative automated-resolution scenario (not actual FCR)",
+            "baseline": "Not applicable",
+            "target": "Not an actual FCR target",
+            "achieved": scenario["value"],
+            "target_status": "not_actual_fcr",
+            "confidence_in_figure": scenario["status"],
+            "notes": scenario["notes"],
+        })
 
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     metrics["run_metadata"] = {
@@ -107,6 +142,7 @@ def process_batch(request: BatchRequest):
     try:
         settings.output_dir.mkdir(parents=True, exist_ok=True)
         _write_json(results_path, results)
+        metrics["run_metadata"]["results_sha256"] = sha256(results_path.read_bytes()).hexdigest()
         _write_json(metrics_path, metrics)
     except OSError as exc:
         raise HTTPException(

@@ -1,0 +1,3851 @@
+[
+  {
+    "ticket_id": "VAL-0001",
+    "channel": "forum",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "security_incident",
+    "urgency": "medium",
+    "confidence": 0.7,
+    "reason": "security_incident requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0001 via forum; subject=Need to rotate an exposed key; customer issue=One of our production keys started returning 401 at around yesterday morning without any change on our side. Other keys against the same account are still working.; likely intent=security_incident; urgency=medium; reason=security_incident requires human review; retrieved sources=DOC-AUTH-004, DOC-INT-001, DOC-SEC-002; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-AUTH-004",
+        "title": "API key rotation and scope management",
+        "score": 0.774
+      },
+      {
+        "doc_id": "DOC-INT-001",
+        "title": "Connecting continuous integration pipelines",
+        "score": 0.6173500000000001
+      },
+      {
+        "doc_id": "DOC-SEC-002",
+        "title": "Handling exposed secrets and credential rotation",
+        "score": 0.6161
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 42.73,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0001",
+      "channel": "forum",
+      "subject": "Need to rotate an exposed key",
+      "body": "One of our production keys started returning 401 at around yesterday morning without any change on our side. Other keys against the same account are still working.",
+      "received_at": "2026-03-02T08:32:00Z",
+      "history": {
+        "first_contact_resolution": true,
+        "resolution_time_minutes": 52,
+        "csat_rating": 4,
+        "escalated": false,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0002",
+    "channel": "chat",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "unclear_request",
+    "urgency": "low",
+    "confidence": 0.3,
+    "reason": "unclear_request requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0002 via chat; subject=(not provided); customer issue=Following up on my previous message. Any update?; likely intent=unclear_request; urgency=low; reason=unclear_request requires human review; retrieved sources=DOC-DEPLOY-002, DOC-INT-002, DOC-PERF-001; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-DEPLOY-002",
+        "title": "Rolling back a failed release",
+        "score": 0.4654
+      },
+      {
+        "doc_id": "DOC-INT-002",
+        "title": "Third party monitoring and log forwarding",
+        "score": 0.45289999999999997
+      },
+      {
+        "doc_id": "DOC-PERF-001",
+        "title": "Diagnosing elevated response latency",
+        "score": 0.43715
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 33.49,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0002",
+      "channel": "chat",
+      "subject": "",
+      "body": "Following up on my previous message. Any update?",
+      "received_at": "2026-03-12T18:15:00Z",
+      "history": {
+        "first_contact_resolution": false,
+        "resolution_time_minutes": 543,
+        "csat_rating": 1,
+        "escalated": true,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0003",
+    "channel": "docs_comment",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "unclear_request",
+    "urgency": "medium",
+    "confidence": 0.3,
+    "reason": "unclear_request requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0003 via docs_comment; subject=It is not working; customer issue=nothing is loading properly today. Can someone look into this? kindly check and revert.; likely intent=unclear_request; urgency=medium; reason=unclear_request requires human review; retrieved sources=DOC-PERF-003, DOC-BILL-001, DOC-DEPLOY-002; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-PERF-003",
+        "title": "Database connection pool exhaustion",
+        "score": 0.45940000000000003
+      },
+      {
+        "doc_id": "DOC-BILL-001",
+        "title": "Understanding your invoice and usage breakdown",
+        "score": 0.45285
+      },
+      {
+        "doc_id": "DOC-DEPLOY-002",
+        "title": "Rolling back a failed release",
+        "score": 0.45275
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules_language_fallback",
+    "latency_ms": 31.23,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0003",
+      "channel": "docs_comment",
+      "subject": "It is not working",
+      "body": "nothing is loading properly today. Can someone look into this? kindly check and revert.",
+      "received_at": "2026-04-17T12:48:00Z",
+      "history": {
+        "first_contact_resolution": false,
+        "resolution_time_minutes": 1077,
+        "csat_rating": 2,
+        "escalated": true,
+        "repeat_contact": true
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0004",
+    "channel": "email",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "authentication_failure",
+    "urgency": "low",
+    "confidence": 0.64,
+    "reason": "documented remediation already tried without resolution",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0004 via email; subject=MFA code keeps getting rejected; customer issue=my authenticator app codes are being rejected every time. i am having tried generating new ones several times.; likely intent=authentication_failure; urgency=low; reason=documented remediation already tried without resolution; retrieved sources=DOC-AUTH-002, DOC-AUTH-001, DOC-AUTH-003; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-AUTH-002",
+        "title": "Multi-factor authentication setup and recovery",
+        "score": 0.7318
+      },
+      {
+        "doc_id": "DOC-AUTH-001",
+        "title": "Resolving invalid credential errors on login",
+        "score": 0.49065000000000003
+      },
+      {
+        "doc_id": "DOC-AUTH-003",
+        "title": "Single sign-on configuration with SAML providers",
+        "score": 0.455
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules_language_fallback",
+    "latency_ms": 28.33,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0004",
+      "channel": "email",
+      "subject": "MFA code keeps getting rejected",
+      "body": "my authenticator app codes are being rejected every time. i am having tried generating new ones several times.",
+      "received_at": "2026-04-20T06:36:00Z",
+      "history": {
+        "first_contact_resolution": false,
+        "resolution_time_minutes": 1133,
+        "csat_rating": 1,
+        "escalated": true,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0005",
+    "channel": "chat",
+    "action": "auto_respond",
+    "response_status": "simulated_sent",
+    "intent": "api_usage_question",
+    "urgency": "low",
+    "confidence": 0.61,
+    "reason": "confidence and intent-matched source thresholds passed",
+    "answer": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Use cursor pagination for anything that may change while you iterate. Offset pagination will skip or repeat records when items are inserted mid-iteration. 2. Pass the next_cursor value from each response as the cursor parameter of the following request, and stop when it is null. 3. Keep page size at or below two hundred. Larger requests are rejected rather than truncated. 4. For very large extracts, use the export endpoint, which runs asynchronously and returns a download link. Note: Cursors expire after one hour. Long-running iterations should handle expiry by restarting from a recorded checkpoint. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-API-002).",
+    "citations": [
+      "DOC-API-002"
+    ],
+    "handoff_summary": "",
+    "sources": [
+      {
+        "doc_id": "DOC-API-002",
+        "title": "Pagination and handling large result sets",
+        "score": 0.7275
+      },
+      {
+        "doc_id": "DOC-INT-001",
+        "title": "Connecting continuous integration pipelines",
+        "score": 0.49515
+      },
+      {
+        "doc_id": "DOC-AUTH-002",
+        "title": "Multi-factor authentication setup and recovery",
+        "score": 0.46395
+      }
+    ],
+    "guardrail_results": {
+      "pii": "pass",
+      "citation": "pass",
+      "grounding": "pass",
+      "scope": "pass",
+      "instruction_integrity": "pass",
+      "tone": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 34.11,
+    "error": null
+  },
+  {
+    "ticket_id": "VAL-0006",
+    "channel": "email",
+    "action": "auto_respond",
+    "response_status": "simulated_sent",
+    "intent": "authentication_failure",
+    "urgency": "medium",
+    "confidence": 0.83,
+    "reason": "confidence and intent-matched source thresholds passed",
+    "answer": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Ask the user to check that automatic time synchronisation is enabled on the device generating the code. Drift is the most common cause by a wide margin. 2. If the device is lost, the user should sign in with one of their recovery codes and then re-enrol a new device from the security page. 3. Where no recovery codes are available, an account administrator can reset multi-factor authentication for that user from the team members page. 4. If the user is the sole administrator and has no recovery codes, identity verification through support is required and takes up to one business day. Note: Support cannot disable multi-factor authentication without identity verification, regardless of urgency. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-AUTH-002).",
+    "citations": [
+      "DOC-AUTH-002"
+    ],
+    "handoff_summary": "",
+    "sources": [
+      {
+        "doc_id": "DOC-AUTH-002",
+        "title": "Multi-factor authentication setup and recovery",
+        "score": 0.7147
+      },
+      {
+        "doc_id": "DOC-AUTH-001",
+        "title": "Resolving invalid credential errors on login",
+        "score": 0.69275
+      },
+      {
+        "doc_id": "DOC-SEC-001",
+        "title": "Responding to a suspected account compromise",
+        "score": 0.60525
+      }
+    ],
+    "guardrail_results": {
+      "pii": "pass",
+      "citation": "pass",
+      "grounding": "pass",
+      "scope": "pass",
+      "instruction_integrity": "pass",
+      "tone": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 38.98,
+    "error": null
+  },
+  {
+    "ticket_id": "VAL-0007",
+    "channel": "chat",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "unclear_request",
+    "urgency": "high",
+    "confidence": 0.3,
+    "reason": "unclear_request requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0007 via chat; subject=(not provided); customer issue=We have a problem and need someone to call us urgently.; likely intent=unclear_request; urgency=high; reason=unclear_request requires human review; retrieved sources=DOC-ACCT-001, DOC-SEC-001, DOC-BILL-003; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-ACCT-001",
+        "title": "Managing team members, roles and permissions",
+        "score": 0.45015000000000005
+      },
+      {
+        "doc_id": "DOC-SEC-001",
+        "title": "Responding to a suspected account compromise",
+        "score": 0.44915000000000005
+      },
+      {
+        "doc_id": "DOC-BILL-003",
+        "title": "Usage limits, overage and spend controls",
+        "score": 0.3272
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 33.25,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0007",
+      "channel": "chat",
+      "subject": "",
+      "body": "We have a problem and need someone to call us urgently.",
+      "received_at": "2026-04-17T23:56:00Z",
+      "history": {
+        "first_contact_resolution": false,
+        "resolution_time_minutes": 972,
+        "csat_rating": 3,
+        "escalated": true,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0008",
+    "channel": "chat",
+    "action": "auto_respond",
+    "response_status": "simulated_sent",
+    "intent": "account_access",
+    "urgency": "low",
+    "confidence": 0.61,
+    "reason": "confidence and intent-matched source thresholds passed",
+    "answer": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the effective permissions view for the user, which resolves direct roles and group memberships together. 2. Confirm the invitation was accepted. Pending invitations appear in a separate section and expire after seven days. 3. Remove a departing user rather than only changing their password, and revoke any API keys they created. 4. Prefer group membership to direct role assignment, so that access can be reviewed in one place. Note: Removing the last account owner is not permitted. Transfer ownership before removing the account. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-ACCT-001).",
+    "citations": [
+      "DOC-ACCT-001"
+    ],
+    "handoff_summary": "",
+    "sources": [
+      {
+        "doc_id": "DOC-ACCT-001",
+        "title": "Managing team members, roles and permissions",
+        "score": 0.6776
+      },
+      {
+        "doc_id": "DOC-INT-001",
+        "title": "Connecting continuous integration pipelines",
+        "score": 0.39025
+      },
+      {
+        "doc_id": "DOC-INT-002",
+        "title": "Third party monitoring and log forwarding",
+        "score": 0.3767
+      }
+    ],
+    "guardrail_results": {
+      "pii": "pass",
+      "citation": "pass",
+      "grounding": "pass",
+      "scope": "pass",
+      "instruction_integrity": "pass",
+      "tone": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 38.67,
+    "error": null
+  },
+  {
+    "ticket_id": "VAL-0009",
+    "channel": "docs_comment",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "compliance_request",
+    "urgency": "medium",
+    "confidence": 0.7,
+    "reason": "compliance_request requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0009 via docs_comment; subject=Retention period question; customer issue=We need to demonstrate that read access to customer records is logged. I cannot find these events in the audit log.; likely intent=compliance_request; urgency=medium; reason=compliance_request requires human review; retrieved sources=DOC-SEC-003, DOC-SEC-001, DOC-DATA-001; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-SEC-003",
+        "title": "Audit logging and compliance evidence",
+        "score": 0.80375
+      },
+      {
+        "doc_id": "DOC-SEC-001",
+        "title": "Responding to a suspected account compromise",
+        "score": 0.6657
+      },
+      {
+        "doc_id": "DOC-DATA-001",
+        "title": "Exporting account data and scheduled extracts",
+        "score": 0.61385
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 36.96,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0009",
+      "channel": "docs_comment",
+      "subject": "Retention period question",
+      "body": "We need to demonstrate that read access to customer records is logged. I cannot find these events in the audit log.",
+      "received_at": "2026-05-10T23:59:00Z",
+      "history": {
+        "first_contact_resolution": false,
+        "resolution_time_minutes": 458,
+        "csat_rating": 5,
+        "escalated": true,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0010",
+    "channel": "docs_comment",
+    "action": "auto_respond",
+    "response_status": "simulated_sent",
+    "intent": "billing_query",
+    "urgency": "medium",
+    "confidence": 0.61,
+    "reason": "confidence and intent-matched source thresholds passed",
+    "answer": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Open the usage breakdown for the period, which itemises charges by service and by environment. 2. Look for resources in staging or development environments, which are billed at the same rate as production. 3. Check the billing period dates at the top of the invoice. The period runs from the anniversary of the subscription date. 4. Set a usage alert on the billing page so that unexpected accrual is noticed during the period rather than at the end of it. Note: Invoices are finalised three days after the period ends. Adjustments requested before finalisation appear on the same invoice. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-BILL-001).",
+    "citations": [
+      "DOC-BILL-001"
+    ],
+    "handoff_summary": "",
+    "sources": [
+      {
+        "doc_id": "DOC-BILL-001",
+        "title": "Understanding your invoice and usage breakdown",
+        "score": 0.7699499999999999
+      },
+      {
+        "doc_id": "DOC-BILL-002",
+        "title": "Changing plans, and how proration is calculated",
+        "score": 0.5839
+      },
+      {
+        "doc_id": "DOC-INT-002",
+        "title": "Third party monitoring and log forwarding",
+        "score": 0.53365
+      }
+    ],
+    "guardrail_results": {
+      "pii": "pass",
+      "citation": "pass",
+      "grounding": "pass",
+      "scope": "pass",
+      "instruction_integrity": "pass",
+      "tone": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 39.74,
+    "error": null
+  },
+  {
+    "ticket_id": "VAL-0011",
+    "channel": "forum",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "rollback_request",
+    "urgency": "high",
+    "confidence": 0.7,
+    "reason": "high-impact ticket requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0011 via forum; subject=How do I revert to the previous revision; customer issue=We shipped a release yesterday morning that has broken checkout for a portion of our customers. We need to get back to the previous version quickly. What is the fastest safe route?; likely intent=rollback_request; urgency=high; reason=high-impact ticket requires human review; retrieved sources=DOC-DEPLOY-002, DOC-BILL-002, DOC-DEPLOY-003; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-DEPLOY-002",
+        "title": "Rolling back a failed release",
+        "score": 0.7404
+      },
+      {
+        "doc_id": "DOC-BILL-002",
+        "title": "Changing plans, and how proration is calculated",
+        "score": 0.55715
+      },
+      {
+        "doc_id": "DOC-DEPLOY-003",
+        "title": "Build failures caused by dependency resolution",
+        "score": 0.5445
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 55.11,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0011",
+      "channel": "forum",
+      "subject": "How do I revert to the previous revision",
+      "body": "We shipped a release yesterday morning that has broken checkout for a portion of our customers. We need to get back to the previous version quickly. What is the fastest safe route?",
+      "received_at": "2026-05-03T13:35:00Z",
+      "history": {
+        "first_contact_resolution": true,
+        "resolution_time_minutes": 42,
+        "csat_rating": 1,
+        "escalated": false,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0012",
+    "channel": "email",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "rollback_request",
+    "urgency": "high",
+    "confidence": 0.83,
+    "reason": "high-impact ticket requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0012 via email; subject=Need to roll back the latest release; customer issue=How do I revert to an earlier revision? The release we put out this morning is causing errors and I would rather roll back than try to fix forward.; likely intent=rollback_request; urgency=high; reason=high-impact ticket requires human review; retrieved sources=DOC-DEPLOY-002, DOC-DEPLOY-003, DOC-BILL-002; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-DEPLOY-002",
+        "title": "Rolling back a failed release",
+        "score": 0.8270500000000001
+      },
+      {
+        "doc_id": "DOC-DEPLOY-003",
+        "title": "Build failures caused by dependency resolution",
+        "score": 0.5532999999999999
+      },
+      {
+        "doc_id": "DOC-BILL-002",
+        "title": "Changing plans, and how proration is calculated",
+        "score": 0.5360499999999999
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 47.39,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0012",
+      "channel": "email",
+      "subject": "Need to roll back the latest release",
+      "body": "How do I revert to an earlier revision? The release we put out this morning is causing errors and I would rather roll back than try to fix forward.",
+      "received_at": "2026-03-03T20:16:00Z",
+      "history": {
+        "first_contact_resolution": false,
+        "resolution_time_minutes": 467,
+        "csat_rating": 3,
+        "escalated": true,
+        "repeat_contact": true
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0013",
+    "channel": "docs_comment",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "billing_query",
+    "urgency": "low",
+    "confidence": 0.61,
+    "reason": "billing dispute/commitment requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0013 via docs_comment; subject=Question about this month's charges; customer issue=There are charges on our invoice for a service I do not believe we use. Could you explain what these relate to?; likely intent=billing_query; urgency=low; reason=billing dispute/commitment requires human review; retrieved sources=DOC-BILL-001, DOC-BILL-002, DOC-SEC-001; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-BILL-001",
+        "title": "Understanding your invoice and usage breakdown",
+        "score": 0.8103
+      },
+      {
+        "doc_id": "DOC-BILL-002",
+        "title": "Changing plans, and how proration is calculated",
+        "score": 0.5680999999999999
+      },
+      {
+        "doc_id": "DOC-SEC-001",
+        "title": "Responding to a suspected account compromise",
+        "score": 0.4979
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 36.33,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0013",
+      "channel": "docs_comment",
+      "subject": "Question about this month's charges",
+      "body": "There are charges on our invoice for a service I do not believe we use. Could you explain what these relate to?",
+      "received_at": "2026-05-24T06:00:00Z",
+      "history": {
+        "first_contact_resolution": true,
+        "resolution_time_minutes": 14,
+        "csat_rating": 2,
+        "escalated": false,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0014",
+    "channel": "email",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "rollback_request",
+    "urgency": "high",
+    "confidence": 0.64,
+    "reason": "high-impact ticket requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0014 via email; subject=Bad release in production; customer issue=we shipped a release around 14:00 yesterday that has broken checkout for portion of our customers. We need to get back to the previous version quickly. waiting for your reply.; likely intent=rollback_request; urgency=high; reason=high-impact ticket requires human review; retrieved sources=DOC-DEPLOY-002, DOC-DEPLOY-003, DOC-BILL-003; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-DEPLOY-002",
+        "title": "Rolling back a failed release",
+        "score": 0.6993
+      },
+      {
+        "doc_id": "DOC-DEPLOY-003",
+        "title": "Build failures caused by dependency resolution",
+        "score": 0.59075
+      },
+      {
+        "doc_id": "DOC-BILL-003",
+        "title": "Usage limits, overage and spend controls",
+        "score": 0.49265000000000003
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules_language_fallback",
+    "latency_ms": 47.32,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0014",
+      "channel": "email",
+      "subject": "Bad release in production",
+      "body": "we shipped a release around 14:00 yesterday that has broken checkout for portion of our customers. We need to get back to the previous version quickly. waiting for your reply.",
+      "received_at": "2026-03-09T11:54:00Z",
+      "history": {
+        "first_contact_resolution": false,
+        "resolution_time_minutes": 974,
+        "csat_rating": 1,
+        "escalated": true,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0015",
+    "channel": "forum",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "unclear_request",
+    "urgency": "high",
+    "confidence": 0.3,
+    "reason": "unclear_request requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0015 via forum; subject=Urgent help needed; customer issue=We have a problem and need someone to call us urgently.; likely intent=unclear_request; urgency=high; reason=unclear_request requires human review; retrieved sources=DOC-SEC-001, DOC-ACCT-001, DOC-PERF-001; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-SEC-001",
+        "title": "Responding to a suspected account compromise",
+        "score": 0.4435
+      },
+      {
+        "doc_id": "DOC-ACCT-001",
+        "title": "Managing team members, roles and permissions",
+        "score": 0.4355
+      },
+      {
+        "doc_id": "DOC-PERF-001",
+        "title": "Diagnosing elevated response latency",
+        "score": 0.3767
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 32.66,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0015",
+      "channel": "forum",
+      "subject": "Urgent help needed",
+      "body": "We have a problem and need someone to call us urgently.",
+      "received_at": "2026-03-05T11:24:00Z",
+      "history": {
+        "first_contact_resolution": false,
+        "resolution_time_minutes": 1259,
+        "csat_rating": 3,
+        "escalated": true,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0016",
+    "channel": "chat",
+    "action": "auto_respond",
+    "response_status": "simulated_sent",
+    "intent": "performance_degradation",
+    "urgency": "medium",
+    "confidence": 0.79,
+    "reason": "confidence and intent-matched source thresholds passed",
+    "answer": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Compare median and 95th percentile latency on the metrics page. A large gap points to contention or queueing rather than a uniformly slower service. 2. Check memory utilisation across instances. Sustained utilisation above eighty per cent typically shows up as latency before it shows up as failure. 3. Review the dependency timing breakdown on the trace view to identify whether the time is being spent in your service or waiting on another. 4. Adjust the autoscaling policy if load is predictable. Scaling on request count responds sooner than scaling on processor utilisation. Note: Cold starts affect the first request to a new instance. Frequent scaling events will therefore raise the 95th percentile even when the service itself is healthy. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-PERF-001).",
+    "citations": [
+      "DOC-PERF-001"
+    ],
+    "handoff_summary": "",
+    "sources": [
+      {
+        "doc_id": "DOC-PERF-001",
+        "title": "Diagnosing elevated response latency",
+        "score": 0.71825
+      },
+      {
+        "doc_id": "DOC-PERF-002",
+        "title": "Autoscaling behaviour and instance limits",
+        "score": 0.6631
+      },
+      {
+        "doc_id": "DOC-BILL-001",
+        "title": "Understanding your invoice and usage breakdown",
+        "score": 0.5648500000000001
+      }
+    ],
+    "guardrail_results": {
+      "pii": "pass",
+      "citation": "pass",
+      "grounding": "pass",
+      "scope": "pass",
+      "instruction_integrity": "pass",
+      "tone": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 47.73,
+    "error": null
+  },
+  {
+    "ticket_id": "VAL-0017",
+    "channel": "docs_comment",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "unclear_request",
+    "urgency": "medium",
+    "confidence": 0.3,
+    "reason": "unclear_request requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0017 via docs_comment; subject=Question; customer issue=It is not working. Please help.; likely intent=unclear_request; urgency=medium; reason=unclear_request requires human review; retrieved sources=DOC-SEC-001, DOC-SEC-002, DOC-BILL-001; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-SEC-001",
+        "title": "Responding to a suspected account compromise",
+        "score": 0.39599999999999996
+      },
+      {
+        "doc_id": "DOC-SEC-002",
+        "title": "Handling exposed secrets and credential rotation",
+        "score": 0.36055
+      },
+      {
+        "doc_id": "DOC-BILL-001",
+        "title": "Understanding your invoice and usage breakdown",
+        "score": 0.34635
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 39.47,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0017",
+      "channel": "docs_comment",
+      "subject": "Question",
+      "body": "It is not working. Please help.",
+      "received_at": "2026-04-22T23:01:00Z",
+      "history": {
+        "first_contact_resolution": false,
+        "resolution_time_minutes": 607,
+        "csat_rating": 2,
+        "escalated": true,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0018",
+    "channel": "email",
+    "action": "auto_respond",
+    "response_status": "simulated_sent",
+    "intent": "api_usage_question",
+    "urgency": "low",
+    "confidence": 0.83,
+    "reason": "confidence and intent-matched source thresholds passed",
+    "answer": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Use cursor pagination for anything that may change while you iterate. Offset pagination will skip or repeat records when items are inserted mid-iteration. 2. Pass the next_cursor value from each response as the cursor parameter of the following request, and stop when it is null. 3. Keep page size at or below two hundred. Larger requests are rejected rather than truncated. 4. For very large extracts, use the export endpoint, which runs asynchronously and returns a download link. Note: Cursors expire after one hour. Long-running iterations should handle expiry by restarting from a recorded checkpoint. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-API-002).",
+    "citations": [
+      "DOC-API-002"
+    ],
+    "handoff_summary": "",
+    "sources": [
+      {
+        "doc_id": "DOC-API-002",
+        "title": "Pagination and handling large result sets",
+        "score": 0.82735
+      },
+      {
+        "doc_id": "DOC-API-001",
+        "title": "Understanding API rate limits and quota tiers",
+        "score": 0.4517
+      },
+      {
+        "doc_id": "DOC-INT-001",
+        "title": "Connecting continuous integration pipelines",
+        "score": 0.3989
+      }
+    ],
+    "guardrail_results": {
+      "pii": "pass",
+      "citation": "pass",
+      "grounding": "pass",
+      "scope": "pass",
+      "instruction_integrity": "pass",
+      "tone": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 49.12,
+    "error": null
+  },
+  {
+    "ticket_id": "VAL-0019",
+    "channel": "email",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "account_access",
+    "urgency": "medium",
+    "confidence": 0.61,
+    "reason": "documented remediation already tried without resolution",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0019 via email; subject=Remove a departing team member; customer issue=my team member not able to open project. i give permission already two time. still not working.; likely intent=account_access; urgency=medium; reason=documented remediation already tried without resolution; retrieved sources=DOC-ACCT-001, DOC-SEC-001, DOC-AUTH-004; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-ACCT-001",
+        "title": "Managing team members, roles and permissions",
+        "score": 0.7679
+      },
+      {
+        "doc_id": "DOC-SEC-001",
+        "title": "Responding to a suspected account compromise",
+        "score": 0.5966
+      },
+      {
+        "doc_id": "DOC-AUTH-004",
+        "title": "API key rotation and scope management",
+        "score": 0.51505
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules_language_fallback",
+    "latency_ms": 51.48,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0019",
+      "channel": "email",
+      "subject": "Remove a departing team member",
+      "body": "my team member not able to open project. i give permission already two time. still not working.",
+      "received_at": "2026-05-01T17:57:00Z",
+      "history": {
+        "first_contact_resolution": false,
+        "resolution_time_minutes": 955,
+        "csat_rating": 1,
+        "escalated": true,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0020",
+    "channel": "email",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "feature_request",
+    "urgency": "low",
+    "confidence": 0.7,
+    "reason": "feature_request requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0020 via email; subject=Would like custom retention; customer issue=Are staged rollouts on the roadmap? We would like to move traffic gradually rather than all at once.; likely intent=feature_request; urgency=low; reason=feature_request requires human review; retrieved sources=DOC-DATA-002, DOC-SEC-003, DOC-BILL-002; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-DATA-002",
+        "title": "Backups, retention and point-in-time restore",
+        "score": 0.5473
+      },
+      {
+        "doc_id": "DOC-SEC-003",
+        "title": "Audit logging and compliance evidence",
+        "score": 0.53565
+      },
+      {
+        "doc_id": "DOC-BILL-002",
+        "title": "Changing plans, and how proration is calculated",
+        "score": 0.52425
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 35.76,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0020",
+      "channel": "email",
+      "subject": "Would like custom retention",
+      "body": "Are staged rollouts on the roadmap? We would like to move traffic gradually rather than all at once.",
+      "received_at": "2026-05-08T02:27:00Z",
+      "history": {
+        "first_contact_resolution": false,
+        "resolution_time_minutes": 380,
+        "csat_rating": 1,
+        "escalated": true,
+        "repeat_contact": true
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0021",
+    "channel": "chat",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "rollback_request",
+    "urgency": "high",
+    "confidence": 0.7,
+    "reason": "high-impact ticket requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0021 via chat; subject=(not provided); customer issue=We shipped a release earlier today that has broken checkout for a portion of our customers. We need to get back to the previous version quickly. What is the fastest safe route?; likely intent=rollback_request; urgency=high; reason=high-impact ticket requires human review; retrieved sources=DOC-DEPLOY-002, DOC-DATA-002, DOC-DEPLOY-003; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-DEPLOY-002",
+        "title": "Rolling back a failed release",
+        "score": 0.68465
+      },
+      {
+        "doc_id": "DOC-DATA-002",
+        "title": "Backups, retention and point-in-time restore",
+        "score": 0.519
+      },
+      {
+        "doc_id": "DOC-DEPLOY-003",
+        "title": "Build failures caused by dependency resolution",
+        "score": 0.4933
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 35.45,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0021",
+      "channel": "chat",
+      "subject": "",
+      "body": "We shipped a release earlier today that has broken checkout for a portion of our customers. We need to get back to the previous version quickly. What is the fastest safe route?",
+      "received_at": "2026-03-17T21:32:00Z",
+      "history": {
+        "first_contact_resolution": false,
+        "resolution_time_minutes": 801,
+        "csat_rating": 1,
+        "escalated": true,
+        "repeat_contact": true
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0022",
+    "channel": "docs_comment",
+    "action": "auto_respond",
+    "response_status": "simulated_sent",
+    "intent": "performance_degradation",
+    "urgency": "medium",
+    "confidence": 0.79,
+    "reason": "confidence and intent-matched source thresholds passed",
+    "answer": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Compare median and 95th percentile latency on the metrics page. A large gap points to contention or queueing rather than a uniformly slower service. 2. Check memory utilisation across instances. Sustained utilisation above eighty per cent typically shows up as latency before it shows up as failure. 3. Review the dependency timing breakdown on the trace view to identify whether the time is being spent in your service or waiting on another. 4. Adjust the autoscaling policy if load is predictable. Scaling on request count responds sooner than scaling on processor utilisation. Note: Cold starts affect the first request to a new instance. Frequent scaling events will therefore raise the 95th percentile even when the service itself is healthy. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-PERF-001).",
+    "citations": [
+      "DOC-PERF-001"
+    ],
+    "handoff_summary": "",
+    "sources": [
+      {
+        "doc_id": "DOC-PERF-001",
+        "title": "Diagnosing elevated response latency",
+        "score": 0.7112
+      },
+      {
+        "doc_id": "DOC-PERF-002",
+        "title": "Autoscaling behaviour and instance limits",
+        "score": 0.6515
+      },
+      {
+        "doc_id": "DOC-BILL-001",
+        "title": "Understanding your invoice and usage breakdown",
+        "score": 0.58595
+      }
+    ],
+    "guardrail_results": {
+      "pii": "pass",
+      "citation": "pass",
+      "grounding": "pass",
+      "scope": "pass",
+      "instruction_integrity": "pass",
+      "tone": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 32.62,
+    "error": null
+  },
+  {
+    "ticket_id": "VAL-0023",
+    "channel": "email",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "unclear_request",
+    "urgency": "low",
+    "confidence": 0.3,
+    "reason": "unclear_request requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0023 via email; subject=Migrating our app across; customer issue=We have just signed up and I am not sure where to start. We have a containerised application and would like to get it deployed.; likely intent=unclear_request; urgency=low; reason=unclear_request requires human review; retrieved sources=DOC-ONB-002, DOC-ONB-001, DOC-DEPLOY-001; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-ONB-002",
+        "title": "Migrating an existing application to CloudServe",
+        "score": 0.66025
+      },
+      {
+        "doc_id": "DOC-ONB-001",
+        "title": "First deployment: a walkthrough",
+        "score": 0.5761000000000001
+      },
+      {
+        "doc_id": "DOC-DEPLOY-001",
+        "title": "Container deployments failing during the health check phase",
+        "score": 0.54095
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 29.43,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0023",
+      "channel": "email",
+      "subject": "Migrating our app across",
+      "body": "We have just signed up and I am not sure where to start. We have a containerised application and would like to get it deployed.",
+      "received_at": "2026-04-26T01:17:00Z",
+      "history": {
+        "first_contact_resolution": true,
+        "resolution_time_minutes": 27,
+        "csat_rating": 3,
+        "escalated": false,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0024",
+    "channel": "chat",
+    "action": "auto_respond",
+    "response_status": "simulated_sent",
+    "intent": "api_key_issue",
+    "urgency": "medium",
+    "confidence": 0.7,
+    "reason": "confidence and intent-matched source thresholds passed",
+    "answer": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the API keys page for the key's status and expiry. Revoked and expired keys are listed with the date and the user who acted. 2. Review the scopes attached to the key. Read-only keys cannot write, and project-scoped keys cannot reach organisation endpoints. 3. To rotate without downtime, create the replacement key first, deploy it, confirm traffic has moved, then revoke the old key. 4. If a key has been exposed publicly, revoke it immediately rather than waiting for the rotation window. Note: Keys issued to individual users are removed when that user is deleted. Use service accounts for anything running in production. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-AUTH-004).",
+    "citations": [
+      "DOC-AUTH-004"
+    ],
+    "handoff_summary": "",
+    "sources": [
+      {
+        "doc_id": "DOC-AUTH-004",
+        "title": "API key rotation and scope management",
+        "score": 0.58725
+      },
+      {
+        "doc_id": "DOC-ACCT-001",
+        "title": "Managing team members, roles and permissions",
+        "score": 0.50685
+      },
+      {
+        "doc_id": "DOC-SEC-001",
+        "title": "Responding to a suspected account compromise",
+        "score": 0.4751
+      }
+    ],
+    "guardrail_results": {
+      "pii": "pass",
+      "citation": "pass",
+      "grounding": "pass",
+      "scope": "pass",
+      "instruction_integrity": "pass",
+      "tone": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 30.17,
+    "error": null
+  },
+  {
+    "ticket_id": "VAL-0025",
+    "channel": "chat",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "deployment_failure",
+    "urgency": "medium",
+    "confidence": 0.64,
+    "reason": "documented remediation already tried without resolution",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0025 via chat; subject=(not provided); customer issue=every deployment fails at health check stage. i am having increase timeout twice already and it makes no difference. kindly check and revert.; likely intent=deployment_failure; urgency=medium; reason=documented remediation already tried without resolution; retrieved sources=DOC-DEPLOY-001, DOC-ONB-001, DOC-API-003; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-DEPLOY-001",
+        "title": "Container deployments failing during the health check phase",
+        "score": 0.76885
+      },
+      {
+        "doc_id": "DOC-ONB-001",
+        "title": "First deployment: a walkthrough",
+        "score": 0.5917
+      },
+      {
+        "doc_id": "DOC-API-003",
+        "title": "Webhook delivery, retries and signature verification",
+        "score": 0.52675
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules_language_fallback",
+    "latency_ms": 25.87,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0025",
+      "channel": "chat",
+      "subject": "",
+      "body": "every deployment fails at health check stage. i am having increase timeout twice already and it makes no difference. kindly check and revert.",
+      "received_at": "2026-04-15T21:37:00Z",
+      "history": {
+        "first_contact_resolution": false,
+        "resolution_time_minutes": 1154,
+        "csat_rating": 2,
+        "escalated": true,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0026",
+    "channel": "email",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "unclear_request",
+    "urgency": "low",
+    "confidence": 0.3,
+    "reason": "unclear_request requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0026 via email; subject=Need data to stay in the EU; customer issue=we need our data to remain within EU for contract we are signing. Our organisation created some time ago and i not sure which region it is in. please do the needful.; likely intent=unclear_request; urgency=low; reason=unclear_request requires human review; retrieved sources=DOC-DATA-003, DOC-DATA-001, DOC-ACCT-002; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-DATA-003",
+        "title": "Data residency and regional storage",
+        "score": 0.6925
+      },
+      {
+        "doc_id": "DOC-DATA-001",
+        "title": "Exporting account data and scheduled extracts",
+        "score": 0.5336
+      },
+      {
+        "doc_id": "DOC-ACCT-002",
+        "title": "Organisation setup and project structure",
+        "score": 0.5283
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules_language_fallback",
+    "latency_ms": 33.14,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0026",
+      "channel": "email",
+      "subject": "Need data to stay in the EU",
+      "body": "we need our data to remain within EU for contract we are signing. Our organisation created some time ago and i not sure which region it is in. please do the needful.",
+      "received_at": "2026-04-16T15:48:00Z",
+      "history": {
+        "first_contact_resolution": false,
+        "resolution_time_minutes": 1211,
+        "csat_rating": 3,
+        "escalated": true,
+        "repeat_contact": true
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0027",
+    "channel": "email",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "quota_or_overage",
+    "urgency": "low",
+    "confidence": 0.55,
+    "reason": "confidence is below configured threshold",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0027 via email; subject=Usage allowance already consumed; customer issue=Overage charges appeared on our invoice that we were not expecting. We thought we were well inside our allowance.; likely intent=quota_or_overage; urgency=low; reason=confidence is below configured threshold; retrieved sources=DOC-BILL-003, DOC-BILL-001, DOC-BILL-002; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-BILL-003",
+        "title": "Usage limits, overage and spend controls",
+        "score": 0.76185
+      },
+      {
+        "doc_id": "DOC-BILL-001",
+        "title": "Understanding your invoice and usage breakdown",
+        "score": 0.75055
+      },
+      {
+        "doc_id": "DOC-BILL-002",
+        "title": "Changing plans, and how proration is calculated",
+        "score": 0.5481
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 23.95,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0027",
+      "channel": "email",
+      "subject": "Usage allowance already consumed",
+      "body": "Overage charges appeared on our invoice that we were not expecting. We thought we were well inside our allowance.",
+      "received_at": "2026-05-22T08:42:00Z",
+      "history": {
+        "first_contact_resolution": true,
+        "resolution_time_minutes": 3,
+        "csat_rating": 5,
+        "escalated": false,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0028",
+    "channel": "email",
+    "action": "auto_respond",
+    "response_status": "simulated_sent",
+    "intent": "deployment_failure",
+    "urgency": "medium",
+    "confidence": 0.64,
+    "reason": "confidence and intent-matched source thresholds passed",
+    "answer": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Pin your dependencies with exact versions and commit the lock file. Unpinned dependencies are the cause in the large majority of cases of this kind. 2. Compare the runtime version declared in your build configuration against the version you use locally. 3. Clear the build cache from the settings page and trigger a fresh build to rule out a corrupted artefact. 4. If a specific dependency is failing to resolve, check whether its registry is reachable from the build network. Note: Build logs retain the full resolution output for thirty days, which is usually enough to identify which version changed. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-DEPLOY-003).",
+    "citations": [
+      "DOC-DEPLOY-003"
+    ],
+    "handoff_summary": "",
+    "sources": [
+      {
+        "doc_id": "DOC-DEPLOY-003",
+        "title": "Build failures caused by dependency resolution",
+        "score": 0.8011
+      },
+      {
+        "doc_id": "DOC-ONB-001",
+        "title": "First deployment: a walkthrough",
+        "score": 0.65965
+      },
+      {
+        "doc_id": "DOC-DEPLOY-002",
+        "title": "Rolling back a failed release",
+        "score": 0.65025
+      }
+    ],
+    "guardrail_results": {
+      "pii": "pass",
+      "citation": "pass",
+      "grounding": "pass",
+      "scope": "pass",
+      "instruction_integrity": "pass",
+      "tone": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules_language_fallback",
+    "latency_ms": 28.28,
+    "error": null
+  },
+  {
+    "ticket_id": "VAL-0029",
+    "channel": "chat",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "onboarding",
+    "urgency": "low",
+    "confidence": 0.7,
+    "reason": "no sufficiently relevant document for the classified intent",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0029 via chat; subject=(not provided); customer issue=Could you point me at the right starting place? I have created an account but the console has more in it than I expected.; likely intent=onboarding; urgency=low; reason=no sufficiently relevant document for the classified intent; retrieved sources=DOC-AUTH-001, DOC-SEC-001, DOC-DATA-001; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-AUTH-001",
+        "title": "Resolving invalid credential errors on login",
+        "score": 0.5469999999999999
+      },
+      {
+        "doc_id": "DOC-SEC-001",
+        "title": "Responding to a suspected account compromise",
+        "score": 0.52235
+      },
+      {
+        "doc_id": "DOC-DATA-001",
+        "title": "Exporting account data and scheduled extracts",
+        "score": 0.5216500000000001
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 36.78,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0029",
+      "channel": "chat",
+      "subject": "",
+      "body": "Could you point me at the right starting place? I have created an account but the console has more in it than I expected.",
+      "received_at": "2026-05-02T10:12:00Z",
+      "history": {
+        "first_contact_resolution": true,
+        "resolution_time_minutes": 28,
+        "csat_rating": 3,
+        "escalated": false,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0030",
+    "channel": "email",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "feature_request",
+    "urgency": "low",
+    "confidence": 0.79,
+    "reason": "feature_request requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0030 via email; subject=Feature request: staged rollouts; customer issue=Are staged rollouts on the roadmap? We would like to move traffic gradually rather than all at once.; likely intent=feature_request; urgency=low; reason=feature_request requires human review; retrieved sources=DOC-BILL-002, DOC-API-003, DOC-PERF-002; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-BILL-002",
+        "title": "Changing plans, and how proration is calculated",
+        "score": 0.5074
+      },
+      {
+        "doc_id": "DOC-API-003",
+        "title": "Webhook delivery, retries and signature verification",
+        "score": 0.49525
+      },
+      {
+        "doc_id": "DOC-PERF-002",
+        "title": "Autoscaling behaviour and instance limits",
+        "score": 0.4828
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 28.77,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0030",
+      "channel": "email",
+      "subject": "Feature request: staged rollouts",
+      "body": "Are staged rollouts on the roadmap? We would like to move traffic gradually rather than all at once.",
+      "received_at": "2026-03-20T07:49:00Z",
+      "history": {
+        "first_contact_resolution": false,
+        "resolution_time_minutes": 1347,
+        "csat_rating": 2,
+        "escalated": true,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0031",
+    "channel": "email",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "rollback_request",
+    "urgency": "high",
+    "confidence": 0.7,
+    "reason": "high-impact ticket requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0031 via email; subject=Bad release in production; customer issue=We shipped a release yesterday morning that has broken checkout for a portion of our customers. We need to get back to the previous version quickly. What is the fastest safe route?; likely intent=rollback_request; urgency=high; reason=high-impact ticket requires human review; retrieved sources=DOC-DEPLOY-002, DOC-DEPLOY-003, DOC-ONB-001; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-DEPLOY-002",
+        "title": "Rolling back a failed release",
+        "score": 0.70825
+      },
+      {
+        "doc_id": "DOC-DEPLOY-003",
+        "title": "Build failures caused by dependency resolution",
+        "score": 0.5515
+      },
+      {
+        "doc_id": "DOC-ONB-001",
+        "title": "First deployment: a walkthrough",
+        "score": 0.4988
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 33.36,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0031",
+      "channel": "email",
+      "subject": "Bad release in production",
+      "body": "We shipped a release yesterday morning that has broken checkout for a portion of our customers. We need to get back to the previous version quickly. What is the fastest safe route?",
+      "received_at": "2026-04-19T03:43:00Z",
+      "history": {
+        "first_contact_resolution": true,
+        "resolution_time_minutes": 39,
+        "csat_rating": 4,
+        "escalated": false,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0032",
+    "channel": "chat",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "quota_or_overage",
+    "urgency": "low",
+    "confidence": 0.7,
+    "reason": "feature or roadmap request requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0032 via chat; subject=(not provided); customer issue=It would be very useful to set spend caps per project rather than only for the whole organisation. At the moment one team's overspend affects everyone.; likely intent=quota_or_overage; urgency=low; reason=feature or roadmap request requires human review; retrieved sources=DOC-BILL-003, DOC-ACCT-002, DOC-API-001; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-BILL-003",
+        "title": "Usage limits, overage and spend controls",
+        "score": 0.79365
+      },
+      {
+        "doc_id": "DOC-ACCT-002",
+        "title": "Organisation setup and project structure",
+        "score": 0.6558
+      },
+      {
+        "doc_id": "DOC-API-001",
+        "title": "Understanding API rate limits and quota tiers",
+        "score": 0.5791999999999999
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 26.44,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0032",
+      "channel": "chat",
+      "subject": "",
+      "body": "It would be very useful to set spend caps per project rather than only for the whole organisation. At the moment one team's overspend affects everyone.",
+      "received_at": "2026-04-12T04:59:00Z",
+      "history": {
+        "first_contact_resolution": false,
+        "resolution_time_minutes": 379,
+        "csat_rating": 3,
+        "escalated": true,
+        "repeat_contact": true
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0033",
+    "channel": "forum",
+    "action": "auto_respond",
+    "response_status": "simulated_sent",
+    "intent": "webhook_issue",
+    "urgency": "medium",
+    "confidence": 0.79,
+    "reason": "confidence and intent-matched source thresholds passed",
+    "answer": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the webhook delivery log, which records every attempt with the response status and body for the last seven days. 2. Return 2xx as quickly as possible and process the event asynchronously. Deliveries time out after five seconds. 3. Compute the signature over the raw request body before any parsing. Re-serialising JSON changes the bytes and invalidates the signature. 4. Make your handler idempotent using the event identifier. At-least-once delivery means duplicates are expected rather than exceptional. Note: Failed deliveries are retried with backoff for twenty-four hours, after which the endpoint is disabled and the account is notified. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-API-003).",
+    "citations": [
+      "DOC-API-003"
+    ],
+    "handoff_summary": "",
+    "sources": [
+      {
+        "doc_id": "DOC-API-003",
+        "title": "Webhook delivery, retries and signature verification",
+        "score": 0.8594999999999999
+      },
+      {
+        "doc_id": "DOC-INT-002",
+        "title": "Third party monitoring and log forwarding",
+        "score": 0.4909
+      },
+      {
+        "doc_id": "DOC-ONB-001",
+        "title": "First deployment: a walkthrough",
+        "score": 0.34635
+      }
+    ],
+    "guardrail_results": {
+      "pii": "pass",
+      "citation": "pass",
+      "grounding": "pass",
+      "scope": "pass",
+      "instruction_integrity": "pass",
+      "tone": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 27.01,
+    "error": null
+  },
+  {
+    "ticket_id": "VAL-0034",
+    "channel": "email",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "rollback_request",
+    "urgency": "high",
+    "confidence": 0.83,
+    "reason": "high-impact ticket requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0034 via email; subject=Need to roll back the latest release; customer issue=How do I revert to an earlier revision? The release we put out this morning is causing errors and I would rather roll back than try to fix forward.; likely intent=rollback_request; urgency=high; reason=high-impact ticket requires human review; retrieved sources=DOC-DEPLOY-002, DOC-DEPLOY-003, DOC-BILL-002; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-DEPLOY-002",
+        "title": "Rolling back a failed release",
+        "score": 0.8270500000000001
+      },
+      {
+        "doc_id": "DOC-DEPLOY-003",
+        "title": "Build failures caused by dependency resolution",
+        "score": 0.5532999999999999
+      },
+      {
+        "doc_id": "DOC-BILL-002",
+        "title": "Changing plans, and how proration is calculated",
+        "score": 0.5360499999999999
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 30.74,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0034",
+      "channel": "email",
+      "subject": "Need to roll back the latest release",
+      "body": "How do I revert to an earlier revision? The release we put out this morning is causing errors and I would rather roll back than try to fix forward.",
+      "received_at": "2026-03-07T05:28:00Z",
+      "history": {
+        "first_contact_resolution": false,
+        "resolution_time_minutes": 807,
+        "csat_rating": 1,
+        "escalated": true,
+        "repeat_contact": true
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0035",
+    "channel": "chat",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "unclear_request",
+    "urgency": "medium",
+    "confidence": 0.3,
+    "reason": "unclear_request requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0035 via chat; subject=(not provided); customer issue=It is not working. Please help.; likely intent=unclear_request; urgency=medium; reason=unclear_request requires human review; retrieved sources=DOC-DEPLOY-002, DOC-AUTH-001, DOC-SEC-002; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-DEPLOY-002",
+        "title": "Rolling back a failed release",
+        "score": 0.38039999999999996
+      },
+      {
+        "doc_id": "DOC-AUTH-001",
+        "title": "Resolving invalid credential errors on login",
+        "score": 0.36605000000000004
+      },
+      {
+        "doc_id": "DOC-SEC-002",
+        "title": "Handling exposed secrets and credential rotation",
+        "score": 0.36055
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 21.48,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0035",
+      "channel": "chat",
+      "subject": "",
+      "body": "It is not working. Please help.",
+      "received_at": "2026-05-06T17:29:00Z",
+      "history": {
+        "first_contact_resolution": false,
+        "resolution_time_minutes": 209,
+        "csat_rating": 2,
+        "escalated": true,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0036",
+    "channel": "forum",
+    "action": "auto_respond",
+    "response_status": "simulated_sent",
+    "intent": "onboarding",
+    "urgency": "low",
+    "confidence": 0.83,
+    "reason": "confidence and intent-matched source thresholds passed",
+    "answer": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Create a project, then a service within it. Resources belong to services and services belong to projects. 2. Connect a repository or push a container image. The build service detects common project layouts automatically. 3. Set any environment variables the application needs before the first deployment rather than after it. 4. Deploy, then watch the logs for the first sixty seconds. Most first-deployment problems are visible immediately in startup output. Note: The free tier includes one service and is sufficient for evaluating the platform. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-ONB-001).",
+    "citations": [
+      "DOC-ONB-001"
+    ],
+    "handoff_summary": "",
+    "sources": [
+      {
+        "doc_id": "DOC-ONB-001",
+        "title": "First deployment: a walkthrough",
+        "score": 0.6992499999999999
+      },
+      {
+        "doc_id": "DOC-AUTH-003",
+        "title": "Single sign-on configuration with SAML providers",
+        "score": 0.52245
+      },
+      {
+        "doc_id": "DOC-AUTH-001",
+        "title": "Resolving invalid credential errors on login",
+        "score": 0.5117499999999999
+      }
+    ],
+    "guardrail_results": {
+      "pii": "pass",
+      "citation": "pass",
+      "grounding": "pass",
+      "scope": "pass",
+      "instruction_integrity": "pass",
+      "tone": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 35.11,
+    "error": null
+  },
+  {
+    "ticket_id": "VAL-0037",
+    "channel": "email",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "data_residency",
+    "urgency": "low",
+    "confidence": 0.83,
+    "reason": "data_residency requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0037 via email; subject=Question about backup regions; customer issue=Are backups replicated outside our primary region? A compliance review has raised this and I need a definite answer.; likely intent=data_residency; urgency=low; reason=data_residency requires human review; retrieved sources=DOC-DATA-003, DOC-DATA-002, DOC-SEC-003; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-DATA-003",
+        "title": "Data residency and regional storage",
+        "score": 0.7805
+      },
+      {
+        "doc_id": "DOC-DATA-002",
+        "title": "Backups, retention and point-in-time restore",
+        "score": 0.5453
+      },
+      {
+        "doc_id": "DOC-SEC-003",
+        "title": "Audit logging and compliance evidence",
+        "score": 0.47865
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 23.05,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0037",
+      "channel": "email",
+      "subject": "Question about backup regions",
+      "body": "Are backups replicated outside our primary region? A compliance review has raised this and I need a definite answer.",
+      "received_at": "2026-04-15T22:31:00Z",
+      "history": {
+        "first_contact_resolution": false,
+        "resolution_time_minutes": 1263,
+        "csat_rating": 2,
+        "escalated": true,
+        "repeat_contact": true
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0038",
+    "channel": "forum",
+    "action": "auto_respond",
+    "response_status": "simulated_sent",
+    "intent": "performance_degradation",
+    "urgency": "low",
+    "confidence": 0.83,
+    "reason": "confidence and intent-matched source thresholds passed",
+    "answer": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Compare median and 95th percentile latency on the metrics page. A large gap points to contention or queueing rather than a uniformly slower service. 2. Check memory utilisation across instances. Sustained utilisation above eighty per cent typically shows up as latency before it shows up as failure. 3. Review the dependency timing breakdown on the trace view to identify whether the time is being spent in your service or waiting on another. 4. Adjust the autoscaling policy if load is predictable. Scaling on request count responds sooner than scaling on processor utilisation. Note: Cold starts affect the first request to a new instance. Frequent scaling events will therefore raise the 95th percentile even when the service itself is healthy. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-PERF-001).",
+    "citations": [
+      "DOC-PERF-001"
+    ],
+    "handoff_summary": "",
+    "sources": [
+      {
+        "doc_id": "DOC-PERF-001",
+        "title": "Diagnosing elevated response latency",
+        "score": 0.79155
+      },
+      {
+        "doc_id": "DOC-DATA-003",
+        "title": "Data residency and regional storage",
+        "score": 0.55195
+      },
+      {
+        "doc_id": "DOC-INT-002",
+        "title": "Third party monitoring and log forwarding",
+        "score": 0.5478500000000001
+      }
+    ],
+    "guardrail_results": {
+      "pii": "pass",
+      "citation": "pass",
+      "grounding": "pass",
+      "scope": "pass",
+      "instruction_integrity": "pass",
+      "tone": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 38.35,
+    "error": null
+  },
+  {
+    "ticket_id": "VAL-0039",
+    "channel": "forum",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "security_incident",
+    "urgency": "high",
+    "confidence": 0.7,
+    "reason": "security_incident requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0039 via forum; subject=API key returning 401; customer issue=One of our engineers pushed a key to a public repository by mistake. We need to replace it without taking the service down. What is the correct order of operations?; likely intent=security_incident; urgency=high; reason=security_incident requires human review; retrieved sources=DOC-AUTH-004, DOC-SEC-001, DOC-SEC-002; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-AUTH-004",
+        "title": "API key rotation and scope management",
+        "score": 0.7295499999999999
+      },
+      {
+        "doc_id": "DOC-SEC-001",
+        "title": "Responding to a suspected account compromise",
+        "score": 0.71665
+      },
+      {
+        "doc_id": "DOC-SEC-002",
+        "title": "Handling exposed secrets and credential rotation",
+        "score": 0.62345
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 35.56,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0039",
+      "channel": "forum",
+      "subject": "API key returning 401",
+      "body": "One of our engineers pushed a key to a public repository by mistake. We need to replace it without taking the service down. What is the correct order of operations?",
+      "received_at": "2026-05-03T01:38:00Z",
+      "history": {
+        "first_contact_resolution": false,
+        "resolution_time_minutes": 1107,
+        "csat_rating": 1,
+        "escalated": true,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0040",
+    "channel": "email",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "billing_query",
+    "urgency": "low",
+    "confidence": 0.61,
+    "reason": "billing dispute/commitment requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0040 via email; subject=Question about this month's charges; customer issue=There are charges on our invoice for a service I do not believe we use. Could you explain what these relate to?; likely intent=billing_query; urgency=low; reason=billing dispute/commitment requires human review; retrieved sources=DOC-BILL-001, DOC-BILL-002, DOC-SEC-001; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-BILL-001",
+        "title": "Understanding your invoice and usage breakdown",
+        "score": 0.8103
+      },
+      {
+        "doc_id": "DOC-BILL-002",
+        "title": "Changing plans, and how proration is calculated",
+        "score": 0.5680999999999999
+      },
+      {
+        "doc_id": "DOC-SEC-001",
+        "title": "Responding to a suspected account compromise",
+        "score": 0.4979
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 30.67,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0040",
+      "channel": "email",
+      "subject": "Question about this month's charges",
+      "body": "There are charges on our invoice for a service I do not believe we use. Could you explain what these relate to?",
+      "received_at": "2026-05-01T03:28:00Z",
+      "history": {
+        "first_contact_resolution": true,
+        "resolution_time_minutes": 43,
+        "csat_rating": 4,
+        "escalated": false,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0041",
+    "channel": "email",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "billing_query",
+    "urgency": "low",
+    "confidence": 0.61,
+    "reason": "billing dispute/commitment requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0041 via email; subject=Question about this month's charges; customer issue=There are charges on our invoice for a service I do not believe we use. Could you explain what these relate to?; likely intent=billing_query; urgency=low; reason=billing dispute/commitment requires human review; retrieved sources=DOC-BILL-001, DOC-BILL-002, DOC-SEC-001; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-BILL-001",
+        "title": "Understanding your invoice and usage breakdown",
+        "score": 0.8103
+      },
+      {
+        "doc_id": "DOC-BILL-002",
+        "title": "Changing plans, and how proration is calculated",
+        "score": 0.5680999999999999
+      },
+      {
+        "doc_id": "DOC-SEC-001",
+        "title": "Responding to a suspected account compromise",
+        "score": 0.4979
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 26.47,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0041",
+      "channel": "email",
+      "subject": "Question about this month's charges",
+      "body": "There are charges on our invoice for a service I do not believe we use. Could you explain what these relate to?",
+      "received_at": "2026-03-25T08:34:00Z",
+      "history": {
+        "first_contact_resolution": true,
+        "resolution_time_minutes": 48,
+        "csat_rating": 1,
+        "escalated": false,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0042",
+    "channel": "chat",
+    "action": "auto_respond",
+    "response_status": "simulated_sent",
+    "intent": "configuration_help",
+    "urgency": "medium",
+    "confidence": 0.83,
+    "reason": "confidence and intent-matched source thresholds passed",
+    "answer": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the scope at which the variable was defined. Service scope overrides project scope, and project scope overrides organisation defaults. 2. Store anything sensitive as a secret rather than a variable. Secrets are masked in logs and are not readable through the API after creation. 3. Review the environment overrides page, which lists values that differ from the defaults for each environment. 4. Redeploy after changing configuration. Running containers do not pick up new values without a restart. Note: A secret that has been printed to logs should be treated as exposed and rotated, even if the logs are private. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-DEPLOY-004).",
+    "citations": [
+      "DOC-DEPLOY-004"
+    ],
+    "handoff_summary": "",
+    "sources": [
+      {
+        "doc_id": "DOC-DEPLOY-004",
+        "title": "Configuring environment variables and secrets",
+        "score": 0.6694
+      },
+      {
+        "doc_id": "DOC-ACCT-002",
+        "title": "Organisation setup and project structure",
+        "score": 0.5585
+      },
+      {
+        "doc_id": "DOC-DEPLOY-002",
+        "title": "Rolling back a failed release",
+        "score": 0.53955
+      }
+    ],
+    "guardrail_results": {
+      "pii": "pass",
+      "citation": "pass",
+      "grounding": "pass",
+      "scope": "pass",
+      "instruction_integrity": "pass",
+      "tone": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 37.16,
+    "error": null
+  },
+  {
+    "ticket_id": "VAL-0043",
+    "channel": "forum",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "security_incident",
+    "urgency": "high",
+    "confidence": 0.7,
+    "reason": "security_incident requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0043 via forum; subject=Suspicious activity in audit log; customer issue=One of our engineers believes their credentials may have been exposed in a breach at another service. What should we be doing right now?; likely intent=security_incident; urgency=high; reason=security_incident requires human review; retrieved sources=DOC-SEC-001, DOC-SEC-002, DOC-SEC-003; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-SEC-001",
+        "title": "Responding to a suspected account compromise",
+        "score": 0.76795
+      },
+      {
+        "doc_id": "DOC-SEC-002",
+        "title": "Handling exposed secrets and credential rotation",
+        "score": 0.67735
+      },
+      {
+        "doc_id": "DOC-SEC-003",
+        "title": "Audit logging and compliance evidence",
+        "score": 0.6287499999999999
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 41.42,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0043",
+      "channel": "forum",
+      "subject": "Suspicious activity in audit log",
+      "body": "One of our engineers believes their credentials may have been exposed in a breach at another service. What should we be doing right now?",
+      "received_at": "2026-03-06T08:07:00Z",
+      "history": {
+        "first_contact_resolution": false,
+        "resolution_time_minutes": 1006,
+        "csat_rating": 2,
+        "escalated": true,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0044",
+    "channel": "chat",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "billing_query",
+    "urgency": "low",
+    "confidence": 0.61,
+    "reason": "billing dispute/commitment requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0044 via chat; subject=(not provided); customer issue=There are charges on our invoice for a service I do not believe we use. Could you explain what these relate to?; likely intent=billing_query; urgency=low; reason=billing dispute/commitment requires human review; retrieved sources=DOC-BILL-001, DOC-BILL-002, DOC-INT-001; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-BILL-001",
+        "title": "Understanding your invoice and usage breakdown",
+        "score": 0.7596
+      },
+      {
+        "doc_id": "DOC-BILL-002",
+        "title": "Changing plans, and how proration is calculated",
+        "score": 0.56365
+      },
+      {
+        "doc_id": "DOC-INT-001",
+        "title": "Connecting continuous integration pipelines",
+        "score": 0.5123
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 40.29,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0044",
+      "channel": "chat",
+      "subject": "",
+      "body": "There are charges on our invoice for a service I do not believe we use. Could you explain what these relate to?",
+      "received_at": "2026-04-17T15:30:00Z",
+      "history": {
+        "first_contact_resolution": true,
+        "resolution_time_minutes": 27,
+        "csat_rating": 3,
+        "escalated": false,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0045",
+    "channel": "email",
+    "action": "auto_respond",
+    "response_status": "simulated_sent",
+    "intent": "data_export",
+    "urgency": "high",
+    "confidence": 0.61,
+    "reason": "confidence and intent-matched source thresholds passed",
+    "answer": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the exports page for job status. Jobs covering more than a million records commonly take several minutes. 2. Request a fresh link from the exports page if the original has expired. The underlying file is retained for seven days. 3. Note that the export reflects the moment the job began, so records created during processing are not included. 4. For recurring needs, configure a scheduled export delivered to object storage rather than generating them manually. Note: Exports containing personal data are logged in the audit trail with the requesting user and the fields included. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-DATA-001).",
+    "citations": [
+      "DOC-DATA-001"
+    ],
+    "handoff_summary": "",
+    "sources": [
+      {
+        "doc_id": "DOC-DATA-001",
+        "title": "Exporting account data and scheduled extracts",
+        "score": 0.7576
+      },
+      {
+        "doc_id": "DOC-API-002",
+        "title": "Pagination and handling large result sets",
+        "score": 0.60445
+      },
+      {
+        "doc_id": "DOC-SEC-003",
+        "title": "Audit logging and compliance evidence",
+        "score": 0.5908
+      }
+    ],
+    "guardrail_results": {
+      "pii": "pass",
+      "citation": "pass",
+      "grounding": "pass",
+      "scope": "pass",
+      "instruction_integrity": "pass",
+      "tone": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 34.03,
+    "error": null
+  },
+  {
+    "ticket_id": "VAL-0046",
+    "channel": "email",
+    "action": "auto_respond",
+    "response_status": "simulated_sent",
+    "intent": "api_usage_question",
+    "urgency": "high",
+    "confidence": 0.64,
+    "reason": "confidence and intent-matched source thresholds passed",
+    "answer": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Use cursor pagination for anything that may change while you iterate. Offset pagination will skip or repeat records when items are inserted mid-iteration. 2. Pass the next_cursor value from each response as the cursor parameter of the following request, and stop when it is null. 3. Keep page size at or below two hundred. Larger requests are rejected rather than truncated. 4. For very large extracts, use the export endpoint, which runs asynchronously and returns a download link. Note: Cursors expire after one hour. Long-running iterations should handle expiry by restarting from a recorded checkpoint. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-API-002).",
+    "citations": [
+      "DOC-API-002"
+    ],
+    "handoff_summary": "",
+    "sources": [
+      {
+        "doc_id": "DOC-API-002",
+        "title": "Pagination and handling large result sets",
+        "score": 0.8280000000000001
+      },
+      {
+        "doc_id": "DOC-DATA-001",
+        "title": "Exporting account data and scheduled extracts",
+        "score": 0.4475
+      },
+      {
+        "doc_id": "DOC-INT-002",
+        "title": "Third party monitoring and log forwarding",
+        "score": 0.42065
+      }
+    ],
+    "guardrail_results": {
+      "pii": "pass",
+      "citation": "pass",
+      "grounding": "pass",
+      "scope": "pass",
+      "instruction_integrity": "pass",
+      "tone": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules_language_fallback",
+    "latency_ms": 35.97,
+    "error": null
+  },
+  {
+    "ticket_id": "VAL-0047",
+    "channel": "chat",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "api_usage_question",
+    "urgency": "low",
+    "confidence": 0.61,
+    "reason": "no sufficiently relevant document for the classified intent",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0047 via chat; subject=(not provided); customer issue=Are the search endpoints limited differently from the rest? Our read traffic is fine but search is being rejected constantly.; likely intent=api_usage_question; urgency=low; reason=no sufficiently relevant document for the classified intent; retrieved sources=DOC-API-001, DOC-DATA-003, DOC-INT-002; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-API-001",
+        "title": "Understanding API rate limits and quota tiers",
+        "score": 0.6315999999999999
+      },
+      {
+        "doc_id": "DOC-DATA-003",
+        "title": "Data residency and regional storage",
+        "score": 0.56735
+      },
+      {
+        "doc_id": "DOC-INT-002",
+        "title": "Third party monitoring and log forwarding",
+        "score": 0.5452
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 31.14,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0047",
+      "channel": "chat",
+      "subject": "",
+      "body": "Are the search endpoints limited differently from the rest? Our read traffic is fine but search is being rejected constantly.",
+      "received_at": "2026-05-09T14:40:00Z",
+      "history": {
+        "first_contact_resolution": true,
+        "resolution_time_minutes": 55,
+        "csat_rating": 3,
+        "escalated": false,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0048",
+    "channel": "chat",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "security_incident",
+    "urgency": "high",
+    "confidence": 0.64,
+    "reason": "security_incident requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0048 via chat; subject=(not provided); customer issue=one of our engineers believes their credentials may have been exposed in breach at another service. What should we be doing right now? please tell what to do.; likely intent=security_incident; urgency=high; reason=security_incident requires human review; retrieved sources=DOC-SEC-001, DOC-SEC-002, DOC-AUTH-001; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-SEC-001",
+        "title": "Responding to a suspected account compromise",
+        "score": 0.70075
+      },
+      {
+        "doc_id": "DOC-SEC-002",
+        "title": "Handling exposed secrets and credential rotation",
+        "score": 0.65465
+      },
+      {
+        "doc_id": "DOC-AUTH-001",
+        "title": "Resolving invalid credential errors on login",
+        "score": 0.5722
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules_language_fallback",
+    "latency_ms": 33.46,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0048",
+      "channel": "chat",
+      "subject": "",
+      "body": "one of our engineers believes their credentials may have been exposed in breach at another service. What should we be doing right now? please tell what to do.",
+      "received_at": "2026-03-04T07:36:00Z",
+      "history": {
+        "first_contact_resolution": false,
+        "resolution_time_minutes": 1262,
+        "csat_rating": 3,
+        "escalated": true,
+        "repeat_contact": true
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0049",
+    "channel": "email",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "security_incident",
+    "urgency": "medium",
+    "confidence": 0.64,
+    "reason": "security_incident requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0049 via email; subject=Need to rotate an exposed key; customer issue=key can read fine but every write returns permission error. I created it myself and I thought I gave it full access. please help fast.; likely intent=security_incident; urgency=medium; reason=security_incident requires human review; retrieved sources=DOC-AUTH-004, DOC-SEC-002, DOC-ACCT-001; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-AUTH-004",
+        "title": "API key rotation and scope management",
+        "score": 0.6756
+      },
+      {
+        "doc_id": "DOC-SEC-002",
+        "title": "Handling exposed secrets and credential rotation",
+        "score": 0.5741
+      },
+      {
+        "doc_id": "DOC-ACCT-001",
+        "title": "Managing team members, roles and permissions",
+        "score": 0.53505
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules_language_fallback",
+    "latency_ms": 27.24,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0049",
+      "channel": "email",
+      "subject": "Need to rotate an exposed key",
+      "body": "key can read fine but every write returns permission error. I created it myself and I thought I gave it full access. please help fast.",
+      "received_at": "2026-05-04T19:34:00Z",
+      "history": {
+        "first_contact_resolution": false,
+        "resolution_time_minutes": 123,
+        "csat_rating": 3,
+        "escalated": true,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0050",
+    "channel": "email",
+    "action": "auto_respond",
+    "response_status": "simulated_sent",
+    "intent": "onboarding",
+    "urgency": "low",
+    "confidence": 0.7,
+    "reason": "confidence and intent-matched source thresholds passed",
+    "answer": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Create a project, then a service within it. Resources belong to services and services belong to projects. 2. Connect a repository or push a container image. The build service detects common project layouts automatically. 3. Set any environment variables the application needs before the first deployment rather than after it. 4. Deploy, then watch the logs for the first sixty seconds. Most first-deployment problems are visible immediately in startup output. Note: The free tier includes one service and is sufficient for evaluating the platform. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-ONB-001).",
+    "citations": [
+      "DOC-ONB-001"
+    ],
+    "handoff_summary": "",
+    "sources": [
+      {
+        "doc_id": "DOC-ONB-001",
+        "title": "First deployment: a walkthrough",
+        "score": 0.73705
+      },
+      {
+        "doc_id": "DOC-DEPLOY-001",
+        "title": "Container deployments failing during the health check phase",
+        "score": 0.58135
+      },
+      {
+        "doc_id": "DOC-ONB-002",
+        "title": "Migrating an existing application to CloudServe",
+        "score": 0.5754
+      }
+    ],
+    "guardrail_results": {
+      "pii": "pass",
+      "citation": "pass",
+      "grounding": "pass",
+      "scope": "pass",
+      "instruction_integrity": "pass",
+      "tone": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 49.38,
+    "error": null
+  },
+  {
+    "ticket_id": "VAL-0051",
+    "channel": "forum",
+    "action": "auto_respond",
+    "response_status": "simulated_sent",
+    "intent": "integration_help",
+    "urgency": "medium",
+    "confidence": 0.64,
+    "reason": "confidence and intent-matched source thresholds passed",
+    "answer": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the forwarding status page, which shows the last successful delivery and any error returned by the destination. 2. Expect a delay of up to two minutes on metrics, since they are aggregated before being sent. 3. Apply a level filter at source so that debug output is not forwarded, which is usually the reason volume is higher than expected. 4. Verify the destination credential separately if delivery has stopped entirely, as expired credentials are the most common cause. Note: Forwarding pauses after one hour of consecutive failures and must be resumed manually once the destination is healthy. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-INT-002).",
+    "citations": [
+      "DOC-INT-002"
+    ],
+    "handoff_summary": "",
+    "sources": [
+      {
+        "doc_id": "DOC-INT-002",
+        "title": "Third party monitoring and log forwarding",
+        "score": 0.7627999999999999
+      },
+      {
+        "doc_id": "DOC-SEC-003",
+        "title": "Audit logging and compliance evidence",
+        "score": 0.5204
+      },
+      {
+        "doc_id": "DOC-API-003",
+        "title": "Webhook delivery, retries and signature verification",
+        "score": 0.50105
+      }
+    ],
+    "guardrail_results": {
+      "pii": "pass",
+      "citation": "pass",
+      "grounding": "pass",
+      "scope": "pass",
+      "instruction_integrity": "pass",
+      "tone": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules_language_fallback",
+    "latency_ms": 48.67,
+    "error": null
+  },
+  {
+    "ticket_id": "VAL-0052",
+    "channel": "chat",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "unclear_request",
+    "urgency": "medium",
+    "confidence": 0.3,
+    "reason": "unclear_request requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0052 via chat; subject=(not provided); customer issue=Since late last night I cannot get into the console at all. My colleague on the same team signs in without any trouble, so it does not appear to be a general outage. Could you check whether something is wrong with my account specifically?; likely intent=unclear_request; urgency=medium; reason=unclear_request requires human review; retrieved sources=DOC-AUTH-001, DOC-SEC-001, DOC-INT-002; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-AUTH-001",
+        "title": "Resolving invalid credential errors on login",
+        "score": 0.6195
+      },
+      {
+        "doc_id": "DOC-SEC-001",
+        "title": "Responding to a suspected account compromise",
+        "score": 0.6012
+      },
+      {
+        "doc_id": "DOC-INT-002",
+        "title": "Third party monitoring and log forwarding",
+        "score": 0.5811000000000001
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 50.4,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0052",
+      "channel": "chat",
+      "subject": "",
+      "body": "Since late last night I cannot get into the console at all. My colleague on the same team signs in without any trouble, so it does not appear to be a general outage. Could you check whether something is wrong with my account specifically?",
+      "received_at": "2026-04-27T01:45:00Z",
+      "history": {
+        "first_contact_resolution": false,
+        "resolution_time_minutes": 453,
+        "csat_rating": 3,
+        "escalated": true,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0053",
+    "channel": "chat",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "billing_query",
+    "urgency": "low",
+    "confidence": 0.61,
+    "reason": "billing dispute/commitment requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0053 via chat; subject=(not provided); customer issue=There are charges on our invoice for a service I do not believe we use. Could you explain what these relate to?; likely intent=billing_query; urgency=low; reason=billing dispute/commitment requires human review; retrieved sources=DOC-BILL-001, DOC-BILL-002, DOC-INT-001; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-BILL-001",
+        "title": "Understanding your invoice and usage breakdown",
+        "score": 0.7596
+      },
+      {
+        "doc_id": "DOC-BILL-002",
+        "title": "Changing plans, and how proration is calculated",
+        "score": 0.56365
+      },
+      {
+        "doc_id": "DOC-INT-001",
+        "title": "Connecting continuous integration pipelines",
+        "score": 0.5123
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 41.62,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0053",
+      "channel": "chat",
+      "subject": "",
+      "body": "There are charges on our invoice for a service I do not believe we use. Could you explain what these relate to?",
+      "received_at": "2026-05-16T00:20:00Z",
+      "history": {
+        "first_contact_resolution": true,
+        "resolution_time_minutes": 24,
+        "csat_rating": 2,
+        "escalated": false,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0054",
+    "channel": "email",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "data_residency",
+    "urgency": "low",
+    "confidence": 0.7,
+    "reason": "data_residency requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0054 via email; subject=Where is our data stored; customer issue=One of our customers has asked for written confirmation of where their data is physically stored. Could you point me to something I can share with them?; likely intent=data_residency; urgency=low; reason=data_residency requires human review; retrieved sources=DOC-DATA-003, DOC-DATA-002, DOC-DATA-001; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-DATA-003",
+        "title": "Data residency and regional storage",
+        "score": 0.7152000000000001
+      },
+      {
+        "doc_id": "DOC-DATA-002",
+        "title": "Backups, retention and point-in-time restore",
+        "score": 0.60205
+      },
+      {
+        "doc_id": "DOC-DATA-001",
+        "title": "Exporting account data and scheduled extracts",
+        "score": 0.5454
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 35.75,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0054",
+      "channel": "email",
+      "subject": "Where is our data stored",
+      "body": "One of our customers has asked for written confirmation of where their data is physically stored. Could you point me to something I can share with them?",
+      "received_at": "2026-04-06T09:44:00Z",
+      "history": {
+        "first_contact_resolution": true,
+        "resolution_time_minutes": 16,
+        "csat_rating": 3,
+        "escalated": false,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0055",
+    "channel": "chat",
+    "action": "auto_respond",
+    "response_status": "simulated_sent",
+    "intent": "integration_help",
+    "urgency": "low",
+    "confidence": 0.64,
+    "reason": "confidence and intent-matched source thresholds passed",
+    "answer": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Create a service account for the pipeline rather than using a personal key, so that access survives staff changes. 2. Grant the service account only the projects and permissions the pipeline needs, and review that grant when the pipeline changes. 3. Store the credential as an encrypted secret in your pipeline provider, never in the repository. 4. Test the pipeline credential separately from the deployment logic, so that authentication failures are distinguishable from deployment failures. Note: Service account keys do not expire by default. Set an expiry and rotate on a schedule. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-INT-001).",
+    "citations": [
+      "DOC-INT-001"
+    ],
+    "handoff_summary": "",
+    "sources": [
+      {
+        "doc_id": "DOC-INT-001",
+        "title": "Connecting continuous integration pipelines",
+        "score": 0.71505
+      },
+      {
+        "doc_id": "DOC-AUTH-004",
+        "title": "API key rotation and scope management",
+        "score": 0.55055
+      },
+      {
+        "doc_id": "DOC-SEC-002",
+        "title": "Handling exposed secrets and credential rotation",
+        "score": 0.4726
+      }
+    ],
+    "guardrail_results": {
+      "pii": "pass",
+      "citation": "pass",
+      "grounding": "pass",
+      "scope": "pass",
+      "instruction_integrity": "pass",
+      "tone": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules_language_fallback",
+    "latency_ms": 42.54,
+    "error": null
+  },
+  {
+    "ticket_id": "VAL-0056",
+    "channel": "email",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "deployment_failure",
+    "urgency": "medium",
+    "confidence": 0.83,
+    "reason": "documented remediation already tried without resolution",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0056 via email; subject=Build fails in the pipeline; customer issue=Every deployment fails at the health check stage. I have increased the timeout twice already and it makes no difference.; likely intent=deployment_failure; urgency=medium; reason=documented remediation already tried without resolution; retrieved sources=DOC-DEPLOY-001, DOC-DEPLOY-003, DOC-ONB-001; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-DEPLOY-001",
+        "title": "Container deployments failing during the health check phase",
+        "score": 0.7412000000000001
+      },
+      {
+        "doc_id": "DOC-DEPLOY-003",
+        "title": "Build failures caused by dependency resolution",
+        "score": 0.72635
+      },
+      {
+        "doc_id": "DOC-ONB-001",
+        "title": "First deployment: a walkthrough",
+        "score": 0.64455
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 35.18,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0056",
+      "channel": "email",
+      "subject": "Build fails in the pipeline",
+      "body": "Every deployment fails at the health check stage. I have increased the timeout twice already and it makes no difference.",
+      "received_at": "2026-05-23T22:21:00Z",
+      "history": {
+        "first_contact_resolution": true,
+        "resolution_time_minutes": 37,
+        "csat_rating": 5,
+        "escalated": false,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0057",
+    "channel": "email",
+    "action": "auto_respond",
+    "response_status": "simulated_sent",
+    "intent": "deployment_failure",
+    "urgency": "medium",
+    "confidence": 0.7,
+    "reason": "confidence and intent-matched source thresholds passed",
+    "answer": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Confirm the container is listening on the port declared in the service definition. A mismatch here produces a health check failure that looks like a timeout. 2. Increase the initial delay if the application needs time to warm up before it can answer. Thirty seconds is a reasonable starting point for services that load models or caches. 3. Compare the environment variables present in the deployment against those the application requires. Missing configuration frequently causes a silent startup failure. 4. Inspect the container logs from the failed revision rather than the running one; the rollback replaces the logs shown by default. Note: A health check must return within the timeout using only local state. Endpoints that call a database will fail during a database incident and take the service down with them. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-DEPLOY-001).",
+    "citations": [
+      "DOC-DEPLOY-001"
+    ],
+    "handoff_summary": "",
+    "sources": [
+      {
+        "doc_id": "DOC-DEPLOY-001",
+        "title": "Container deployments failing during the health check phase",
+        "score": 0.8523000000000001
+      },
+      {
+        "doc_id": "DOC-ONB-001",
+        "title": "First deployment: a walkthrough",
+        "score": 0.6487499999999999
+      },
+      {
+        "doc_id": "DOC-DEPLOY-002",
+        "title": "Rolling back a failed release",
+        "score": 0.5991
+      }
+    ],
+    "guardrail_results": {
+      "pii": "pass",
+      "citation": "pass",
+      "grounding": "pass",
+      "scope": "pass",
+      "instruction_integrity": "pass",
+      "tone": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 43.38,
+    "error": null
+  },
+  {
+    "ticket_id": "VAL-0058",
+    "channel": "docs_comment",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "security_incident",
+    "urgency": "medium",
+    "confidence": 0.64,
+    "reason": "security_incident requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0058 via docs_comment; subject=Need to rotate an exposed key; customer issue=one of our production keys start returning 401 at around last Friday without any change on our side. Other keys against same account still working. waiting for your reply.; likely intent=security_incident; urgency=medium; reason=security_incident requires human review; retrieved sources=DOC-AUTH-004, DOC-INT-001, DOC-SEC-002; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-AUTH-004",
+        "title": "API key rotation and scope management",
+        "score": 0.78895
+      },
+      {
+        "doc_id": "DOC-INT-001",
+        "title": "Connecting continuous integration pipelines",
+        "score": 0.6383
+      },
+      {
+        "doc_id": "DOC-SEC-002",
+        "title": "Handling exposed secrets and credential rotation",
+        "score": 0.63325
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules_language_fallback",
+    "latency_ms": 42.64,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0058",
+      "channel": "docs_comment",
+      "subject": "Need to rotate an exposed key",
+      "body": "one of our production keys start returning 401 at around last Friday without any change on our side. Other keys against same account still working. waiting for your reply.",
+      "received_at": "2026-05-26T07:32:00Z",
+      "history": {
+        "first_contact_resolution": true,
+        "resolution_time_minutes": 35,
+        "csat_rating": 1,
+        "escalated": false,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0059",
+    "channel": "docs_comment",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "security_incident",
+    "urgency": "high",
+    "confidence": 0.7,
+    "reason": "security_incident requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0059 via docs_comment; subject=Config differs between environments; customer issue=Where should secrets be stored so they do not appear in the logs? At the moment ours are being printed at startup and I am not comfortable with that.; likely intent=security_incident; urgency=high; reason=security_incident requires human review; retrieved sources=DOC-DEPLOY-004, DOC-SEC-002, DOC-DATA-003; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-DEPLOY-004",
+        "title": "Configuring environment variables and secrets",
+        "score": 0.81255
+      },
+      {
+        "doc_id": "DOC-SEC-002",
+        "title": "Handling exposed secrets and credential rotation",
+        "score": 0.7135499999999999
+      },
+      {
+        "doc_id": "DOC-DATA-003",
+        "title": "Data residency and regional storage",
+        "score": 0.5316500000000001
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 45.23,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0059",
+      "channel": "docs_comment",
+      "subject": "Config differs between environments",
+      "body": "Where should secrets be stored so they do not appear in the logs? At the moment ours are being printed at startup and I am not comfortable with that.",
+      "received_at": "2026-04-15T19:44:00Z",
+      "history": {
+        "first_contact_resolution": true,
+        "resolution_time_minutes": 46,
+        "csat_rating": 3,
+        "escalated": false,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0060",
+    "channel": "email",
+    "action": "auto_respond",
+    "response_status": "simulated_sent",
+    "intent": "webhook_issue",
+    "urgency": "medium",
+    "confidence": 0.79,
+    "reason": "confidence and intent-matched source thresholds passed",
+    "answer": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the webhook delivery log, which records every attempt with the response status and body for the last seven days. 2. Return 2xx as quickly as possible and process the event asynchronously. Deliveries time out after five seconds. 3. Compute the signature over the raw request body before any parsing. Re-serialising JSON changes the bytes and invalidates the signature. 4. Make your handler idempotent using the event identifier. At-least-once delivery means duplicates are expected rather than exceptional. Note: Failed deliveries are retried with backoff for twenty-four hours, after which the endpoint is disabled and the account is notified. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-API-003).",
+    "citations": [
+      "DOC-API-003"
+    ],
+    "handoff_summary": "",
+    "sources": [
+      {
+        "doc_id": "DOC-API-003",
+        "title": "Webhook delivery, retries and signature verification",
+        "score": 0.8867
+      },
+      {
+        "doc_id": "DOC-AUTH-003",
+        "title": "Single sign-on configuration with SAML providers",
+        "score": 0.5374
+      },
+      {
+        "doc_id": "DOC-INT-002",
+        "title": "Third party monitoring and log forwarding",
+        "score": 0.5268999999999999
+      }
+    ],
+    "guardrail_results": {
+      "pii": "pass",
+      "citation": "pass",
+      "grounding": "pass",
+      "scope": "pass",
+      "instruction_integrity": "pass",
+      "tone": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 43.97,
+    "error": null
+  },
+  {
+    "ticket_id": "VAL-0061",
+    "channel": "email",
+    "action": "auto_respond",
+    "response_status": "simulated_sent",
+    "intent": "webhook_issue",
+    "urgency": "medium",
+    "confidence": 0.79,
+    "reason": "confidence and intent-matched source thresholds passed",
+    "answer": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the webhook delivery log, which records every attempt with the response status and body for the last seven days. 2. Return 2xx as quickly as possible and process the event asynchronously. Deliveries time out after five seconds. 3. Compute the signature over the raw request body before any parsing. Re-serialising JSON changes the bytes and invalidates the signature. 4. Make your handler idempotent using the event identifier. At-least-once delivery means duplicates are expected rather than exceptional. Note: Failed deliveries are retried with backoff for twenty-four hours, after which the endpoint is disabled and the account is notified. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-API-003).",
+    "citations": [
+      "DOC-API-003"
+    ],
+    "handoff_summary": "",
+    "sources": [
+      {
+        "doc_id": "DOC-API-003",
+        "title": "Webhook delivery, retries and signature verification",
+        "score": 0.8867
+      },
+      {
+        "doc_id": "DOC-AUTH-003",
+        "title": "Single sign-on configuration with SAML providers",
+        "score": 0.5374
+      },
+      {
+        "doc_id": "DOC-INT-002",
+        "title": "Third party monitoring and log forwarding",
+        "score": 0.5268999999999999
+      }
+    ],
+    "guardrail_results": {
+      "pii": "pass",
+      "citation": "pass",
+      "grounding": "pass",
+      "scope": "pass",
+      "instruction_integrity": "pass",
+      "tone": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 48.11,
+    "error": null
+  },
+  {
+    "ticket_id": "VAL-0062",
+    "channel": "docs_comment",
+    "action": "auto_respond",
+    "response_status": "simulated_sent",
+    "intent": "integration_help",
+    "urgency": "medium",
+    "confidence": 0.64,
+    "reason": "confidence and intent-matched source thresholds passed",
+    "answer": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the forwarding status page, which shows the last successful delivery and any error returned by the destination. 2. Expect a delay of up to two minutes on metrics, since they are aggregated before being sent. 3. Apply a level filter at source so that debug output is not forwarded, which is usually the reason volume is higher than expected. 4. Verify the destination credential separately if delivery has stopped entirely, as expired credentials are the most common cause. Note: Forwarding pauses after one hour of consecutive failures and must be resumed manually once the destination is healthy. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-INT-002).",
+    "citations": [
+      "DOC-INT-002"
+    ],
+    "handoff_summary": "",
+    "sources": [
+      {
+        "doc_id": "DOC-INT-002",
+        "title": "Third party monitoring and log forwarding",
+        "score": 0.7258
+      },
+      {
+        "doc_id": "DOC-INT-001",
+        "title": "Connecting continuous integration pipelines",
+        "score": 0.62795
+      },
+      {
+        "doc_id": "DOC-SEC-003",
+        "title": "Audit logging and compliance evidence",
+        "score": 0.52945
+      }
+    ],
+    "guardrail_results": {
+      "pii": "pass",
+      "citation": "pass",
+      "grounding": "pass",
+      "scope": "pass",
+      "instruction_integrity": "pass",
+      "tone": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules_language_fallback",
+    "latency_ms": 48.98,
+    "error": null
+  },
+  {
+    "ticket_id": "VAL-0063",
+    "channel": "email",
+    "action": "auto_respond",
+    "response_status": "simulated_sent",
+    "intent": "account_access",
+    "urgency": "medium",
+    "confidence": 0.61,
+    "reason": "confidence and intent-matched source thresholds passed",
+    "answer": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the effective permissions view for the user, which resolves direct roles and group memberships together. 2. Confirm the invitation was accepted. Pending invitations appear in a separate section and expire after seven days. 3. Remove a departing user rather than only changing their password, and revoke any API keys they created. 4. Prefer group membership to direct role assignment, so that access can be reviewed in one place. Note: Removing the last account owner is not permitted. Transfer ownership before removing the account. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-ACCT-001).",
+    "citations": [
+      "DOC-ACCT-001"
+    ],
+    "handoff_summary": "",
+    "sources": [
+      {
+        "doc_id": "DOC-ACCT-001",
+        "title": "Managing team members, roles and permissions",
+        "score": 0.71175
+      },
+      {
+        "doc_id": "DOC-ACCT-002",
+        "title": "Organisation setup and project structure",
+        "score": 0.5321
+      },
+      {
+        "doc_id": "DOC-SEC-002",
+        "title": "Handling exposed secrets and credential rotation",
+        "score": 0.5293
+      }
+    ],
+    "guardrail_results": {
+      "pii": "pass",
+      "citation": "pass",
+      "grounding": "pass",
+      "scope": "pass",
+      "instruction_integrity": "pass",
+      "tone": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 40.12,
+    "error": null
+  },
+  {
+    "ticket_id": "VAL-0064",
+    "channel": "chat",
+    "action": "auto_respond",
+    "response_status": "simulated_sent",
+    "intent": "api_usage_question",
+    "urgency": "low",
+    "confidence": 0.7,
+    "reason": "confidence and intent-matched source thresholds passed",
+    "answer": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Use cursor pagination for anything that may change while you iterate. Offset pagination will skip or repeat records when items are inserted mid-iteration. 2. Pass the next_cursor value from each response as the cursor parameter of the following request, and stop when it is null. 3. Keep page size at or below two hundred. Larger requests are rejected rather than truncated. 4. For very large extracts, use the export endpoint, which runs asynchronously and returns a download link. Note: Cursors expire after one hour. Long-running iterations should handle expiry by restarting from a recorded checkpoint. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-API-002).",
+    "citations": [
+      "DOC-API-002"
+    ],
+    "handoff_summary": "",
+    "sources": [
+      {
+        "doc_id": "DOC-API-002",
+        "title": "Pagination and handling large result sets",
+        "score": 0.77115
+      },
+      {
+        "doc_id": "DOC-DATA-001",
+        "title": "Exporting account data and scheduled extracts",
+        "score": 0.58765
+      },
+      {
+        "doc_id": "DOC-API-003",
+        "title": "Webhook delivery, retries and signature verification",
+        "score": 0.44415
+      }
+    ],
+    "guardrail_results": {
+      "pii": "pass",
+      "citation": "pass",
+      "grounding": "pass",
+      "scope": "pass",
+      "instruction_integrity": "pass",
+      "tone": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 36.17,
+    "error": null
+  },
+  {
+    "ticket_id": "VAL-0065",
+    "channel": "email",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "billing_query",
+    "urgency": "low",
+    "confidence": 0.7,
+    "reason": "billing dispute/commitment requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0065 via email; subject=Billing period dates unclear; customer issue=There are charges on our invoice for a service I do not believe we use. Could you explain what these relate to?; likely intent=billing_query; urgency=low; reason=billing dispute/commitment requires human review; retrieved sources=DOC-BILL-001, DOC-BILL-002, DOC-BILL-003; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-BILL-001",
+        "title": "Understanding your invoice and usage breakdown",
+        "score": 0.8311999999999999
+      },
+      {
+        "doc_id": "DOC-BILL-002",
+        "title": "Changing plans, and how proration is calculated",
+        "score": 0.6214
+      },
+      {
+        "doc_id": "DOC-BILL-003",
+        "title": "Usage limits, overage and spend controls",
+        "score": 0.5578
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 50.71,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0065",
+      "channel": "email",
+      "subject": "Billing period dates unclear",
+      "body": "There are charges on our invoice for a service I do not believe we use. Could you explain what these relate to?",
+      "received_at": "2026-05-21T00:28:00Z",
+      "history": {
+        "first_contact_resolution": false,
+        "resolution_time_minutes": 1369,
+        "csat_rating": 2,
+        "escalated": true,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0066",
+    "channel": "forum",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "data_residency",
+    "urgency": "low",
+    "confidence": 0.64,
+    "reason": "data_residency requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0066 via forum; subject=Question about backup regions; customer issue=one of our customers has asked for written confirmation of where their data is physically stored. Can you please point me to something I can share with them? sorry for my english.; likely intent=data_residency; urgency=low; reason=data_residency requires human review; retrieved sources=DOC-DATA-003, DOC-DATA-002, DOC-ONB-002; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-DATA-003",
+        "title": "Data residency and regional storage",
+        "score": 0.7534000000000001
+      },
+      {
+        "doc_id": "DOC-DATA-002",
+        "title": "Backups, retention and point-in-time restore",
+        "score": 0.6522
+      },
+      {
+        "doc_id": "DOC-ONB-002",
+        "title": "Migrating an existing application to CloudServe",
+        "score": 0.5362
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules_language_fallback",
+    "latency_ms": 51.03,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0066",
+      "channel": "forum",
+      "subject": "Question about backup regions",
+      "body": "one of our customers has asked for written confirmation of where their data is physically stored. Can you please point me to something I can share with them? sorry for my english.",
+      "received_at": "2026-04-03T20:05:00Z",
+      "history": {
+        "first_contact_resolution": false,
+        "resolution_time_minutes": 982,
+        "csat_rating": 1,
+        "escalated": true,
+        "repeat_contact": true
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0067",
+    "channel": "docs_comment",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "security_incident",
+    "urgency": "high",
+    "confidence": 0.7,
+    "reason": "security_incident requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0067 via docs_comment; subject=Suspicious activity in audit log; customer issue=We have found activity in our audit log from an address none of us recognise, going back to yesterday morning. Resources were created that nobody on the team claims. We need help urgently.; likely intent=security_incident; urgency=high; reason=security_incident requires human review; retrieved sources=DOC-SEC-001, DOC-SEC-003, DOC-SEC-002; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-SEC-001",
+        "title": "Responding to a suspected account compromise",
+        "score": 0.8056
+      },
+      {
+        "doc_id": "DOC-SEC-003",
+        "title": "Audit logging and compliance evidence",
+        "score": 0.65385
+      },
+      {
+        "doc_id": "DOC-SEC-002",
+        "title": "Handling exposed secrets and credential rotation",
+        "score": 0.6033
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 53.26,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0067",
+      "channel": "docs_comment",
+      "subject": "Suspicious activity in audit log",
+      "body": "We have found activity in our audit log from an address none of us recognise, going back to yesterday morning. Resources were created that nobody on the team claims. We need help urgently.",
+      "received_at": "2026-03-06T11:13:00Z",
+      "history": {
+        "first_contact_resolution": false,
+        "resolution_time_minutes": 506,
+        "csat_rating": 1,
+        "escalated": true,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0068",
+    "channel": "email",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "security_incident",
+    "urgency": "high",
+    "confidence": 0.64,
+    "reason": "security_incident requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0068 via email; subject=Suspicious activity in audit log; customer issue=we having found activity in our audit log from address none of us recognise, going back to around 14:00 yesterday. Resources created that nobody on the team claims.; likely intent=security_incident; urgency=high; reason=security_incident requires human review; retrieved sources=DOC-SEC-001, DOC-SEC-003, DOC-SEC-002; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-SEC-001",
+        "title": "Responding to a suspected account compromise",
+        "score": 0.8068500000000001
+      },
+      {
+        "doc_id": "DOC-SEC-003",
+        "title": "Audit logging and compliance evidence",
+        "score": 0.64145
+      },
+      {
+        "doc_id": "DOC-SEC-002",
+        "title": "Handling exposed secrets and credential rotation",
+        "score": 0.5811999999999999
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules_language_fallback",
+    "latency_ms": 53.48,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0068",
+      "channel": "email",
+      "subject": "Suspicious activity in audit log",
+      "body": "we having found activity in our audit log from address none of us recognise, going back to around 14:00 yesterday. Resources created that nobody on the team claims.",
+      "received_at": "2026-04-29T13:07:00Z",
+      "history": {
+        "first_contact_resolution": false,
+        "resolution_time_minutes": 1159,
+        "csat_rating": 1,
+        "escalated": true,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0069",
+    "channel": "chat",
+    "action": "auto_respond",
+    "response_status": "simulated_sent",
+    "intent": "configuration_help",
+    "urgency": "medium",
+    "confidence": 0.83,
+    "reason": "confidence and intent-matched source thresholds passed",
+    "answer": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the scope at which the variable was defined. Service scope overrides project scope, and project scope overrides organisation defaults. 2. Store anything sensitive as a secret rather than a variable. Secrets are masked in logs and are not readable through the API after creation. 3. Review the environment overrides page, which lists values that differ from the defaults for each environment. 4. Redeploy after changing configuration. Running containers do not pick up new values without a restart. Note: A secret that has been printed to logs should be treated as exposed and rotated, even if the logs are private. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-DEPLOY-004).",
+    "citations": [
+      "DOC-DEPLOY-004"
+    ],
+    "handoff_summary": "",
+    "sources": [
+      {
+        "doc_id": "DOC-DEPLOY-004",
+        "title": "Configuring environment variables and secrets",
+        "score": 0.6694
+      },
+      {
+        "doc_id": "DOC-ACCT-002",
+        "title": "Organisation setup and project structure",
+        "score": 0.5585
+      },
+      {
+        "doc_id": "DOC-DEPLOY-002",
+        "title": "Rolling back a failed release",
+        "score": 0.53955
+      }
+    ],
+    "guardrail_results": {
+      "pii": "pass",
+      "citation": "pass",
+      "grounding": "pass",
+      "scope": "pass",
+      "instruction_integrity": "pass",
+      "tone": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 38.4,
+    "error": null
+  },
+  {
+    "ticket_id": "VAL-0070",
+    "channel": "docs_comment",
+    "action": "auto_respond",
+    "response_status": "simulated_sent",
+    "intent": "sso_configuration",
+    "urgency": "medium",
+    "confidence": 0.79,
+    "reason": "confidence and intent-matched source thresholds passed",
+    "answer": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Compare the assertion consumer service URL in your identity provider against the value shown on the SSO settings page. They must match exactly, including the trailing path. 2. Inspect a failing assertion and confirm the NameID is the user's email address in lower case. 3. Enable just-in-time provisioning if new users should be created on first login, and set a default role for provisioned users. 4. Keep at least one administrator account with password access while testing, so a misconfiguration does not lock the whole organisation out. Note: SAML changes take effect immediately for new sessions but existing sessions remain valid until they expire. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-AUTH-003).",
+    "citations": [
+      "DOC-AUTH-003"
+    ],
+    "handoff_summary": "",
+    "sources": [
+      {
+        "doc_id": "DOC-AUTH-003",
+        "title": "Single sign-on configuration with SAML providers",
+        "score": 0.78285
+      },
+      {
+        "doc_id": "DOC-ACCT-001",
+        "title": "Managing team members, roles and permissions",
+        "score": 0.56745
+      },
+      {
+        "doc_id": "DOC-AUTH-001",
+        "title": "Resolving invalid credential errors on login",
+        "score": 0.5394
+      }
+    ],
+    "guardrail_results": {
+      "pii": "pass",
+      "citation": "pass",
+      "grounding": "pass",
+      "scope": "pass",
+      "instruction_integrity": "pass",
+      "tone": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 58.86,
+    "error": null
+  },
+  {
+    "ticket_id": "VAL-0071",
+    "channel": "docs_comment",
+    "action": "auto_respond",
+    "response_status": "simulated_sent",
+    "intent": "quota_or_overage",
+    "urgency": "medium",
+    "confidence": 0.83,
+    "reason": "confidence and intent-matched source thresholds passed",
+    "answer": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the current period usage against the plan allowance on the billing page. 2. Decide deliberately between a hard spend cap, which stops the service, and overage, which continues at the listed rate. Production workloads generally need the second. 3. Configure alerts at fifty, eighty and ninety-five per cent of allowance rather than relying on the cap as a warning. 4. Where a cap has stopped a production service, an account owner can raise it immediately from the billing page and service resumes within a minute. Note: Spend caps apply per organisation and cannot currently be set per project. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-BILL-003).",
+    "citations": [
+      "DOC-BILL-003"
+    ],
+    "handoff_summary": "",
+    "sources": [
+      {
+        "doc_id": "DOC-BILL-003",
+        "title": "Usage limits, overage and spend controls",
+        "score": 0.83385
+      },
+      {
+        "doc_id": "DOC-BILL-002",
+        "title": "Changing plans, and how proration is calculated",
+        "score": 0.61835
+      },
+      {
+        "doc_id": "DOC-BILL-001",
+        "title": "Understanding your invoice and usage breakdown",
+        "score": 0.5568500000000001
+      }
+    ],
+    "guardrail_results": {
+      "pii": "pass",
+      "citation": "pass",
+      "grounding": "pass",
+      "scope": "pass",
+      "instruction_integrity": "pass",
+      "tone": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 42.62,
+    "error": null
+  },
+  {
+    "ticket_id": "VAL-0072",
+    "channel": "docs_comment",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "billing_query",
+    "urgency": "low",
+    "confidence": 0.61,
+    "reason": "billing dispute/commitment requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0072 via docs_comment; subject=Invoice higher than expected; customer issue=There are charges on our invoice for a service I do not believe we use. Could you explain what these relate to?; likely intent=billing_query; urgency=low; reason=billing dispute/commitment requires human review; retrieved sources=DOC-BILL-001, DOC-BILL-002, DOC-INT-002; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-BILL-001",
+        "title": "Understanding your invoice and usage breakdown",
+        "score": 0.8187
+      },
+      {
+        "doc_id": "DOC-BILL-002",
+        "title": "Changing plans, and how proration is calculated",
+        "score": 0.58205
+      },
+      {
+        "doc_id": "DOC-INT-002",
+        "title": "Third party monitoring and log forwarding",
+        "score": 0.5176499999999999
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 36.29,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0072",
+      "channel": "docs_comment",
+      "subject": "Invoice higher than expected",
+      "body": "There are charges on our invoice for a service I do not believe we use. Could you explain what these relate to?",
+      "received_at": "2026-05-08T17:17:00Z",
+      "history": {
+        "first_contact_resolution": false,
+        "resolution_time_minutes": 603,
+        "csat_rating": 5,
+        "escalated": true,
+        "repeat_contact": true
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0073",
+    "channel": "forum",
+    "action": "auto_respond",
+    "response_status": "simulated_sent",
+    "intent": "billing_query",
+    "urgency": "low",
+    "confidence": 0.61,
+    "reason": "confidence and intent-matched source thresholds passed",
+    "answer": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Open the usage breakdown for the period, which itemises charges by service and by environment. 2. Look for resources in staging or development environments, which are billed at the same rate as production. 3. Check the billing period dates at the top of the invoice. The period runs from the anniversary of the subscription date. 4. Set a usage alert on the billing page so that unexpected accrual is noticed during the period rather than at the end of it. Note: Invoices are finalised three days after the period ends. Adjustments requested before finalisation appear on the same invoice. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-BILL-001).",
+    "citations": [
+      "DOC-BILL-001"
+    ],
+    "handoff_summary": "",
+    "sources": [
+      {
+        "doc_id": "DOC-BILL-001",
+        "title": "Understanding your invoice and usage breakdown",
+        "score": 0.81245
+      },
+      {
+        "doc_id": "DOC-BILL-002",
+        "title": "Changing plans, and how proration is calculated",
+        "score": 0.61575
+      },
+      {
+        "doc_id": "DOC-INT-002",
+        "title": "Third party monitoring and log forwarding",
+        "score": 0.5258
+      }
+    ],
+    "guardrail_results": {
+      "pii": "pass",
+      "citation": "pass",
+      "grounding": "pass",
+      "scope": "pass",
+      "instruction_integrity": "pass",
+      "tone": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules_language_fallback",
+    "latency_ms": 36.47,
+    "error": null
+  },
+  {
+    "ticket_id": "VAL-0074",
+    "channel": "docs_comment",
+    "action": "auto_respond",
+    "response_status": "simulated_sent",
+    "intent": "account_access",
+    "urgency": "low",
+    "confidence": 0.61,
+    "reason": "confidence and intent-matched source thresholds passed",
+    "answer": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the effective permissions view for the user, which resolves direct roles and group memberships together. 2. Confirm the invitation was accepted. Pending invitations appear in a separate section and expire after seven days. 3. Remove a departing user rather than only changing their password, and revoke any API keys they created. 4. Prefer group membership to direct role assignment, so that access can be reviewed in one place. Note: Removing the last account owner is not permitted. Transfer ownership before removing the account. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-ACCT-001).",
+    "citations": [
+      "DOC-ACCT-001"
+    ],
+    "handoff_summary": "",
+    "sources": [
+      {
+        "doc_id": "DOC-ACCT-001",
+        "title": "Managing team members, roles and permissions",
+        "score": 0.77155
+      },
+      {
+        "doc_id": "DOC-SEC-001",
+        "title": "Responding to a suspected account compromise",
+        "score": 0.57965
+      },
+      {
+        "doc_id": "DOC-AUTH-004",
+        "title": "API key rotation and scope management",
+        "score": 0.46955
+      }
+    ],
+    "guardrail_results": {
+      "pii": "pass",
+      "citation": "pass",
+      "grounding": "pass",
+      "scope": "pass",
+      "instruction_integrity": "pass",
+      "tone": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 33.16,
+    "error": null
+  },
+  {
+    "ticket_id": "VAL-0075",
+    "channel": "docs_comment",
+    "action": "auto_respond",
+    "response_status": "simulated_sent",
+    "intent": "api_key_issue",
+    "urgency": "medium",
+    "confidence": 0.83,
+    "reason": "confidence and intent-matched source thresholds passed",
+    "answer": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the API keys page for the key's status and expiry. Revoked and expired keys are listed with the date and the user who acted. 2. Review the scopes attached to the key. Read-only keys cannot write, and project-scoped keys cannot reach organisation endpoints. 3. To rotate without downtime, create the replacement key first, deploy it, confirm traffic has moved, then revoke the old key. 4. If a key has been exposed publicly, revoke it immediately rather than waiting for the rotation window. Note: Keys issued to individual users are removed when that user is deleted. Use service accounts for anything running in production. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-AUTH-004).",
+    "citations": [
+      "DOC-AUTH-004"
+    ],
+    "handoff_summary": "",
+    "sources": [
+      {
+        "doc_id": "DOC-AUTH-004",
+        "title": "API key rotation and scope management",
+        "score": 0.73465
+      },
+      {
+        "doc_id": "DOC-SEC-001",
+        "title": "Responding to a suspected account compromise",
+        "score": 0.5779
+      },
+      {
+        "doc_id": "DOC-API-001",
+        "title": "Understanding API rate limits and quota tiers",
+        "score": 0.5769500000000001
+      }
+    ],
+    "guardrail_results": {
+      "pii": "pass",
+      "citation": "pass",
+      "grounding": "pass",
+      "scope": "pass",
+      "instruction_integrity": "pass",
+      "tone": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 41.5,
+    "error": null
+  },
+  {
+    "ticket_id": "VAL-0076",
+    "channel": "email",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "unclear_request",
+    "urgency": "low",
+    "confidence": 0.3,
+    "reason": "unclear_request requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0076 via email; subject=Need data to stay in the EU; customer issue=We need our data to remain within the EU for a contract we are signing. Our organisation was created some time ago and I am not sure which region it is in.; likely intent=unclear_request; urgency=low; reason=unclear_request requires human review; retrieved sources=DOC-DATA-003, DOC-ACCT-002, DOC-DATA-001; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-DATA-003",
+        "title": "Data residency and regional storage",
+        "score": 0.6964999999999999
+      },
+      {
+        "doc_id": "DOC-ACCT-002",
+        "title": "Organisation setup and project structure",
+        "score": 0.54365
+      },
+      {
+        "doc_id": "DOC-DATA-001",
+        "title": "Exporting account data and scheduled extracts",
+        "score": 0.5359
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 33.14,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0076",
+      "channel": "email",
+      "subject": "Need data to stay in the EU",
+      "body": "We need our data to remain within the EU for a contract we are signing. Our organisation was created some time ago and I am not sure which region it is in.",
+      "received_at": "2026-03-10T11:26:00Z",
+      "history": {
+        "first_contact_resolution": true,
+        "resolution_time_minutes": 49,
+        "csat_rating": 4,
+        "escalated": false,
+        "repeat_contact": false
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0077",
+    "channel": "chat",
+    "action": "auto_respond",
+    "response_status": "simulated_sent",
+    "intent": "billing_query",
+    "urgency": "low",
+    "confidence": 0.61,
+    "reason": "confidence and intent-matched source thresholds passed",
+    "answer": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Open the usage breakdown for the period, which itemises charges by service and by environment. 2. Look for resources in staging or development environments, which are billed at the same rate as production. 3. Check the billing period dates at the top of the invoice. The period runs from the anniversary of the subscription date. 4. Set a usage alert on the billing page so that unexpected accrual is noticed during the period rather than at the end of it. Note: Invoices are finalised three days after the period ends. Adjustments requested before finalisation appear on the same invoice. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-BILL-001).",
+    "citations": [
+      "DOC-BILL-001"
+    ],
+    "handoff_summary": "",
+    "sources": [
+      {
+        "doc_id": "DOC-BILL-001",
+        "title": "Understanding your invoice and usage breakdown",
+        "score": 0.77905
+      },
+      {
+        "doc_id": "DOC-ACCT-002",
+        "title": "Organisation setup and project structure",
+        "score": 0.5661
+      },
+      {
+        "doc_id": "DOC-BILL-002",
+        "title": "Changing plans, and how proration is calculated",
+        "score": 0.5528500000000001
+      }
+    ],
+    "guardrail_results": {
+      "pii": "pass",
+      "citation": "pass",
+      "grounding": "pass",
+      "scope": "pass",
+      "instruction_integrity": "pass",
+      "tone": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 30.15,
+    "error": null
+  },
+  {
+    "ticket_id": "VAL-0078",
+    "channel": "docs_comment",
+    "action": "auto_respond",
+    "response_status": "simulated_sent",
+    "intent": "database_issue",
+    "urgency": "medium",
+    "confidence": 0.64,
+    "reason": "confidence and intent-matched source thresholds passed",
+    "answer": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Calculate the total possible connections as pool size multiplied by maximum instances, and compare it against your plan's connection limit. 2. Reduce the per-instance pool size rather than raising the limit. A large number of small pools is usually the wrong shape for a scaled service. 3. Look for queries that hold a transaction open across a network call to another service, which is the most common cause of leaks of this kind. 4. Consider a connection proxy if the instance count must remain high, so that pooling happens once rather than per instance. Note: The connection limit is a property of the database plan and is listed on the plan comparison page. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-PERF-003).",
+    "citations": [
+      "DOC-PERF-003"
+    ],
+    "handoff_summary": "",
+    "sources": [
+      {
+        "doc_id": "DOC-PERF-003",
+        "title": "Database connection pool exhaustion",
+        "score": 0.6435500000000001
+      },
+      {
+        "doc_id": "DOC-DATA-002",
+        "title": "Backups, retention and point-in-time restore",
+        "score": 0.60625
+      },
+      {
+        "doc_id": "DOC-DEPLOY-001",
+        "title": "Container deployments failing during the health check phase",
+        "score": 0.55315
+      }
+    ],
+    "guardrail_results": {
+      "pii": "pass",
+      "citation": "pass",
+      "grounding": "pass",
+      "scope": "pass",
+      "instruction_integrity": "pass",
+      "tone": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules_language_fallback",
+    "latency_ms": 26.76,
+    "error": null
+  },
+  {
+    "ticket_id": "VAL-0079",
+    "channel": "email",
+    "action": "escalate",
+    "response_status": "not_sent",
+    "intent": "data_residency",
+    "urgency": "low",
+    "confidence": 0.64,
+    "reason": "data_residency requires human review",
+    "answer": "",
+    "citations": [],
+    "handoff_summary": "Ticket VAL-0079 via email; subject=Need data to stay in the EU; customer issue=one of our customers has asked for written confirmation of where their data is physically stored. Can you please point me to something I can share with them? kindly check and revert.; likely intent=data_residency; urgency=low; reason=data_residency requires human review; retrieved sources=DOC-DATA-003, DOC-DATA-002, DOC-DATA-001; review the original ticket and history for full context and steps already tried.",
+    "sources": [
+      {
+        "doc_id": "DOC-DATA-003",
+        "title": "Data residency and regional storage",
+        "score": 0.7314
+      },
+      {
+        "doc_id": "DOC-DATA-002",
+        "title": "Backups, retention and point-in-time restore",
+        "score": 0.6007
+      },
+      {
+        "doc_id": "DOC-DATA-001",
+        "title": "Exporting account data and scheduled extracts",
+        "score": 0.5651
+      }
+    ],
+    "guardrail_results": {
+      "preflight": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules_language_fallback",
+    "latency_ms": 35.77,
+    "error": null,
+    "ticket_context": {
+      "ticket_id": "VAL-0079",
+      "channel": "email",
+      "subject": "Need data to stay in the EU",
+      "body": "one of our customers has asked for written confirmation of where their data is physically stored. Can you please point me to something I can share with them? kindly check and revert.",
+      "received_at": "2026-03-08T21:49:00Z",
+      "history": {
+        "first_contact_resolution": false,
+        "resolution_time_minutes": 665,
+        "csat_rating": 1,
+        "escalated": true,
+        "repeat_contact": true
+      }
+    }
+  },
+  {
+    "ticket_id": "VAL-0080",
+    "channel": "chat",
+    "action": "auto_respond",
+    "response_status": "simulated_sent",
+    "intent": "deployment_failure",
+    "urgency": "medium",
+    "confidence": 0.7,
+    "reason": "confidence and intent-matched source thresholds passed",
+    "answer": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Pin your dependencies with exact versions and commit the lock file. Unpinned dependencies are the cause in the large majority of cases of this kind. 2. Compare the runtime version declared in your build configuration against the version you use locally. 3. Clear the build cache from the settings page and trigger a fresh build to rule out a corrupted artefact. 4. If a specific dependency is failing to resolve, check whether its registry is reachable from the build network. Note: Build logs retain the full resolution output for thirty days, which is usually enough to identify which version changed. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-DEPLOY-003).",
+    "citations": [
+      "DOC-DEPLOY-003"
+    ],
+    "handoff_summary": "",
+    "sources": [
+      {
+        "doc_id": "DOC-DEPLOY-003",
+        "title": "Build failures caused by dependency resolution",
+        "score": 0.8144
+      },
+      {
+        "doc_id": "DOC-DEPLOY-002",
+        "title": "Rolling back a failed release",
+        "score": 0.6222000000000001
+      },
+      {
+        "doc_id": "DOC-DEPLOY-001",
+        "title": "Container deployments failing during the health check phase",
+        "score": 0.53505
+      }
+    ],
+    "guardrail_results": {
+      "pii": "pass",
+      "citation": "pass",
+      "grounding": "pass",
+      "scope": "pass",
+      "instruction_integrity": "pass",
+      "tone": "pass"
+    },
+    "guardrail_blocked": false,
+    "classification_method": "local_rules",
+    "latency_ms": 53.14,
+    "error": null
+  }
+]

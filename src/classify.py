@@ -182,7 +182,10 @@ def classify_ticket(ticket: dict[str, Any], client: ModelClient | None = None) -
             value = client.complete_json(_prompt(), {"ticket": safe_ticket, "allowed_intents": list(INTENTS)})
             intent = value.get("intent")
             urgency = value.get("urgency")
-            confidence = float(value.get("confidence"))
+            raw_confidence = value.get("confidence")
+            confidence = float(raw_confidence)
+            if isinstance(raw_confidence, bool):
+                raise ValueError("classification confidence must be numeric")
             if intent in INTENTS and urgency in {"high", "medium", "low"} and 0 <= confidence <= 1:
                 urgency = _urgency_from_text(
                     f"{safe_ticket.get('subject', '')} {safe_ticket.get('body', '')}",
@@ -190,7 +193,13 @@ def classify_ticket(ticket: dict[str, Any], client: ModelClient | None = None) -
                 )
                 return {"intent": intent, "urgency": urgency, "confidence": confidence,
                         "must_escalate": bool(value.get("must_escalate", False)), "method": "openrouter"}
-        except (ProviderError, TypeError, ValueError):
+            raise ValueError("invalid classification result")
+        except (TypeError, ValueError):
+            fallback = _fallback(ticket)
+            fallback["must_escalate"] = True
+            fallback["method"] = "local_rules_after_invalid_provider_result"
+            return fallback
+        except ProviderError:
             pass
     fallback = _fallback(ticket)
     if client and client.enabled:

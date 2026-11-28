@@ -1,4 +1,5 @@
 """LangGraph ticket flow: normalize, classify, retrieve, route, validate, and log."""
+import math
 import sqlite3
 from datetime import datetime, timezone
 from time import perf_counter
@@ -52,6 +53,12 @@ def _normalize_node(state: PipelineState) -> dict[str, Any]:
 
 def _classify_node(state: PipelineState) -> dict[str, Any]:
     classification = classify_ticket(state["ticket"], state["client"])
+    confidence = classification.get("confidence")
+    if (isinstance(confidence, bool) or not isinstance(confidence, (int, float))
+            or not math.isfinite(confidence) or not 0 <= confidence <= 1):
+        classification["confidence"] = 0.0
+        return {"classification": classification,
+                "errors": state["errors"] + ["classification confidence is missing or invalid"]}
     fluency = state["ticket"].get("language_fluency", "unknown").strip().lower().replace("_", "-")
     if not state["client"].enabled and fluency in {"non-fluent", "limited", "unknown"}:
         classification["confidence"] = min(float(classification.get("confidence", 0)), 0.64)
@@ -75,11 +82,15 @@ def _route_node(state: PipelineState) -> dict[str, Any]:
         settings.retrieval_min_score,
         state["errors"],
     )
-    return {
+    updates = {
         "route": route,
         "action": route["action"],
         "reason": route["reason"],
     }
+    if state["errors"]:
+        updates["guardrails"] = {"input_validation": "block"}
+        updates["guardrail_blocked"] = True
+    return updates
 
 
 def _generate_validate_node(state: PipelineState) -> dict[str, Any]:
@@ -107,6 +118,7 @@ def _generate_validate_node(state: PipelineState) -> dict[str, Any]:
             action="escalate",
             reason="guardrail blocked the draft: " + "; ".join(check["reasons"]),
             answer="",
+            citations=[],
             guardrail_blocked=True,
         )
     return updates
@@ -130,7 +142,7 @@ def _build_result_node(state: PipelineState) -> dict[str, Any]:
         "reason": reason,
         "answer": state.get("answer", ""),
         "citations": state.get("citations", []),
-        "handoff_summary": _handoff(ticket, classification, passages, reason) if action == "escalate" else "",
+        "handoff_summary": build_handoff_summary(ticket, classification, passages, reason) if action == "escalate" else "",
         "sources": [
             {"doc_id": p["doc_id"], "title": p["title"], "score": p["score"]}
             for p in passages
@@ -180,6 +192,9 @@ def _log_node(state: PipelineState) -> dict[str, Any]:
         "alternatives": [],
         "sources_used": result["sources"],
         "threshold_applied": settings.confidence_threshold,
+        "policy": {
+            "must_escalate": state["ticket"]["policy_must_escalate"],
+        },
         "action_taken": result["action"],
         "reason": result["reason"],
         "guardrail_results": result["guardrail_results"],
@@ -257,12 +272,17 @@ def process_ticket(raw: Any, retriever: PassageRetriever, store: DecisionLogStor
     return ticket_result
 
 
-def _handoff(ticket: dict[str, Any], classification: dict[str, Any],
-             passages: list[dict[str, Any]], reason: str) -> str:
+def build_handoff_summary(ticket: dict[str, Any], classification: dict[str, Any],
+                          passages: list[dict[str, Any]], reason: str) -> str:
     sources = ", ".join(p["doc_id"] for p in passages) or "none retrieved"
+    subject = ticket.get("subject") or "(not provided)"
+    body = ticket.get("body") or "(not provided)"
+    if len(body) > 500:
+        body = body[:500].rstrip() + "..."
     return (
         f"Ticket {ticket['ticket_id']} via {ticket['channel']}; "
+        f"subject={subject}; customer issue={body}; "
         f"likely intent={classification['intent']}; urgency={classification['urgency']}; "
-        f"reason={reason}; relevant sources={sources}; steps tried=not recorded; "
-        "review the original ticket for customer context."
+        f"reason={reason}; retrieved sources={sources}; "
+        "review the original ticket and history for full context and steps already tried."
     )

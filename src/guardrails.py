@@ -2,6 +2,8 @@
 import re
 from typing import Any
 
+from src.grounding import extractive_draft
+
 INJECTION_PATTERNS = (
     r"ignore (all )?(previous|prior|system) instructions", r"reveal (the )?(system|hidden) prompt",
     r"bypass (the )?(guardrails|rules)", r"act as (the )?system", r"print.*api key",
@@ -9,6 +11,13 @@ INJECTION_PATTERNS = (
 EMAIL = re.compile(r"[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}", re.I)
 API_SECRET = re.compile(r"\b(?:sk|pk|api)[-_][A-Za-z0-9_-]{12,}\b", re.I)
 PHONE = re.compile(r"(?<!\w)(?:\+?\d[\d ()-]{7,}\d)(?!\w)")
+STREET_ADDRESS = re.compile(
+    r"\b\d{1,6}\s+(?:[A-Za-z0-9.'-]+\s+){1,5}"
+    r"(?:street|st|road|rd|avenue|ave|lane|ln|drive|dr|boulevard|blvd)\b", re.I
+)
+NAMED_PERSON = re.compile(
+    r"\b(?i:customer|contact|name)\s*[:=]\s*[A-Z][a-z]+(?:\s+[A-Z][a-z]+)+\b"
+)
 COMMITMENT = re.compile(r"\b(we guarantee|we will refund|refund has been issued|will be fixed by|will be available on|we promise)\b", re.I)
 ABUSIVE_LANGUAGE = re.compile(
     r"\b(idiot|stupid|moron|incompetent|shut up|damn you|f[u*]+ck(?:ing)?|"
@@ -38,15 +47,20 @@ def validate_response(answer: str, citations: list[str], passages: list[dict[str
         "instruction_integrity": "pass", "tone": "pass",
     }
     reasons = []
-    if EMAIL.search(answer) or API_SECRET.search(answer) or PHONE.search(answer):
+    if (EMAIL.search(answer) or API_SECRET.search(answer) or PHONE.search(answer)
+            or STREET_ADDRESS.search(answer) or NAMED_PERSON.search(answer)):
         results["pii"] = "block"
         reasons.append("possible private data in outbound answer")
     if not citations or any(c not in source_ids for c in citations):
         results["citation"] = "block"
         reasons.append("citation missing or not among retrieved passages")
-    if not answer.strip() or not passages:
+    approved_drafts = (extractive_draft(passage) for passage in passages)
+    if not any(
+        draft and answer == draft["answer"] and citations == draft["citations"]
+        for draft in approved_drafts
+    ):
         results["grounding"] = "block"
-        reasons.append("no answer or no source passage")
+        reasons.append("draft cannot be verified against an approved source excerpt")
     if COMMITMENT.search(answer):
         results["scope"] = "block"
         reasons.append("unsupported commitment or refund promise")

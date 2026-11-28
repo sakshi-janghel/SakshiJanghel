@@ -1,5 +1,6 @@
 """Run all tickets unattended: python -m evaluation.harness --input ... --output ..."""
 import argparse
+import hashlib
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -7,11 +8,12 @@ from time import perf_counter
 from uuid import uuid4
 
 from src.config import Settings
+from src.ingest import normalize_ticket
 from src.logging_store import DecisionLogStore
 from src.model_client import ModelClient
-from src.pipeline import process_ticket
+from src.pipeline import build_handoff_summary, process_ticket
 from src.retrieve import HybridRetriever, load_documents
-from evaluation.metrics import build_metrics
+from evaluation.metrics import build_metrics, review_assessments
 
 
 def run_evaluation(
@@ -28,14 +30,12 @@ def run_evaluation(
     db_path = Path(database_path) if database_path else settings.database_path
     output_path.parent.mkdir(parents=True, exist_ok=True)
     run_id = str(uuid4())
-    input_error = None
     try:
         tickets = json.loads(input_path.read_text(encoding="utf-8"))
-        if not isinstance(tickets, list):
-            raise ValueError("input must be a JSON array of tickets")
-    except (OSError, json.JSONDecodeError, ValueError) as exc:
-        tickets = [{"ticket_id": "INPUT-ERROR-0001", "channel": "unknown", "body": ""}]
-        input_error = f"input could not be loaded: {type(exc).__name__}: {exc}"
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(f"ticket input could not be loaded from {input_path}: {exc}") from exc
+    if not isinstance(tickets, list):
+        raise ValueError(f"ticket input must be a JSON array: {input_path}")
     human_reviews = None
     if reviews_path:
         reviews_path = Path(reviews_path)
@@ -43,15 +43,13 @@ def run_evaluation(
             human_reviews = json.loads(reviews_path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as exc:
             raise ValueError(f"human review file could not be loaded: {exc}") from exc
-        if (
-            not isinstance(human_reviews, dict)
-            or not isinstance(human_reviews.get("assessments"), list)
-        ):
-            raise ValueError("human review file must be an object with an assessments array")
+        if not isinstance(human_reviews, dict):
+            raise ValueError("human review file must be an object")
+        review_assessments(human_reviews)
     try:
         documents = load_documents(docs_path)
-    except (OSError, json.JSONDecodeError, ValueError):
-        documents = []
+    except (OSError, json.JSONDecodeError, ValueError) as exc:
+        raise ValueError(f"documentation corpus could not be loaded from {docs_path}: {exc}") from exc
     retriever = HybridRetriever(documents, model_name=settings.embedding_model)
     store = DecisionLogStore(db_path)
     client = ModelClient(settings)
@@ -61,11 +59,24 @@ def run_evaluation(
         try:
             results.append(process_ticket(ticket, retriever, store, settings, client, run_id))
         except Exception as exc:  # one bad ticket must not abort the unattended set
-            ticket_id = ticket.get("ticket_id", f"INVALID-{index:04d}") if isinstance(ticket, dict) else f"INVALID-{index:04d}"
-            results.append({"ticket_id": ticket_id, "action": "escalate", "error": f"processing error: {type(exc).__name__}",
-                            "answer": "", "citations": [], "sources": [], "confidence": 0.0,
-                            "intent": "unclear_request", "urgency": "medium", "latency_ms": 0.0,
-                            "guardrail_results": {"pipeline": "block"}, "guardrail_blocked": False})
+            normalized, _ = normalize_ticket(ticket, f"INVALID-{index:04d}")
+            classification = {"intent": "unclear_request", "urgency": "medium"}
+            reason = f"processing error: {type(exc).__name__}"
+            history = ticket.get("history") if isinstance(ticket, dict) else None
+            received_at = ticket.get("received_at") if isinstance(ticket, dict) else None
+            results.append({
+                "ticket_id": normalized["ticket_id"], "channel": normalized["channel"],
+                "action": "escalate", "response_status": "not_sent", "reason": reason, "error": reason,
+                "answer": "", "citations": [], "sources": [], "confidence": 0.0,
+                **classification, "latency_ms": 0.0,
+                "handoff_summary": build_handoff_summary(normalized, classification, [], reason),
+                "ticket_context": {
+                    "ticket_id": normalized["ticket_id"], "channel": normalized["channel"],
+                    "subject": normalized["subject"], "body": normalized["body"],
+                    "received_at": received_at if isinstance(received_at, str) else None, "history": history,
+                },
+                "guardrail_results": {"pipeline": "block"}, "guardrail_blocked": False,
+            })
     elapsed = perf_counter() - started
     log_count = store.count_for_run(run_id)
     ledger_path = output_path.parent / ".evaluation-run-ledger.json"
@@ -89,7 +100,6 @@ def run_evaluation(
         hidden_evaluation_runs=hidden_runs,
     )
     metrics["elapsed_seconds"] = round(elapsed, 3)
-    metrics["input_error"] = input_error
     metrics["run_metadata"] = {
         "evaluation_timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "input_file": input_path.name,
@@ -101,7 +111,10 @@ def run_evaluation(
         ),
         "evaluation_set_provenance": "caller-supplied; identify set before reporting",
     }
-    output_path.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
+    results_json = json.dumps(results, ensure_ascii=False, indent=2)
+    output_path.write_text(results_json, encoding="utf-8")
+    metrics["run_metadata"]["results_sha256"] = hashlib.sha256(output_path.read_bytes()).hexdigest()
+    metrics["run_metadata"]["input_sha256"] = hashlib.sha256(input_path.read_bytes()).hexdigest()
     metrics_path = output_path.with_name(output_path.stem + ".metrics.json")
     metrics_path.write_text(json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8")
     if evaluation_set == "hidden":

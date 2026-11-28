@@ -1,3 +1,5 @@
+import pytest
+
 from src.classify import classify_ticket
 
 
@@ -174,3 +176,22 @@ def test_provider_low_urgency_is_raised_by_explicit_urgent_evidence():
         "body": "The application cannot see the environment variable. This is urgent for us.",
     }
     assert classify_ticket(ticket, LowUrgencyClient())["urgency"] == "high"
+
+
+@pytest.mark.parametrize("confidence", [None, "invalid", float("nan"), True])
+def test_invalid_provider_confidence_requires_human_review(confidence):
+    class InvalidClient:
+        enabled = True
+
+        def complete_json(self, _prompt, _payload):
+            return {
+                "intent": "api_usage_question", "urgency": "low",
+                "confidence": confidence, "must_escalate": False,
+            }
+
+    classification = classify_ticket(
+        {"subject": "Pagination", "body": "How do I use pagination and a cursor?"},
+        InvalidClient(),
+    )
+    assert classification["must_escalate"] is True
+    assert classification["method"] == "local_rules_after_invalid_provider_result"

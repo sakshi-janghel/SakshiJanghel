@@ -1,0 +1,51 @@
+POC evidence from existing two-reviewer routing reviews
+
+The two existing reviewers independently assessed the same 50 randomly
+selected auto-response drafts from the saved development routing results.
+No new form or review is needed to report the following recorded answers.
+
+Source files:
+  human_review_routing_20261128_reviewer_1.json
+  human_review_routing_20261128_reviewer_2.json
+  development_routing_20261128.json
+
+The 50 sample drafts and citations match the saved results. The sample was
+selected without replacement from 279 auto-response drafts using seed
+20261128. The saved results hash matches both review files. The results
+file was modified after its accompanying metrics file, so the exact run-ID
+and metrics correspondence is not verified.
+
+Results, n=50 auto-response drafts:
+  Both reviewers marked 48/50 routes appropriate (96%).
+  Both reviewers marked 48/50 citations supported (96%).
+  The same 48/50 drafts passed both checks for both reviewers (96%).
+  Both reviewers flagged DEV-0427 and DEV-0209 for wrong document selection.
+  Both recorded 0/50 hallucination flags.
+  Review scores averaged 4.00/5 and 4.06/5, or 4.03/5 across reviewers.
+  Both agreed on all 50 route and citation verdicts.
+
+The 500 saved decisions contain 279 drafts and 221 escalations. A
+descriptive estimate of the share of all decisions with a draft that passes
+both existing checks is (279/500) * (48/50) = 53.57%. This combines the
+observed draft share with the sampled review rate. It is an estimate, not
+48 reviewed tickets out of 500, and it has sampling uncertainty. It does
+not assess whether escalated tickets could be resolved by a human.
+
+These are citation-support and route-appropriateness proxies, not observed
+FCR or a reviewed estimate that a response resolves the issue without
+follow-up. The existing rubric did not ask the latter question, and a
+supported citation or high score does not establish resolution. Therefore
+the 60% actual-FCR target and 65% client aspiration cannot be marked met
+using this proxy. Actual FCR and customer first-reply time remain unavailable.
+
+Descriptive, small-sample group scores (mean of both reviewer scores):
+  Customer tier: business 4.17/5 (n=13), enterprise 3.89/5 (n=11),
+  standard 4.02/5 (n=26).
+  Language fluency: fluent 4.08/5 (n=41), non-fluent 3.81/5 (n=9).
+These scores cover auto-response drafts only; they are not actual
+resolution-rate variation and do not establish fairness.
+
+The separately created 50-ticket potential-review packets contain only five
+drafts from the existing 50-draft review. The previous reviewers did not
+assess the other 45 tickets in those packets. Do not copy their verdicts
+onto different tickets or attribute unreviewed route decisions to them.

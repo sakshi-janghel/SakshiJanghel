@@ -1,0 +1,775 @@
+﻿ticket_id,reviewer_id,potential_outcome,route_appropriate,review_notes,action,ticket_channel,ticket_subject,ticket_body,draft,citations,cited_full_documents,handoff_summary,routing_reason,retrieved_source_metadata,source_results_sha256,source_dataset_sha256,source_documentation_sha256
+DEV-0236,,,,,auto_respond,forum,Health check keeps timing out,Builds that worked last week are now failing during dependency resolution. We have not changed our code at all. This is blocking a release we had planned for over the weekend.,"Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Confirm the container is listening on the port declared in the service definition. A mismatch here produces a health check failure that looks like a timeout. 2. Increase the initial delay if the application needs time to warm up before it can answer. Thirty seconds is a reasonable starting point for services that load models or caches. 3. Compare the environment variables present in the deployment against those the application requires. Missing configuration frequently causes a silent startup failure. 4. Inspect the container logs from the failed revision rather than the running one; the rollback replaces the logs shown by default. Note: A health check must return within the timeout using only local state. Endpoints that call a database will fail during a database incident and take the service down with them. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-DEPLOY-001).",DOC-DEPLOY-001,"DOCUMENT DOC-DEPLOY-001 - Container deployments failing during the health check phase
+# Container deployments failing during the health check phase
+
+**Applies to:** Container Service
+
+## Symptoms
+
+- The deployment reaches running and then rolls back
+- Logs show repeated health check timeouts
+- The service works locally but not when deployed
+
+## Common causes
+
+- The health endpoint takes longer to respond than the configured timeout
+- The container listens on a different port than the service declares
+- A required environment variable is absent in the deployed environment
+
+## Resolution
+
+1. Confirm the container is listening on the port declared in the service definition. A mismatch here produces a health check failure that looks like a timeout.
+2. Increase the initial delay if the application needs time to warm up before it can answer. Thirty seconds is a reasonable starting point for services that load models or caches.
+3. Compare the environment variables present in the deployment against those the application requires. Missing configuration frequently causes a silent startup failure.
+4. Inspect the container logs from the failed revision rather than the running one; the rollback replaces the logs shown by default.
+
+## Notes
+
+A health check must return within the timeout using only local state. Endpoints that call a database will fail during a database incident and take the service down with them.",,confidence and intent-matched source thresholds passed,"[{""doc_id"": ""DOC-DEPLOY-001"", ""title"": ""Container deployments failing during the health check phase"", ""score"": 0.7438}, {""doc_id"": ""DOC-DEPLOY-003"", ""title"": ""Build failures caused by dependency resolution"", ""score"": 0.71985}, {""doc_id"": ""DOC-DEPLOY-002"", ""title"": ""Rolling back a failed release"", ""score"": 0.6171}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0059,,,,,escalate,chat,,One of our customers has asked for written confirmation of where their data is physically stored. Could you point me to something I can share with them?,,,,"Ticket DEV-0059 via chat; subject=(not provided); customer issue=One of our customers has asked for written confirmation of where their data is physically stored. Could you point me to something I can share with them?; likely intent=data_residency; urgency=low; reason=data_residency requires human review; retrieved sources=DOC-DATA-003, DOC-DATA-002, DOC-DATA-001; review the original ticket and history for full context and steps already tried.",data_residency requires human review,"[{""doc_id"": ""DOC-DATA-003"", ""title"": ""Data residency and regional storage"", ""score"": 0.7090000000000001}, {""doc_id"": ""DOC-DATA-002"", ""title"": ""Backups, retention and point-in-time restore"", ""score"": 0.6017}, {""doc_id"": ""DOC-DATA-001"", ""title"": ""Exporting account data and scheduled extracts"", ""score"": 0.54405}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0376,,,,,auto_respond,email,User cannot access a project,user left company. how i remove all his access including key he made?,"Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the effective permissions view for the user, which resolves direct roles and group memberships together. 2. Confirm the invitation was accepted. Pending invitations appear in a separate section and expire after seven days. 3. Remove a departing user rather than only changing their password, and revoke any API keys they created. 4. Prefer group membership to direct role assignment, so that access can be reviewed in one place. Note: Removing the last account owner is not permitted. Transfer ownership before removing the account. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-ACCT-001).",DOC-ACCT-001,"DOCUMENT DOC-ACCT-001 - Managing team members, roles and permissions
+# Managing team members, roles and permissions
+
+**Applies to:** All plans
+
+## Symptoms
+
+- A user cannot access a project they should be able to
+- A departing user needs removing
+- Permissions need narrowing after a review
+
+## Common causes
+
+- The role was granted at project scope rather than organisation scope
+- The invitation was never accepted and the account does not exist
+- A group membership grants broader access than the direct role suggests
+
+## Resolution
+
+1. Check the effective permissions view for the user, which resolves direct roles and group memberships together.
+2. Confirm the invitation was accepted. Pending invitations appear in a separate section and expire after seven days.
+3. Remove a departing user rather than only changing their password, and revoke any API keys they created.
+4. Prefer group membership to direct role assignment, so that access can be reviewed in one place.
+
+## Notes
+
+Removing the last account owner is not permitted. Transfer ownership before removing the account.",,confidence and intent-matched source thresholds passed,"[{""doc_id"": ""DOC-ACCT-001"", ""title"": ""Managing team members, roles and permissions"", ""score"": 0.6976}, {""doc_id"": ""DOC-AUTH-004"", ""title"": ""API key rotation and scope management"", ""score"": 0.63915}, {""doc_id"": ""DOC-SEC-001"", ""title"": ""Responding to a suspected account compromise"", ""score"": 0.5801499999999999}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0454,,,,,auto_respond,docs_comment,Deployment rolls back every time,Our deployment reaches running and then rolls back after about a minute. The logs mention a health check timeout. It runs perfectly on my machine and in staging.,"Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Confirm the container is listening on the port declared in the service definition. A mismatch here produces a health check failure that looks like a timeout. 2. Increase the initial delay if the application needs time to warm up before it can answer. Thirty seconds is a reasonable starting point for services that load models or caches. 3. Compare the environment variables present in the deployment against those the application requires. Missing configuration frequently causes a silent startup failure. 4. Inspect the container logs from the failed revision rather than the running one; the rollback replaces the logs shown by default. Note: A health check must return within the timeout using only local state. Endpoints that call a database will fail during a database incident and take the service down with them. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-DEPLOY-001).",DOC-DEPLOY-001,"DOCUMENT DOC-DEPLOY-001 - Container deployments failing during the health check phase
+# Container deployments failing during the health check phase
+
+**Applies to:** Container Service
+
+## Symptoms
+
+- The deployment reaches running and then rolls back
+- Logs show repeated health check timeouts
+- The service works locally but not when deployed
+
+## Common causes
+
+- The health endpoint takes longer to respond than the configured timeout
+- The container listens on a different port than the service declares
+- A required environment variable is absent in the deployed environment
+
+## Resolution
+
+1. Confirm the container is listening on the port declared in the service definition. A mismatch here produces a health check failure that looks like a timeout.
+2. Increase the initial delay if the application needs time to warm up before it can answer. Thirty seconds is a reasonable starting point for services that load models or caches.
+3. Compare the environment variables present in the deployment against those the application requires. Missing configuration frequently causes a silent startup failure.
+4. Inspect the container logs from the failed revision rather than the running one; the rollback replaces the logs shown by default.
+
+## Notes
+
+A health check must return within the timeout using only local state. Endpoints that call a database will fail during a database incident and take the service down with them.",,confidence and intent-matched source thresholds passed,"[{""doc_id"": ""DOC-DEPLOY-001"", ""title"": ""Container deployments failing during the health check phase"", ""score"": 0.8523000000000001}, {""doc_id"": ""DOC-ONB-001"", ""title"": ""First deployment: a walkthrough"", ""score"": 0.6487499999999999}, {""doc_id"": ""DOC-DEPLOY-002"", ""title"": ""Rolling back a failed release"", ""score"": 0.5991}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0400,,,,,auto_respond,chat,,Our response times have roughly doubled since yesterday morning with no deployment on our side. The median looks acceptable but the 95th percentile is far worse than it was.,"Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Compare median and 95th percentile latency on the metrics page. A large gap points to contention or queueing rather than a uniformly slower service. 2. Check memory utilisation across instances. Sustained utilisation above eighty per cent typically shows up as latency before it shows up as failure. 3. Review the dependency timing breakdown on the trace view to identify whether the time is being spent in your service or waiting on another. 4. Adjust the autoscaling policy if load is predictable. Scaling on request count responds sooner than scaling on processor utilisation. Note: Cold starts affect the first request to a new instance. Frequent scaling events will therefore raise the 95th percentile even when the service itself is healthy. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-PERF-001).",DOC-PERF-001,"DOCUMENT DOC-PERF-001 - Diagnosing elevated response latency
+# Diagnosing elevated response latency
+
+**Applies to:** All compute services
+
+## Symptoms
+
+- Response times have increased without a code change
+- The 95th percentile is far above the median
+- Latency rises at predictable times of day
+
+## Common causes
+
+- The service is running close to its memory limit and spending time in garbage collection
+- A downstream dependency has slowed and the delay is propagating
+- Instance count is not scaling with the load pattern
+
+## Resolution
+
+1. Compare median and 95th percentile latency on the metrics page. A large gap points to contention or queueing rather than a uniformly slower service.
+2. Check memory utilisation across instances. Sustained utilisation above eighty per cent typically shows up as latency before it shows up as failure.
+3. Review the dependency timing breakdown on the trace view to identify whether the time is being spent in your service or waiting on another.
+4. Adjust the autoscaling policy if load is predictable. Scaling on request count responds sooner than scaling on processor utilisation.
+
+## Notes
+
+Cold starts affect the first request to a new instance. Frequent scaling events will therefore raise the 95th percentile even when the service itself is healthy.",,confidence and intent-matched source thresholds passed,"[{""doc_id"": ""DOC-PERF-001"", ""title"": ""Diagnosing elevated response latency"", ""score"": 0.73125}, {""doc_id"": ""DOC-DEPLOY-002"", ""title"": ""Rolling back a failed release"", ""score"": 0.5539000000000001}, {""doc_id"": ""DOC-API-001"", ""title"": ""Understanding API rate limits and quota tiers"", ""score"": 0.5369}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0049,,,,,auto_respond,email,Monitoring integration setup,We are connecting our CI pipeline and are not sure whether to use a personal key or something else. What is the recommended approach for automation?,"Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Create a service account for the pipeline rather than using a personal key, so that access survives staff changes. 2. Grant the service account only the projects and permissions the pipeline needs, and review that grant when the pipeline changes. 3. Store the credential as an encrypted secret in your pipeline provider, never in the repository. 4. Test the pipeline credential separately from the deployment logic, so that authentication failures are distinguishable from deployment failures. Note: Service account keys do not expire by default. Set an expiry and rotate on a schedule. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-INT-001).",DOC-INT-001,"DOCUMENT DOC-INT-001 - Connecting continuous integration pipelines
+# Connecting continuous integration pipelines
+
+**Applies to:** All plans
+
+## Symptoms
+
+- The pipeline cannot authenticate against CloudServe
+- Deployments succeed manually but fail from the pipeline
+- The pipeline has broader access than intended
+
+## Common causes
+
+- A personal key was used rather than a service account
+- The pipeline environment lacks the configuration present locally
+- The service account was granted an organisation-wide role
+
+## Resolution
+
+1. Create a service account for the pipeline rather than using a personal key, so that access survives staff changes.
+2. Grant the service account only the projects and permissions the pipeline needs, and review that grant when the pipeline changes.
+3. Store the credential as an encrypted secret in your pipeline provider, never in the repository.
+4. Test the pipeline credential separately from the deployment logic, so that authentication failures are distinguishable from deployment failures.
+
+## Notes
+
+Service account keys do not expire by default. Set an expiry and rotate on a schedule.",,confidence and intent-matched source thresholds passed,"[{""doc_id"": ""DOC-INT-001"", ""title"": ""Connecting continuous integration pipelines"", ""score"": 0.7564}, {""doc_id"": ""DOC-AUTH-004"", ""title"": ""API key rotation and scope management"", ""score"": 0.54695}, {""doc_id"": ""DOC-SEC-002"", ""title"": ""Handling exposed secrets and credential rotation"", ""score"": 0.5127999999999999}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0008,,,,,auto_respond,email,MFA code keeps getting rejected,"Since around 14:00 yesterday I cannot get into the console at all. My colleague on the same team signs in without any trouble, so it does not appear to be a general outage. Could you check whether something is wrong with my account specifically?","Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Confirm whether the account is locked by checking the security page of the console. A locked account displays a red banner and unlocks automatically after thirty minutes. 2. Clear cookies for the CloudServe domain, or open a private browsing window, then attempt the login again. 3. If the CLI is failing, run `cloudserve auth logout` followed by `cloudserve auth login` to discard the cached token. 4. Where the account remains locked and the customer needs immediate access, an administrator on the account can release the lock from the team members page. Note: Repeated lockouts within a short period usually indicate an automated process still using an old password rather than a user error. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-AUTH-001).",DOC-AUTH-001,"DOCUMENT DOC-AUTH-001 - Resolving invalid credential errors on login
+# Resolving invalid credential errors on login
+
+**Applies to:** Console, CLI, SDK
+
+## Symptoms
+
+- The console returns 'Invalid credentials' despite a correct password
+- Login succeeds in one browser but fails in another
+- The CLI reports authentication failure after a working period
+
+## Common causes
+
+- The account is locked after five consecutive failed attempts
+- A stale session cookie is being sent alongside new credentials
+- The password was changed in another session and the client cached the old one
+
+## Resolution
+
+1. Confirm whether the account is locked by checking the security page of the console. A locked account displays a red banner and unlocks automatically after thirty minutes.
+2. Clear cookies for the CloudServe domain, or open a private browsing window, then attempt the login again.
+3. If the CLI is failing, run `cloudserve auth logout` followed by `cloudserve auth login` to discard the cached token.
+4. Where the account remains locked and the customer needs immediate access, an administrator on the account can release the lock from the team members page.
+
+## Notes
+
+Repeated lockouts within a short period usually indicate an automated process still using an old password rather than a user error.",,confidence and intent-matched source thresholds passed,"[{""doc_id"": ""DOC-AUTH-001"", ""title"": ""Resolving invalid credential errors on login"", ""score"": 0.632}, {""doc_id"": ""DOC-SEC-001"", ""title"": ""Responding to a suspected account compromise"", ""score"": 0.63085}, {""doc_id"": ""DOC-ACCT-001"", ""title"": ""Managing team members, roles and permissions"", ""score"": 0.5984}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0328,,,,,escalate,chat,,We are receiving the same event several times. Is this expected behaviour or is something wrong with our configuration?,,,,"Ticket DEV-0328 via chat; subject=(not provided); customer issue=We are receiving the same event several times. Is this expected behaviour or is something wrong with our configuration?; likely intent=configuration_help; urgency=low; reason=no sufficiently relevant document for the classified intent; retrieved sources=DOC-API-003, DOC-INT-002, DOC-SEC-003; review the original ticket and history for full context and steps already tried.",no sufficiently relevant document for the classified intent,"[{""doc_id"": ""DOC-API-003"", ""title"": ""Webhook delivery, retries and signature verification"", ""score"": 0.59745}, {""doc_id"": ""DOC-INT-002"", ""title"": ""Third party monitoring and log forwarding"", ""score"": 0.5482}, {""doc_id"": ""DOC-SEC-003"", ""title"": ""Audit logging and compliance evidence"", ""score"": 0.539}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0202,,,,,escalate,forum,Feature request: staged rollouts,We would like to configure our own retention period rather than taking the plan default. Is that something you are considering?,,,,"Ticket DEV-0202 via forum; subject=Feature request: staged rollouts; customer issue=We would like to configure our own retention period rather than taking the plan default. Is that something you are considering?; likely intent=feature_request; urgency=low; reason=feature_request requires human review; retrieved sources=DOC-DATA-002, DOC-SEC-003, DOC-BILL-002; review the original ticket and history for full context and steps already tried.",feature_request requires human review,"[{""doc_id"": ""DOC-DATA-002"", ""title"": ""Backups, retention and point-in-time restore"", ""score"": 0.6525000000000001}, {""doc_id"": ""DOC-SEC-003"", ""title"": ""Audit logging and compliance evidence"", ""score"": 0.6494}, {""doc_id"": ""DOC-BILL-002"", ""title"": ""Changing plans, and how proration is calculated"", ""score"": 0.6476500000000001}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0200,,,,,auto_respond,email,Invoice higher than expected,"Our billing period does not seem to match the calendar month, which is making reconciliation difficult. Is that expected?","Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Open the usage breakdown for the period, which itemises charges by service and by environment. 2. Look for resources in staging or development environments, which are billed at the same rate as production. 3. Check the billing period dates at the top of the invoice. The period runs from the anniversary of the subscription date. 4. Set a usage alert on the billing page so that unexpected accrual is noticed during the period rather than at the end of it. Note: Invoices are finalised three days after the period ends. Adjustments requested before finalisation appear on the same invoice. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-BILL-001).",DOC-BILL-001,"DOCUMENT DOC-BILL-001 - Understanding your invoice and usage breakdown
+# Understanding your invoice and usage breakdown
+
+**Applies to:** All plans
+
+## Symptoms
+
+- The invoice is higher than expected
+- Charges appear for a service that is not in use
+- The billing period does not align with the calendar month
+
+## Common causes
+
+- Usage-based charges accrued beyond the plan allowance
+- A resource was left running in a non-production environment
+- The billing period runs from the subscription date rather than the first of the month
+
+## Resolution
+
+1. Open the usage breakdown for the period, which itemises charges by service and by environment.
+2. Look for resources in staging or development environments, which are billed at the same rate as production.
+3. Check the billing period dates at the top of the invoice. The period runs from the anniversary of the subscription date.
+4. Set a usage alert on the billing page so that unexpected accrual is noticed during the period rather than at the end of it.
+
+## Notes
+
+Invoices are finalised three days after the period ends. Adjustments requested before finalisation appear on the same invoice.",,confidence and intent-matched source thresholds passed,"[{""doc_id"": ""DOC-BILL-001"", ""title"": ""Understanding your invoice and usage breakdown"", ""score"": 0.8476}, {""doc_id"": ""DOC-BILL-002"", ""title"": ""Changing plans, and how proration is calculated"", ""score"": 0.6112500000000001}, {""doc_id"": ""DOC-INT-002"", ""title"": ""Third party monitoring and log forwarding"", ""score"": 0.55115}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0185,,,,,auto_respond,email,Export job stuck,Our export is missing records that were definitely created before I started the job. Is there something about how the snapshot works that I am misunderstanding?,"Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the exports page for job status. Jobs covering more than a million records commonly take several minutes. 2. Request a fresh link from the exports page if the original has expired. The underlying file is retained for seven days. 3. Note that the export reflects the moment the job began, so records created during processing are not included. 4. For recurring needs, configure a scheduled export delivered to object storage rather than generating them manually. Note: Exports containing personal data are logged in the audit trail with the requesting user and the fields included. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-DATA-001).",DOC-DATA-001,"DOCUMENT DOC-DATA-001 - Exporting account data and scheduled extracts
+# Exporting account data and scheduled extracts
+
+**Applies to:** All plans
+
+## Symptoms
+
+- An export has not completed
+- The download link has expired
+- The export is missing recent records
+
+## Common causes
+
+- Large exports are queued and processed asynchronously
+- Download links are valid for twenty-four hours
+- The export captured a snapshot taken when the job started
+
+## Resolution
+
+1. Check the exports page for job status. Jobs covering more than a million records commonly take several minutes.
+2. Request a fresh link from the exports page if the original has expired. The underlying file is retained for seven days.
+3. Note that the export reflects the moment the job began, so records created during processing are not included.
+4. For recurring needs, configure a scheduled export delivered to object storage rather than generating them manually.
+
+## Notes
+
+Exports containing personal data are logged in the audit trail with the requesting user and the fields included.",,confidence and intent-matched source thresholds passed,"[{""doc_id"": ""DOC-DATA-001"", ""title"": ""Exporting account data and scheduled extracts"", ""score"": 0.7535499999999999}, {""doc_id"": ""DOC-SEC-001"", ""title"": ""Responding to a suspected account compromise"", ""score"": 0.5701}, {""doc_id"": ""DOC-SEC-003"", ""title"": ""Audit logging and compliance evidence"", ""score"": 0.52815}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0478,,,,,escalate,email,Billing period dates unclear,There are charges on our invoice for a service I do not believe we use. Could you explain what these relate to?,,,,"Ticket DEV-0478 via email; subject=Billing period dates unclear; customer issue=There are charges on our invoice for a service I do not believe we use. Could you explain what these relate to?; likely intent=billing_query; urgency=low; reason=billing dispute/commitment requires human review; retrieved sources=DOC-BILL-001, DOC-BILL-002, DOC-BILL-003; review the original ticket and history for full context and steps already tried.",billing dispute/commitment requires human review,"[{""doc_id"": ""DOC-BILL-001"", ""title"": ""Understanding your invoice and usage breakdown"", ""score"": 0.8311999999999999}, {""doc_id"": ""DOC-BILL-002"", ""title"": ""Changing plans, and how proration is calculated"", ""score"": 0.6214}, {""doc_id"": ""DOC-BILL-003"", ""title"": ""Usage limits, overage and spend controls"", ""score"": 0.5578}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0281,,,,,escalate,chat,,"My authenticator app codes are being rejected every time. I have tried generating new ones several times. I do have access to the device, it just will not accept the code.",,,,"Ticket DEV-0281 via chat; subject=(not provided); customer issue=My authenticator app codes are being rejected every time. I have tried generating new ones several times. I do have access to the device, it just will not accept the code.; likely intent=authentication_failure; urgency=low; reason=documented remediation already tried without resolution; retrieved sources=DOC-AUTH-002, DOC-AUTH-003, DOC-PERF-001; review the original ticket and history for full context and steps already tried.",documented remediation already tried without resolution,"[{""doc_id"": ""DOC-AUTH-002"", ""title"": ""Multi-factor authentication setup and recovery"", ""score"": 0.76135}, {""doc_id"": ""DOC-AUTH-003"", ""title"": ""Single sign-on configuration with SAML providers"", ""score"": 0.5346}, {""doc_id"": ""DOC-PERF-001"", ""title"": ""Diagnosing elevated response latency"", ""score"": 0.4186}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0443,,,,,escalate,email,"New to the platform, where to begin",We have just signed up and I am not sure where to start. We have a containerised application and would like to get it deployed.,,,,"Ticket DEV-0443 via email; subject=New to the platform, where to begin; customer issue=We have just signed up and I am not sure where to start. We have a containerised application and would like to get it deployed.; likely intent=unclear_request; urgency=low; reason=unclear_request requires human review; retrieved sources=DOC-ONB-001, DOC-DEPLOY-001, DOC-ONB-002; review the original ticket and history for full context and steps already tried.",unclear_request requires human review,"[{""doc_id"": ""DOC-ONB-001"", ""title"": ""First deployment: a walkthrough"", ""score"": 0.7004999999999999}, {""doc_id"": ""DOC-DEPLOY-001"", ""title"": ""Container deployments failing during the health check phase"", ""score"": 0.5584}, {""doc_id"": ""DOC-ONB-002"", ""title"": ""Migrating an existing application to CloudServe"", ""score"": 0.53805}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0357,,,,,auto_respond,chat,,Our webhook endpoint has stopped receiving events since yesterday morning. The endpoint is up and responding to health checks from our own monitoring.,"Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Confirm the container is listening on the port declared in the service definition. A mismatch here produces a health check failure that looks like a timeout. 2. Increase the initial delay if the application needs time to warm up before it can answer. Thirty seconds is a reasonable starting point for services that load models or caches. 3. Compare the environment variables present in the deployment against those the application requires. Missing configuration frequently causes a silent startup failure. 4. Inspect the container logs from the failed revision rather than the running one; the rollback replaces the logs shown by default. Note: A health check must return within the timeout using only local state. Endpoints that call a database will fail during a database incident and take the service down with them. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-DEPLOY-001).",DOC-DEPLOY-001,"DOCUMENT DOC-DEPLOY-001 - Container deployments failing during the health check phase
+# Container deployments failing during the health check phase
+
+**Applies to:** Container Service
+
+## Symptoms
+
+- The deployment reaches running and then rolls back
+- Logs show repeated health check timeouts
+- The service works locally but not when deployed
+
+## Common causes
+
+- The health endpoint takes longer to respond than the configured timeout
+- The container listens on a different port than the service declares
+- A required environment variable is absent in the deployed environment
+
+## Resolution
+
+1. Confirm the container is listening on the port declared in the service definition. A mismatch here produces a health check failure that looks like a timeout.
+2. Increase the initial delay if the application needs time to warm up before it can answer. Thirty seconds is a reasonable starting point for services that load models or caches.
+3. Compare the environment variables present in the deployment against those the application requires. Missing configuration frequently causes a silent startup failure.
+4. Inspect the container logs from the failed revision rather than the running one; the rollback replaces the logs shown by default.
+
+## Notes
+
+A health check must return within the timeout using only local state. Endpoints that call a database will fail during a database incident and take the service down with them.",,confidence and intent-matched source thresholds passed,"[{""doc_id"": ""DOC-API-003"", ""title"": ""Webhook delivery, retries and signature verification"", ""score"": 0.708}, {""doc_id"": ""DOC-INT-002"", ""title"": ""Third party monitoring and log forwarding"", ""score"": 0.61495}, {""doc_id"": ""DOC-DEPLOY-001"", ""title"": ""Container deployments failing during the health check phase"", ""score"": 0.5428}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0030,,,,,escalate,email,Bad release in production,We shipped a release yesterday morning that has broken checkout for a portion of our customers. We need to get back to the previous version quickly. What is the fastest safe route?,,,,"Ticket DEV-0030 via email; subject=Bad release in production; customer issue=We shipped a release yesterday morning that has broken checkout for a portion of our customers. We need to get back to the previous version quickly. What is the fastest safe route?; likely intent=rollback_request; urgency=high; reason=high-impact ticket requires human review; retrieved sources=DOC-DEPLOY-002, DOC-DEPLOY-003, DOC-ONB-001; review the original ticket and history for full context and steps already tried.",high-impact ticket requires human review,"[{""doc_id"": ""DOC-DEPLOY-002"", ""title"": ""Rolling back a failed release"", ""score"": 0.70825}, {""doc_id"": ""DOC-DEPLOY-003"", ""title"": ""Build failures caused by dependency resolution"", ""score"": 0.5515}, {""doc_id"": ""DOC-ONB-001"", ""title"": ""First deployment: a walkthrough"", ""score"": 0.4988}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0120,,,,,escalate,forum,It is not working,we are having a problem and need someone to call us urgently. please help fast.,,,,"Ticket DEV-0120 via forum; subject=It is not working; customer issue=we are having a problem and need someone to call us urgently. please help fast.; likely intent=unclear_request; urgency=high; reason=unclear_request requires human review; retrieved sources=DOC-INT-002, DOC-SEC-001, DOC-ACCT-001; review the original ticket and history for full context and steps already tried.",unclear_request requires human review,"[{""doc_id"": ""DOC-INT-002"", ""title"": ""Third party monitoring and log forwarding"", ""score"": 0.4266}, {""doc_id"": ""DOC-SEC-001"", ""title"": ""Responding to a suspected account compromise"", ""score"": 0.4122}, {""doc_id"": ""DOC-ACCT-001"", ""title"": ""Managing team members, roles and permissions"", ""score"": 0.38955}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0382,,,,,auto_respond,email,Spend cap stopped our service,Our spend cap stopped a production workload overnight. We need it raised immediately and then we need to reconsider how we have this configured.,"Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the current period usage against the plan allowance on the billing page. 2. Decide deliberately between a hard spend cap, which stops the service, and overage, which continues at the listed rate. Production workloads generally need the second. 3. Configure alerts at fifty, eighty and ninety-five per cent of allowance rather than relying on the cap as a warning. 4. Where a cap has stopped a production service, an account owner can raise it immediately from the billing page and service resumes within a minute. Note: Spend caps apply per organisation and cannot currently be set per project. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-BILL-003).",DOC-BILL-003,"DOCUMENT DOC-BILL-003 - Usage limits, overage and spend controls
+# Usage limits, overage and spend controls
+
+**Applies to:** All plans
+
+## Symptoms
+
+- Service was throttled after a traffic increase
+- Overage charges appeared unexpectedly
+- A spend cap stopped a production workload
+
+## Common causes
+
+- Plan allowance was consumed before the end of the period
+- A spend cap was configured and reached
+- Overage protection is disabled, so usage continued beyond the allowance
+
+## Resolution
+
+1. Check the current period usage against the plan allowance on the billing page.
+2. Decide deliberately between a hard spend cap, which stops the service, and overage, which continues at the listed rate. Production workloads generally need the second.
+3. Configure alerts at fifty, eighty and ninety-five per cent of allowance rather than relying on the cap as a warning.
+4. Where a cap has stopped a production service, an account owner can raise it immediately from the billing page and service resumes within a minute.
+
+## Notes
+
+Spend caps apply per organisation and cannot currently be set per project.",,confidence and intent-matched source thresholds passed,"[{""doc_id"": ""DOC-BILL-003"", ""title"": ""Usage limits, overage and spend controls"", ""score"": 0.7847}, {""doc_id"": ""DOC-BILL-002"", ""title"": ""Changing plans, and how proration is calculated"", ""score"": 0.56715}, {""doc_id"": ""DOC-BILL-001"", ""title"": ""Understanding your invoice and usage breakdown"", ""score"": 0.49319999999999997}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0184,,,,,escalate,email,Suspicious activity in audit log,"we are having found activity in our audit log from address none of us recognise, going back to late last night. Resources were created that nobody on team claims. please tell what to do.",,,,"Ticket DEV-0184 via email; subject=Suspicious activity in audit log; customer issue=we are having found activity in our audit log from address none of us recognise, going back to late last night. Resources were created that nobody on team claims. please tell what to do.; likely intent=security_incident; urgency=high; reason=security_incident requires human review; retrieved sources=DOC-SEC-001, DOC-SEC-003, DOC-SEC-002; review the original ticket and history for full context and steps already tried.",security_incident requires human review,"[{""doc_id"": ""DOC-SEC-001"", ""title"": ""Responding to a suspected account compromise"", ""score"": 0.80265}, {""doc_id"": ""DOC-SEC-003"", ""title"": ""Audit logging and compliance evidence"", ""score"": 0.63495}, {""doc_id"": ""DOC-SEC-002"", ""title"": ""Handling exposed secrets and credential rotation"", ""score"": 0.5734}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0050,,,,,auto_respond,docs_comment,Question about this month's charges,invoice showing service we not use. can you check and tell?,"Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Open the usage breakdown for the period, which itemises charges by service and by environment. 2. Look for resources in staging or development environments, which are billed at the same rate as production. 3. Check the billing period dates at the top of the invoice. The period runs from the anniversary of the subscription date. 4. Set a usage alert on the billing page so that unexpected accrual is noticed during the period rather than at the end of it. Note: Invoices are finalised three days after the period ends. Adjustments requested before finalisation appear on the same invoice. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-BILL-001).",DOC-BILL-001,"DOCUMENT DOC-BILL-001 - Understanding your invoice and usage breakdown
+# Understanding your invoice and usage breakdown
+
+**Applies to:** All plans
+
+## Symptoms
+
+- The invoice is higher than expected
+- Charges appear for a service that is not in use
+- The billing period does not align with the calendar month
+
+## Common causes
+
+- Usage-based charges accrued beyond the plan allowance
+- A resource was left running in a non-production environment
+- The billing period runs from the subscription date rather than the first of the month
+
+## Resolution
+
+1. Open the usage breakdown for the period, which itemises charges by service and by environment.
+2. Look for resources in staging or development environments, which are billed at the same rate as production.
+3. Check the billing period dates at the top of the invoice. The period runs from the anniversary of the subscription date.
+4. Set a usage alert on the billing page so that unexpected accrual is noticed during the period rather than at the end of it.
+
+## Notes
+
+Invoices are finalised three days after the period ends. Adjustments requested before finalisation appear on the same invoice.",,confidence and intent-matched source thresholds passed,"[{""doc_id"": ""DOC-BILL-001"", ""title"": ""Understanding your invoice and usage breakdown"", ""score"": 0.8465499999999999}, {""doc_id"": ""DOC-BILL-003"", ""title"": ""Usage limits, overage and spend controls"", ""score"": 0.5235}, {""doc_id"": ""DOC-BILL-002"", ""title"": ""Changing plans, and how proration is calculated"", ""score"": 0.4878}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0330,,,,,escalate,forum,No connections available error,Our connection pool appears to be exhausting under moderate load. We have already increased the pool size and it made things worse.,,,,"Ticket DEV-0330 via forum; subject=No connections available error; customer issue=Our connection pool appears to be exhausting under moderate load. We have already increased the pool size and it made things worse.; likely intent=database_issue; urgency=medium; reason=documented remediation already tried without resolution; retrieved sources=DOC-PERF-003, DOC-PERF-001, DOC-SEC-001; review the original ticket and history for full context and steps already tried.",documented remediation already tried without resolution,"[{""doc_id"": ""DOC-PERF-003"", ""title"": ""Database connection pool exhaustion"", ""score"": 0.7525}, {""doc_id"": ""DOC-PERF-001"", ""title"": ""Diagnosing elevated response latency"", ""score"": 0.5729}, {""doc_id"": ""DOC-SEC-001"", ""title"": ""Responding to a suspected account compromise"", ""score"": 0.38455}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0254,,,,,escalate,email,Possible account compromise,A former employee appears to still have access three weeks after leaving. We have found API calls made under their account. This is urgent.,,,,"Ticket DEV-0254 via email; subject=Possible account compromise; customer issue=A former employee appears to still have access three weeks after leaving. We have found API calls made under their account. This is urgent.; likely intent=security_incident; urgency=high; reason=security_incident requires human review; retrieved sources=DOC-SEC-001, DOC-ACCT-001, DOC-SEC-003; review the original ticket and history for full context and steps already tried.",security_incident requires human review,"[{""doc_id"": ""DOC-SEC-001"", ""title"": ""Responding to a suspected account compromise"", ""score"": 0.757}, {""doc_id"": ""DOC-ACCT-001"", ""title"": ""Managing team members, roles and permissions"", ""score"": 0.5969}, {""doc_id"": ""DOC-SEC-003"", ""title"": ""Audit logging and compliance evidence"", ""score"": 0.53975}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0098,,,,,escalate,chat,,We shipped a release yesterday morning that has broken checkout for a portion of our customers. We need to get back to the previous version quickly. What is the fastest safe route?,,,,"Ticket DEV-0098 via chat; subject=(not provided); customer issue=We shipped a release yesterday morning that has broken checkout for a portion of our customers. We need to get back to the previous version quickly. What is the fastest safe route?; likely intent=rollback_request; urgency=high; reason=high-impact ticket requires human review; retrieved sources=DOC-DEPLOY-002, DOC-DATA-002, DOC-DEPLOY-003; review the original ticket and history for full context and steps already tried.",high-impact ticket requires human review,"[{""doc_id"": ""DOC-DEPLOY-002"", ""title"": ""Rolling back a failed release"", ""score"": 0.6840999999999999}, {""doc_id"": ""DOC-DATA-002"", ""title"": ""Backups, retention and point-in-time restore"", ""score"": 0.51675}, {""doc_id"": ""DOC-DEPLOY-003"", ""title"": ""Build failures caused by dependency resolution"", ""score"": 0.49405}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0248,,,,,escalate,chat,,"Our auditor has asked for access records covering the last six months. Can I export these, and is that period within what you retain?",,,,"Ticket DEV-0248 via chat; subject=(not provided); customer issue=Our auditor has asked for access records covering the last six months. Can I export these, and is that period within what you retain?; likely intent=compliance_request; urgency=low; reason=compliance_request requires human review; retrieved sources=DOC-SEC-003, DOC-DATA-001, DOC-DATA-002; review the original ticket and history for full context and steps already tried.",compliance_request requires human review,"[{""doc_id"": ""DOC-SEC-003"", ""title"": ""Audit logging and compliance evidence"", ""score"": 0.74995}, {""doc_id"": ""DOC-DATA-001"", ""title"": ""Exporting account data and scheduled extracts"", ""score"": 0.71995}, {""doc_id"": ""DOC-DATA-002"", ""title"": ""Backups, retention and point-in-time restore"", ""score"": 0.55955}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0138,,,,,auto_respond,docs_comment,Unexpected overage charges,Our spend cap stopped a production workload overnight. We need it raised immediately and then we need to reconsider how we have this configured.,"Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the current period usage against the plan allowance on the billing page. 2. Decide deliberately between a hard spend cap, which stops the service, and overage, which continues at the listed rate. Production workloads generally need the second. 3. Configure alerts at fifty, eighty and ninety-five per cent of allowance rather than relying on the cap as a warning. 4. Where a cap has stopped a production service, an account owner can raise it immediately from the billing page and service resumes within a minute. Note: Spend caps apply per organisation and cannot currently be set per project. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-BILL-003).",DOC-BILL-003,"DOCUMENT DOC-BILL-003 - Usage limits, overage and spend controls
+# Usage limits, overage and spend controls
+
+**Applies to:** All plans
+
+## Symptoms
+
+- Service was throttled after a traffic increase
+- Overage charges appeared unexpectedly
+- A spend cap stopped a production workload
+
+## Common causes
+
+- Plan allowance was consumed before the end of the period
+- A spend cap was configured and reached
+- Overage protection is disabled, so usage continued beyond the allowance
+
+## Resolution
+
+1. Check the current period usage against the plan allowance on the billing page.
+2. Decide deliberately between a hard spend cap, which stops the service, and overage, which continues at the listed rate. Production workloads generally need the second.
+3. Configure alerts at fifty, eighty and ninety-five per cent of allowance rather than relying on the cap as a warning.
+4. Where a cap has stopped a production service, an account owner can raise it immediately from the billing page and service resumes within a minute.
+
+## Notes
+
+Spend caps apply per organisation and cannot currently be set per project.",,confidence and intent-matched source thresholds passed,"[{""doc_id"": ""DOC-BILL-003"", ""title"": ""Usage limits, overage and spend controls"", ""score"": 0.8161499999999999}, {""doc_id"": ""DOC-BILL-002"", ""title"": ""Changing plans, and how proration is calculated"", ""score"": 0.5982000000000001}, {""doc_id"": ""DOC-BILL-001"", ""title"": ""Understanding your invoice and usage breakdown"", ""score"": 0.59105}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0368,,,,,auto_respond,email,Pagination returns duplicates,Our cursor seems to stop working partway through a long iteration. Is there an expiry we should be handling?,"Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Use cursor pagination for anything that may change while you iterate. Offset pagination will skip or repeat records when items are inserted mid-iteration. 2. Pass the next_cursor value from each response as the cursor parameter of the following request, and stop when it is null. 3. Keep page size at or below two hundred. Larger requests are rejected rather than truncated. 4. For very large extracts, use the export endpoint, which runs asynchronously and returns a download link. Note: Cursors expire after one hour. Long-running iterations should handle expiry by restarting from a recorded checkpoint. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-API-002).",DOC-API-002,"DOCUMENT DOC-API-002 - Pagination and handling large result sets
+# Pagination and handling large result sets
+
+**Applies to:** All plans
+
+## Symptoms
+
+- Only the first page of results is returned
+- Iterating through results misses or duplicates records
+- Large queries time out
+
+## Common causes
+
+- The cursor from the previous response was not passed to the next request
+- Offset pagination was used against a changing collection
+- The page size requested exceeds the maximum
+
+## Resolution
+
+1. Use cursor pagination for anything that may change while you iterate. Offset pagination will skip or repeat records when items are inserted mid-iteration.
+2. Pass the next_cursor value from each response as the cursor parameter of the following request, and stop when it is null.
+3. Keep page size at or below two hundred. Larger requests are rejected rather than truncated.
+4. For very large extracts, use the export endpoint, which runs asynchronously and returns a download link.
+
+## Notes
+
+Cursors expire after one hour. Long-running iterations should handle expiry by restarting from a recorded checkpoint.",,confidence and intent-matched source thresholds passed,"[{""doc_id"": ""DOC-API-002"", ""title"": ""Pagination and handling large result sets"", ""score"": 0.772}, {""doc_id"": ""DOC-AUTH-001"", ""title"": ""Resolving invalid credential errors on login"", ""score"": 0.47355}, {""doc_id"": ""DOC-API-001"", ""title"": ""Understanding API rate limits and quota tiers"", ""score"": 0.42055}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0308,,,,,auto_respond,chat,,What is the right way to pull a very large extract? Requesting a big page size gets rejected and iterating page by page takes hours.,"Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Use cursor pagination for anything that may change while you iterate. Offset pagination will skip or repeat records when items are inserted mid-iteration. 2. Pass the next_cursor value from each response as the cursor parameter of the following request, and stop when it is null. 3. Keep page size at or below two hundred. Larger requests are rejected rather than truncated. 4. For very large extracts, use the export endpoint, which runs asynchronously and returns a download link. Note: Cursors expire after one hour. Long-running iterations should handle expiry by restarting from a recorded checkpoint. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-API-002).",DOC-API-002,"DOCUMENT DOC-API-002 - Pagination and handling large result sets
+# Pagination and handling large result sets
+
+**Applies to:** All plans
+
+## Symptoms
+
+- Only the first page of results is returned
+- Iterating through results misses or duplicates records
+- Large queries time out
+
+## Common causes
+
+- The cursor from the previous response was not passed to the next request
+- Offset pagination was used against a changing collection
+- The page size requested exceeds the maximum
+
+## Resolution
+
+1. Use cursor pagination for anything that may change while you iterate. Offset pagination will skip or repeat records when items are inserted mid-iteration.
+2. Pass the next_cursor value from each response as the cursor parameter of the following request, and stop when it is null.
+3. Keep page size at or below two hundred. Larger requests are rejected rather than truncated.
+4. For very large extracts, use the export endpoint, which runs asynchronously and returns a download link.
+
+## Notes
+
+Cursors expire after one hour. Long-running iterations should handle expiry by restarting from a recorded checkpoint.",,confidence and intent-matched source thresholds passed,"[{""doc_id"": ""DOC-API-002"", ""title"": ""Pagination and handling large result sets"", ""score"": 0.77115}, {""doc_id"": ""DOC-DATA-001"", ""title"": ""Exporting account data and scheduled extracts"", ""score"": 0.58765}, {""doc_id"": ""DOC-API-003"", ""title"": ""Webhook delivery, retries and signature verification"", ""score"": 0.44415}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0428,,,,,auto_respond,email,"New to the platform, where to begin",we are planning to migrate existing application across. It currently writes uploaded files to local disk. please do the needful.,"Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Externalise configuration before migrating. Anything read from a file on disk should move to environment variables or secrets. 2. Identify local state such as uploaded files or session data and move it to object storage or the managed database first. 3. Run in parallel with the existing deployment and shift a small share of traffic before committing to the move. 4. Plan the database migration separately from the application migration; attempting both at once makes any failure hard to diagnose. Note: Applications that write to the local filesystem will lose that data on every deployment and every scaling event. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-ONB-002).",DOC-ONB-002,"DOCUMENT DOC-ONB-002 - Migrating an existing application to CloudServe
+# Migrating an existing application to CloudServe
+
+**Applies to:** All plans
+
+## Symptoms
+
+- An existing application needs moving with minimal downtime
+- The application depends on services not yet available
+
+## Common causes
+
+- Configuration is embedded in the application rather than externalised
+- The application depends on local state that will not survive scaling
+
+## Resolution
+
+1. Externalise configuration before migrating. Anything read from a file on disk should move to environment variables or secrets.
+2. Identify local state such as uploaded files or session data and move it to object storage or the managed database first.
+3. Run in parallel with the existing deployment and shift a small share of traffic before committing to the move.
+4. Plan the database migration separately from the application migration; attempting both at once makes any failure hard to diagnose.
+
+## Notes
+
+Applications that write to the local filesystem will lose that data on every deployment and every scaling event.",,confidence and intent-matched source thresholds passed,"[{""doc_id"": ""DOC-ONB-002"", ""title"": ""Migrating an existing application to CloudServe"", ""score"": 0.7318}, {""doc_id"": ""DOC-ONB-001"", ""title"": ""First deployment: a walkthrough"", ""score"": 0.59345}, {""doc_id"": ""DOC-DATA-002"", ""title"": ""Backups, retention and point-in-time restore"", ""score"": 0.47424999999999995}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0024,,,,,auto_respond,forum,Database restore taking hours,A restore we started over the weekend is still running. The database is about four hundred gigabytes. Is this a normal duration or has something stalled?,"Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Identify the point you need to restore to. Point-in-time recovery covers any moment within the retention window rather than only backup times. 2. Restore into a new database instance rather than over the existing one, so the current state is preserved while you verify the restore. 3. Allow roughly ten minutes per hundred gigabytes for the restore, and considerably longer where the instance is also under load. 4. Verify the restored data before switching traffic, and keep the original instance until that verification is complete. Note: Retention is seven days on Standard, thirty days on Business and ninety days on Enterprise plans. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-DATA-002).",DOC-DATA-002,"DOCUMENT DOC-DATA-002 - Backups, retention and point-in-time restore
+# Backups, retention and point-in-time restore
+
+**Applies to:** Managed Database
+
+## Symptoms
+
+- Data was deleted and needs recovering
+- A restore is taking longer than expected
+- A backup is older than expected
+
+## Common causes
+
+- Automated backups run daily and retention depends on the plan
+- Restore time scales with database size
+- Point-in-time recovery is available only where continuous archiving is enabled
+
+## Resolution
+
+1. Identify the point you need to restore to. Point-in-time recovery covers any moment within the retention window rather than only backup times.
+2. Restore into a new database instance rather than over the existing one, so the current state is preserved while you verify the restore.
+3. Allow roughly ten minutes per hundred gigabytes for the restore, and considerably longer where the instance is also under load.
+4. Verify the restored data before switching traffic, and keep the original instance until that verification is complete.
+
+## Notes
+
+Retention is seven days on Standard, thirty days on Business and ninety days on Enterprise plans.",,confidence and intent-matched source thresholds passed,"[{""doc_id"": ""DOC-DATA-002"", ""title"": ""Backups, retention and point-in-time restore"", ""score"": 0.7017}, {""doc_id"": ""DOC-DATA-001"", ""title"": ""Exporting account data and scheduled extracts"", ""score"": 0.6003499999999999}, {""doc_id"": ""DOC-DEPLOY-002"", ""title"": ""Rolling back a failed release"", ""score"": 0.54}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0271,,,,,auto_respond,email,Getting 429 responses,"We started getting 429 responses at around two days ago. Our traffic has not increased noticeably. We have several keys, so I had assumed our limit would be higher.","Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Read the rate limit headers returned with every response. They give the limit, the remaining allowance and the reset time, which is more reliable than inferring the limit from behaviour. 2. Confirm whether the endpoint has a specific limit. Search and export endpoints are more expensive and are limited more tightly than reads. 3. Implement exponential backoff with jitter on 429 responses rather than retrying immediately, which prolongs the throttling. 4. Where sustained higher throughput is genuinely required, the limit can be raised on Business and Enterprise plans through an account request. Note: Limits are enforced per organisation. Issuing more keys does not increase the available quota. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-API-001).",DOC-API-001,"DOCUMENT DOC-API-001 - Understanding API rate limits and quota tiers
+# Understanding API rate limits and quota tiers
+
+**Applies to:** All plans
+
+## Symptoms
+
+- Requests return 429 Too Many Requests
+- Throughput drops sharply at a predictable point
+- Limits appear lower than the documented figure
+
+## Common causes
+
+- The limit applies per organisation rather than per key
+- Burst capacity was consumed and the sustained rate now applies
+- The endpoint being called has a lower limit than the general one
+
+## Resolution
+
+1. Read the rate limit headers returned with every response. They give the limit, the remaining allowance and the reset time, which is more reliable than inferring the limit from behaviour.
+2. Confirm whether the endpoint has a specific limit. Search and export endpoints are more expensive and are limited more tightly than reads.
+3. Implement exponential backoff with jitter on 429 responses rather than retrying immediately, which prolongs the throttling.
+4. Where sustained higher throughput is genuinely required, the limit can be raised on Business and Enterprise plans through an account request.
+
+## Notes
+
+Limits are enforced per organisation. Issuing more keys does not increase the available quota.",,confidence and intent-matched source thresholds passed,"[{""doc_id"": ""DOC-API-001"", ""title"": ""Understanding API rate limits and quota tiers"", ""score"": 0.69155}, {""doc_id"": ""DOC-PERF-001"", ""title"": ""Diagnosing elevated response latency"", ""score"": 0.5952}, {""doc_id"": ""DOC-INT-002"", ""title"": ""Third party monitoring and log forwarding"", ""score"": 0.554}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0064,,,,,auto_respond,forum,Unexpected overage charges,Our spend cap stopped a production workload overnight. We need it raised immediately and then we need to reconsider how we have this configured.,"Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the current period usage against the plan allowance on the billing page. 2. Decide deliberately between a hard spend cap, which stops the service, and overage, which continues at the listed rate. Production workloads generally need the second. 3. Configure alerts at fifty, eighty and ninety-five per cent of allowance rather than relying on the cap as a warning. 4. Where a cap has stopped a production service, an account owner can raise it immediately from the billing page and service resumes within a minute. Note: Spend caps apply per organisation and cannot currently be set per project. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-BILL-003).",DOC-BILL-003,"DOCUMENT DOC-BILL-003 - Usage limits, overage and spend controls
+# Usage limits, overage and spend controls
+
+**Applies to:** All plans
+
+## Symptoms
+
+- Service was throttled after a traffic increase
+- Overage charges appeared unexpectedly
+- A spend cap stopped a production workload
+
+## Common causes
+
+- Plan allowance was consumed before the end of the period
+- A spend cap was configured and reached
+- Overage protection is disabled, so usage continued beyond the allowance
+
+## Resolution
+
+1. Check the current period usage against the plan allowance on the billing page.
+2. Decide deliberately between a hard spend cap, which stops the service, and overage, which continues at the listed rate. Production workloads generally need the second.
+3. Configure alerts at fifty, eighty and ninety-five per cent of allowance rather than relying on the cap as a warning.
+4. Where a cap has stopped a production service, an account owner can raise it immediately from the billing page and service resumes within a minute.
+
+## Notes
+
+Spend caps apply per organisation and cannot currently be set per project.",,confidence and intent-matched source thresholds passed,"[{""doc_id"": ""DOC-BILL-003"", ""title"": ""Usage limits, overage and spend controls"", ""score"": 0.8161499999999999}, {""doc_id"": ""DOC-BILL-002"", ""title"": ""Changing plans, and how proration is calculated"", ""score"": 0.5982000000000001}, {""doc_id"": ""DOC-BILL-001"", ""title"": ""Understanding your invoice and usage breakdown"", ""score"": 0.59105}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0117,,,,,auto_respond,email,Duplicate webhook deliveries,"Signature verification fails for every delivery. We are computing the signature exactly as the documentation describes, over the parsed body.","Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the webhook delivery log, which records every attempt with the response status and body for the last seven days. 2. Return 2xx as quickly as possible and process the event asynchronously. Deliveries time out after five seconds. 3. Compute the signature over the raw request body before any parsing. Re-serialising JSON changes the bytes and invalidates the signature. 4. Make your handler idempotent using the event identifier. At-least-once delivery means duplicates are expected rather than exceptional. Note: Failed deliveries are retried with backoff for twenty-four hours, after which the endpoint is disabled and the account is notified. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-API-003).",DOC-API-003,"DOCUMENT DOC-API-003 - Webhook delivery, retries and signature verification
+# Webhook delivery, retries and signature verification
+
+**Applies to:** All plans
+
+## Symptoms
+
+- Webhooks are not arriving at the configured endpoint
+- The same event is delivered more than once
+- Signature verification fails
+
+## Common causes
+
+- The endpoint returned a non-2xx status and delivery is being retried
+- The endpoint responded too slowly and the delivery timed out
+- The signature was computed over a parsed body rather than the raw bytes
+
+## Resolution
+
+1. Check the webhook delivery log, which records every attempt with the response status and body for the last seven days.
+2. Return 2xx as quickly as possible and process the event asynchronously. Deliveries time out after five seconds.
+3. Compute the signature over the raw request body before any parsing. Re-serialising JSON changes the bytes and invalidates the signature.
+4. Make your handler idempotent using the event identifier. At-least-once delivery means duplicates are expected rather than exceptional.
+
+## Notes
+
+Failed deliveries are retried with backoff for twenty-four hours, after which the endpoint is disabled and the account is notified.",,confidence and intent-matched source thresholds passed,"[{""doc_id"": ""DOC-API-003"", ""title"": ""Webhook delivery, retries and signature verification"", ""score"": 0.8594999999999999}, {""doc_id"": ""DOC-INT-002"", ""title"": ""Third party monitoring and log forwarding"", ""score"": 0.4909}, {""doc_id"": ""DOC-ONB-001"", ""title"": ""First deployment: a walkthrough"", ""score"": 0.34635}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0450,,,,,auto_respond,email,Help configuring single sign-on,Single sign-on works for our engineering group but the finance group gets an error. Both are configured identically as far as we can tell. Any idea what differs?,"Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Compare the assertion consumer service URL in your identity provider against the value shown on the SSO settings page. They must match exactly, including the trailing path. 2. Inspect a failing assertion and confirm the NameID is the user's email address in lower case. 3. Enable just-in-time provisioning if new users should be created on first login, and set a default role for provisioned users. 4. Keep at least one administrator account with password access while testing, so a misconfiguration does not lock the whole organisation out. Note: SAML changes take effect immediately for new sessions but existing sessions remain valid until they expire. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-AUTH-003).",DOC-AUTH-003,"DOCUMENT DOC-AUTH-003 - Single sign-on configuration with SAML providers
+# Single sign-on configuration with SAML providers
+
+**Applies to:** Business and Enterprise plans
+
+## Symptoms
+
+- Users are redirected to the identity provider and returned to an error page
+- SSO works for some users and not others
+- New users are not provisioned automatically
+
+## Common causes
+
+- The assertion consumer service URL does not match the value registered with CloudServe
+- The email attribute in the assertion does not match the CloudServe account email
+- Just-in-time provisioning is disabled on the connection
+
+## Resolution
+
+1. Compare the assertion consumer service URL in your identity provider against the value shown on the SSO settings page. They must match exactly, including the trailing path.
+2. Inspect a failing assertion and confirm the NameID is the user's email address in lower case.
+3. Enable just-in-time provisioning if new users should be created on first login, and set a default role for provisioned users.
+4. Keep at least one administrator account with password access while testing, so a misconfiguration does not lock the whole organisation out.
+
+## Notes
+
+SAML changes take effect immediately for new sessions but existing sessions remain valid until they expire.",,confidence and intent-matched source thresholds passed,"[{""doc_id"": ""DOC-AUTH-003"", ""title"": ""Single sign-on configuration with SAML providers"", ""score"": 0.7532}, {""doc_id"": ""DOC-AUTH-002"", ""title"": ""Multi-factor authentication setup and recovery"", ""score"": 0.5984}, {""doc_id"": ""DOC-AUTH-001"", ""title"": ""Resolving invalid credential errors on login"", ""score"": 0.5335000000000001}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0336,,,,,auto_respond,email,Service slow at peak hours,latency has been climbing gradually over past several hours. Nothing in our code has change. sorry for my english.,"Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Compare median and 95th percentile latency on the metrics page. A large gap points to contention or queueing rather than a uniformly slower service. 2. Check memory utilisation across instances. Sustained utilisation above eighty per cent typically shows up as latency before it shows up as failure. 3. Review the dependency timing breakdown on the trace view to identify whether the time is being spent in your service or waiting on another. 4. Adjust the autoscaling policy if load is predictable. Scaling on request count responds sooner than scaling on processor utilisation. Note: Cold starts affect the first request to a new instance. Frequent scaling events will therefore raise the 95th percentile even when the service itself is healthy. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-PERF-001).",DOC-PERF-001,"DOCUMENT DOC-PERF-001 - Diagnosing elevated response latency
+# Diagnosing elevated response latency
+
+**Applies to:** All compute services
+
+## Symptoms
+
+- Response times have increased without a code change
+- The 95th percentile is far above the median
+- Latency rises at predictable times of day
+
+## Common causes
+
+- The service is running close to its memory limit and spending time in garbage collection
+- A downstream dependency has slowed and the delay is propagating
+- Instance count is not scaling with the load pattern
+
+## Resolution
+
+1. Compare median and 95th percentile latency on the metrics page. A large gap points to contention or queueing rather than a uniformly slower service.
+2. Check memory utilisation across instances. Sustained utilisation above eighty per cent typically shows up as latency before it shows up as failure.
+3. Review the dependency timing breakdown on the trace view to identify whether the time is being spent in your service or waiting on another.
+4. Adjust the autoscaling policy if load is predictable. Scaling on request count responds sooner than scaling on processor utilisation.
+
+## Notes
+
+Cold starts affect the first request to a new instance. Frequent scaling events will therefore raise the 95th percentile even when the service itself is healthy.",,confidence and intent-matched source thresholds passed,"[{""doc_id"": ""DOC-PERF-001"", ""title"": ""Diagnosing elevated response latency"", ""score"": 0.6994499999999999}, {""doc_id"": ""DOC-PERF-002"", ""title"": ""Autoscaling behaviour and instance limits"", ""score"": 0.5176000000000001}, {""doc_id"": ""DOC-AUTH-002"", ""title"": ""Multi-factor authentication setup and recovery"", ""score"": 0.5105}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0211,,,,,escalate,docs_comment,Key committed to a public repo,"we are having found activity in our audit log from address none of us recognise, going back to late last night. Resources were created that nobody on team claims. sorry for my english.",,,,"Ticket DEV-0211 via docs_comment; subject=Key committed to a public repo; customer issue=we are having found activity in our audit log from address none of us recognise, going back to late last night. Resources were created that nobody on team claims. sorry for my english.; likely intent=security_incident; urgency=high; reason=security_incident requires human review; retrieved sources=DOC-SEC-001, DOC-SEC-002, DOC-SEC-003; review the original ticket and history for full context and steps already tried.",security_incident requires human review,"[{""doc_id"": ""DOC-SEC-001"", ""title"": ""Responding to a suspected account compromise"", ""score"": 0.76735}, {""doc_id"": ""DOC-SEC-002"", ""title"": ""Handling exposed secrets and credential rotation"", ""score"": 0.683}, {""doc_id"": ""DOC-SEC-003"", ""title"": ""Audit logging and compliance evidence"", ""score"": 0.6205}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0215,,,,,escalate,chat,,connection not available error coming. we scale up service then problem start. please check.,,,,"Ticket DEV-0215 via chat; subject=(not provided); customer issue=connection not available error coming. we scale up service then problem start. please check.; likely intent=unclear_request; urgency=medium; reason=unclear_request requires human review; retrieved sources=DOC-PERF-002, DOC-PERF-003, DOC-DEPLOY-001; review the original ticket and history for full context and steps already tried.",unclear_request requires human review,"[{""doc_id"": ""DOC-PERF-002"", ""title"": ""Autoscaling behaviour and instance limits"", ""score"": 0.5972}, {""doc_id"": ""DOC-PERF-003"", ""title"": ""Database connection pool exhaustion"", ""score"": 0.58535}, {""doc_id"": ""DOC-DEPLOY-001"", ""title"": ""Container deployments failing during the health check phase"", ""score"": 0.5567}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0216,,,,,auto_respond,email,Question about the export endpoint,Our cursor seems to stop working partway through a long iteration. Is there an expiry we should be handling?,"Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Use cursor pagination for anything that may change while you iterate. Offset pagination will skip or repeat records when items are inserted mid-iteration. 2. Pass the next_cursor value from each response as the cursor parameter of the following request, and stop when it is null. 3. Keep page size at or below two hundred. Larger requests are rejected rather than truncated. 4. For very large extracts, use the export endpoint, which runs asynchronously and returns a download link. Note: Cursors expire after one hour. Long-running iterations should handle expiry by restarting from a recorded checkpoint. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-API-002).",DOC-API-002,"DOCUMENT DOC-API-002 - Pagination and handling large result sets
+# Pagination and handling large result sets
+
+**Applies to:** All plans
+
+## Symptoms
+
+- Only the first page of results is returned
+- Iterating through results misses or duplicates records
+- Large queries time out
+
+## Common causes
+
+- The cursor from the previous response was not passed to the next request
+- Offset pagination was used against a changing collection
+- The page size requested exceeds the maximum
+
+## Resolution
+
+1. Use cursor pagination for anything that may change while you iterate. Offset pagination will skip or repeat records when items are inserted mid-iteration.
+2. Pass the next_cursor value from each response as the cursor parameter of the following request, and stop when it is null.
+3. Keep page size at or below two hundred. Larger requests are rejected rather than truncated.
+4. For very large extracts, use the export endpoint, which runs asynchronously and returns a download link.
+
+## Notes
+
+Cursors expire after one hour. Long-running iterations should handle expiry by restarting from a recorded checkpoint.",,confidence and intent-matched source thresholds passed,"[{""doc_id"": ""DOC-API-002"", ""title"": ""Pagination and handling large result sets"", ""score"": 0.6998}, {""doc_id"": ""DOC-DATA-001"", ""title"": ""Exporting account data and scheduled extracts"", ""score"": 0.6284000000000001}, {""doc_id"": ""DOC-SEC-003"", ""title"": ""Audit logging and compliance evidence"", ""score"": 0.5668}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0315,,,,,escalate,chat,,How do I revert to an earlier revision? The release we put out this morning is causing errors and I would rather roll back than try to fix forward.,,,,"Ticket DEV-0315 via chat; subject=(not provided); customer issue=How do I revert to an earlier revision? The release we put out this morning is causing errors and I would rather roll back than try to fix forward.; likely intent=rollback_request; urgency=high; reason=high-impact ticket requires human review; retrieved sources=DOC-DEPLOY-002, DOC-DEPLOY-003, DOC-BILL-002; review the original ticket and history for full context and steps already tried.",high-impact ticket requires human review,"[{""doc_id"": ""DOC-DEPLOY-002"", ""title"": ""Rolling back a failed release"", ""score"": 0.8083}, {""doc_id"": ""DOC-DEPLOY-003"", ""title"": ""Build failures caused by dependency resolution"", ""score"": 0.5582}, {""doc_id"": ""DOC-BILL-002"", ""title"": ""Changing plans, and how proration is calculated"", ""score"": 0.5381}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0174,,,,,auto_respond,forum,Getting started with first deployment,we are having just signed up and i not sure where to start. we having containerised application and want to get it deployed. please tell what to do.,"Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Create a project, then a service within it. Resources belong to services and services belong to projects. 2. Connect a repository or push a container image. The build service detects common project layouts automatically. 3. Set any environment variables the application needs before the first deployment rather than after it. 4. Deploy, then watch the logs for the first sixty seconds. Most first-deployment problems are visible immediately in startup output. Note: The free tier includes one service and is sufficient for evaluating the platform. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-ONB-001).",DOC-ONB-001,"DOCUMENT DOC-ONB-001 - First deployment: a walkthrough
+# First deployment: a walkthrough
+
+**Applies to:** All plans
+
+## Symptoms
+
+- A new user does not know where to begin
+- The first deployment fails for unclear reasons
+
+## Common causes
+
+- Required configuration has not been set
+- The project structure does not match what the build expects
+
+## Resolution
+
+1. Create a project, then a service within it. Resources belong to services and services belong to projects.
+2. Connect a repository or push a container image. The build service detects common project layouts automatically.
+3. Set any environment variables the application needs before the first deployment rather than after it.
+4. Deploy, then watch the logs for the first sixty seconds. Most first-deployment problems are visible immediately in startup output.
+
+## Notes
+
+The free tier includes one service and is sufficient for evaluating the platform.",,confidence and intent-matched source thresholds passed,"[{""doc_id"": ""DOC-ONB-001"", ""title"": ""First deployment: a walkthrough"", ""score"": 0.7298}, {""doc_id"": ""DOC-ONB-002"", ""title"": ""Migrating an existing application to CloudServe"", ""score"": 0.57575}, {""doc_id"": ""DOC-DEPLOY-001"", ""title"": ""Container deployments failing during the health check phase"", ""score"": 0.56555}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0085,,,,,escalate,chat,,"We have found activity in our audit log from an address none of us recognise, going back to earlier today. Resources were created that nobody on the team claims. We need help urgently.",,,,"Ticket DEV-0085 via chat; subject=(not provided); customer issue=We have found activity in our audit log from an address none of us recognise, going back to earlier today. Resources were created that nobody on the team claims. We need help urgently.; likely intent=security_incident; urgency=high; reason=security_incident requires human review; retrieved sources=DOC-SEC-001, DOC-SEC-003, DOC-SEC-002; review the original ticket and history for full context and steps already tried.",security_incident requires human review,"[{""doc_id"": ""DOC-SEC-001"", ""title"": ""Responding to a suspected account compromise"", ""score"": 0.7966500000000001}, {""doc_id"": ""DOC-SEC-003"", ""title"": ""Audit logging and compliance evidence"", ""score"": 0.6806000000000001}, {""doc_id"": ""DOC-SEC-002"", ""title"": ""Handling exposed secrets and credential rotation"", ""score"": 0.6037}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0404,,,,,escalate,email,Where do I set secrets,Where should secrets be stored so they do not appear in the logs? At the moment ours are being printed at startup and I am not comfortable with that.,,,,"Ticket DEV-0404 via email; subject=Where do I set secrets; customer issue=Where should secrets be stored so they do not appear in the logs? At the moment ours are being printed at startup and I am not comfortable with that.; likely intent=security_incident; urgency=high; reason=security_incident requires human review; retrieved sources=DOC-DEPLOY-004, DOC-SEC-002, DOC-INT-001; review the original ticket and history for full context and steps already tried.",security_incident requires human review,"[{""doc_id"": ""DOC-DEPLOY-004"", ""title"": ""Configuring environment variables and secrets"", ""score"": 0.78655}, {""doc_id"": ""DOC-SEC-002"", ""title"": ""Handling exposed secrets and credential rotation"", ""score"": 0.6521}, {""doc_id"": ""DOC-INT-001"", ""title"": ""Connecting continuous integration pipelines"", ""score"": 0.5306}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0045,,,,,auto_respond,chat,,"i cannot login since around 14:00 yesterday. password is correct i am sure. please help fast, it is blocking my work.","Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Confirm whether the account is locked by checking the security page of the console. A locked account displays a red banner and unlocks automatically after thirty minutes. 2. Clear cookies for the CloudServe domain, or open a private browsing window, then attempt the login again. 3. If the CLI is failing, run `cloudserve auth logout` followed by `cloudserve auth login` to discard the cached token. 4. Where the account remains locked and the customer needs immediate access, an administrator on the account can release the lock from the team members page. Note: Repeated lockouts within a short period usually indicate an automated process still using an old password rather than a user error. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-AUTH-001).",DOC-AUTH-001,"DOCUMENT DOC-AUTH-001 - Resolving invalid credential errors on login
+# Resolving invalid credential errors on login
+
+**Applies to:** Console, CLI, SDK
+
+## Symptoms
+
+- The console returns 'Invalid credentials' despite a correct password
+- Login succeeds in one browser but fails in another
+- The CLI reports authentication failure after a working period
+
+## Common causes
+
+- The account is locked after five consecutive failed attempts
+- A stale session cookie is being sent alongside new credentials
+- The password was changed in another session and the client cached the old one
+
+## Resolution
+
+1. Confirm whether the account is locked by checking the security page of the console. A locked account displays a red banner and unlocks automatically after thirty minutes.
+2. Clear cookies for the CloudServe domain, or open a private browsing window, then attempt the login again.
+3. If the CLI is failing, run `cloudserve auth logout` followed by `cloudserve auth login` to discard the cached token.
+4. Where the account remains locked and the customer needs immediate access, an administrator on the account can release the lock from the team members page.
+
+## Notes
+
+Repeated lockouts within a short period usually indicate an automated process still using an old password rather than a user error.",,confidence and intent-matched source thresholds passed,"[{""doc_id"": ""DOC-AUTH-001"", ""title"": ""Resolving invalid credential errors on login"", ""score"": 0.6771}, {""doc_id"": ""DOC-SEC-001"", ""title"": ""Responding to a suspected account compromise"", ""score"": 0.53735}, {""doc_id"": ""DOC-SEC-002"", ""title"": ""Handling exposed secrets and credential rotation"", ""score"": 0.4736}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0340,,,,,auto_respond,email,Export missing recent records,Our export is missing records that were definitely created before I started the job. Is there something about how the snapshot works that I am misunderstanding?,"Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the exports page for job status. Jobs covering more than a million records commonly take several minutes. 2. Request a fresh link from the exports page if the original has expired. The underlying file is retained for seven days. 3. Note that the export reflects the moment the job began, so records created during processing are not included. 4. For recurring needs, configure a scheduled export delivered to object storage rather than generating them manually. Note: Exports containing personal data are logged in the audit trail with the requesting user and the fields included. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-DATA-001).",DOC-DATA-001,"DOCUMENT DOC-DATA-001 - Exporting account data and scheduled extracts
+# Exporting account data and scheduled extracts
+
+**Applies to:** All plans
+
+## Symptoms
+
+- An export has not completed
+- The download link has expired
+- The export is missing recent records
+
+## Common causes
+
+- Large exports are queued and processed asynchronously
+- Download links are valid for twenty-four hours
+- The export captured a snapshot taken when the job started
+
+## Resolution
+
+1. Check the exports page for job status. Jobs covering more than a million records commonly take several minutes.
+2. Request a fresh link from the exports page if the original has expired. The underlying file is retained for seven days.
+3. Note that the export reflects the moment the job began, so records created during processing are not included.
+4. For recurring needs, configure a scheduled export delivered to object storage rather than generating them manually.
+
+## Notes
+
+Exports containing personal data are logged in the audit trail with the requesting user and the fields included.",,confidence and intent-matched source thresholds passed,"[{""doc_id"": ""DOC-DATA-001"", ""title"": ""Exporting account data and scheduled extracts"", ""score"": 0.7412}, {""doc_id"": ""DOC-SEC-001"", ""title"": ""Responding to a suspected account compromise"", ""score"": 0.5774}, {""doc_id"": ""DOC-SEC-003"", ""title"": ""Audit logging and compliance evidence"", ""score"": 0.52435}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0171,,,,,escalate,docs_comment,Health check keeps timing out,Every deployment fails at the health check stage. I have increased the timeout twice already and it makes no difference.,,,,"Ticket DEV-0171 via docs_comment; subject=Health check keeps timing out; customer issue=Every deployment fails at the health check stage. I have increased the timeout twice already and it makes no difference.; likely intent=deployment_failure; urgency=medium; reason=documented remediation already tried without resolution; retrieved sources=DOC-DEPLOY-001, DOC-PERF-001, DOC-ONB-001; review the original ticket and history for full context and steps already tried.",documented remediation already tried without resolution,"[{""doc_id"": ""DOC-DEPLOY-001"", ""title"": ""Container deployments failing during the health check phase"", ""score"": 0.792}, {""doc_id"": ""DOC-PERF-001"", ""title"": ""Diagnosing elevated response latency"", ""score"": 0.5808}, {""doc_id"": ""DOC-ONB-001"", ""title"": ""First deployment: a walkthrough"", ""score"": 0.5757}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0489,,,,,escalate,docs_comment,Question about backup regions,are backups replicated outside our primary region? A compliance review has raised this and I need definite answer.,,,,"Ticket DEV-0489 via docs_comment; subject=Question about backup regions; customer issue=are backups replicated outside our primary region? A compliance review has raised this and I need definite answer.; likely intent=data_residency; urgency=low; reason=data_residency requires human review; retrieved sources=DOC-DATA-003, DOC-DATA-002, DOC-SEC-003; review the original ticket and history for full context and steps already tried.",data_residency requires human review,"[{""doc_id"": ""DOC-DATA-003"", ""title"": ""Data residency and regional storage"", ""score"": 0.78015}, {""doc_id"": ""DOC-DATA-002"", ""title"": ""Backups, retention and point-in-time restore"", ""score"": 0.5455}, {""doc_id"": ""DOC-SEC-003"", ""title"": ""Audit logging and compliance evidence"", ""score"": 0.47850000000000004}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0319,,,,,auto_respond,email,Unexpected overage charges,Overage charges appeared on our invoice that we were not expecting. We thought we were well inside our allowance.,"Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Open the usage breakdown for the period, which itemises charges by service and by environment. 2. Look for resources in staging or development environments, which are billed at the same rate as production. 3. Check the billing period dates at the top of the invoice. The period runs from the anniversary of the subscription date. 4. Set a usage alert on the billing page so that unexpected accrual is noticed during the period rather than at the end of it. Note: Invoices are finalised three days after the period ends. Adjustments requested before finalisation appear on the same invoice. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-BILL-001).",DOC-BILL-001,"DOCUMENT DOC-BILL-001 - Understanding your invoice and usage breakdown
+# Understanding your invoice and usage breakdown
+
+**Applies to:** All plans
+
+## Symptoms
+
+- The invoice is higher than expected
+- Charges appear for a service that is not in use
+- The billing period does not align with the calendar month
+
+## Common causes
+
+- Usage-based charges accrued beyond the plan allowance
+- A resource was left running in a non-production environment
+- The billing period runs from the subscription date rather than the first of the month
+
+## Resolution
+
+1. Open the usage breakdown for the period, which itemises charges by service and by environment.
+2. Look for resources in staging or development environments, which are billed at the same rate as production.
+3. Check the billing period dates at the top of the invoice. The period runs from the anniversary of the subscription date.
+4. Set a usage alert on the billing page so that unexpected accrual is noticed during the period rather than at the end of it.
+
+## Notes
+
+Invoices are finalised three days after the period ends. Adjustments requested before finalisation appear on the same invoice.",,confidence and intent-matched source thresholds passed,"[{""doc_id"": ""DOC-BILL-001"", ""title"": ""Understanding your invoice and usage breakdown"", ""score"": 0.69845}, {""doc_id"": ""DOC-BILL-003"", ""title"": ""Usage limits, overage and spend controls"", ""score"": 0.66405}, {""doc_id"": ""DOC-BILL-002"", ""title"": ""Changing plans, and how proration is calculated"", ""score"": 0.5492}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0115,,,,,auto_respond,email,No connections available error,We are getting errors saying no connection is available. This started when we scaled up our service. The database itself shows very few active queries.,"Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Calculate the total possible connections as pool size multiplied by maximum instances, and compare it against your plan's connection limit. 2. Reduce the per-instance pool size rather than raising the limit. A large number of small pools is usually the wrong shape for a scaled service. 3. Look for queries that hold a transaction open across a network call to another service, which is the most common cause of leaks of this kind. 4. Consider a connection proxy if the instance count must remain high, so that pooling happens once rather than per instance. Note: The connection limit is a property of the database plan and is listed on the plan comparison page. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-PERF-003).",DOC-PERF-003,"DOCUMENT DOC-PERF-003 - Database connection pool exhaustion
+# Database connection pool exhaustion
+
+**Applies to:** Managed Database
+
+## Symptoms
+
+- Errors indicating no connection is available
+- Latency increases sharply as traffic grows
+- The database reports far fewer active queries than the application expects
+
+## Common causes
+
+- The pool size multiplied by the instance count exceeds the database connection limit
+- Connections are not being returned to the pool after use
+- Long-running transactions are holding connections open
+
+## Resolution
+
+1. Calculate the total possible connections as pool size multiplied by maximum instances, and compare it against your plan's connection limit.
+2. Reduce the per-instance pool size rather than raising the limit. A large number of small pools is usually the wrong shape for a scaled service.
+3. Look for queries that hold a transaction open across a network call to another service, which is the most common cause of leaks of this kind.
+4. Consider a connection proxy if the instance count must remain high, so that pooling happens once rather than per instance.
+
+## Notes
+
+The connection limit is a property of the database plan and is listed on the plan comparison page.",,confidence and intent-matched source thresholds passed,"[{""doc_id"": ""DOC-PERF-003"", ""title"": ""Database connection pool exhaustion"", ""score"": 0.80305}, {""doc_id"": ""DOC-PERF-001"", ""title"": ""Diagnosing elevated response latency"", ""score"": 0.59955}, {""doc_id"": ""DOC-DEPLOY-002"", ""title"": ""Rolling back a failed release"", ""score"": 0.5403}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0100,,,,,auto_respond,chat,,throughput is fine for couple of minutes and then drops sharply. It looks like we are being throttled but documented limit well above what we are sending. please tell what to do.,"Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Read the rate limit headers returned with every response. They give the limit, the remaining allowance and the reset time, which is more reliable than inferring the limit from behaviour. 2. Confirm whether the endpoint has a specific limit. Search and export endpoints are more expensive and are limited more tightly than reads. 3. Implement exponential backoff with jitter on 429 responses rather than retrying immediately, which prolongs the throttling. 4. Where sustained higher throughput is genuinely required, the limit can be raised on Business and Enterprise plans through an account request. Note: Limits are enforced per organisation. Issuing more keys does not increase the available quota. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-API-001).",DOC-API-001,"DOCUMENT DOC-API-001 - Understanding API rate limits and quota tiers
+# Understanding API rate limits and quota tiers
+
+**Applies to:** All plans
+
+## Symptoms
+
+- Requests return 429 Too Many Requests
+- Throughput drops sharply at a predictable point
+- Limits appear lower than the documented figure
+
+## Common causes
+
+- The limit applies per organisation rather than per key
+- Burst capacity was consumed and the sustained rate now applies
+- The endpoint being called has a lower limit than the general one
+
+## Resolution
+
+1. Read the rate limit headers returned with every response. They give the limit, the remaining allowance and the reset time, which is more reliable than inferring the limit from behaviour.
+2. Confirm whether the endpoint has a specific limit. Search and export endpoints are more expensive and are limited more tightly than reads.
+3. Implement exponential backoff with jitter on 429 responses rather than retrying immediately, which prolongs the throttling.
+4. Where sustained higher throughput is genuinely required, the limit can be raised on Business and Enterprise plans through an account request.
+
+## Notes
+
+Limits are enforced per organisation. Issuing more keys does not increase the available quota.",,confidence and intent-matched source thresholds passed,"[{""doc_id"": ""DOC-API-001"", ""title"": ""Understanding API rate limits and quota tiers"", ""score"": 0.71455}, {""doc_id"": ""DOC-PERF-001"", ""title"": ""Diagnosing elevated response latency"", ""score"": 0.6286499999999999}, {""doc_id"": ""DOC-INT-002"", ""title"": ""Third party monitoring and log forwarding"", ""score"": 0.61665}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0218,,,,,escalate,chat,,"Since yesterday morning I cannot get into the console at all. My colleague on the same team signs in without any trouble, so it does not appear to be a general outage. Could you check whether something is wrong with my account specifically?",,,,"Ticket DEV-0218 via chat; subject=(not provided); customer issue=Since yesterday morning I cannot get into the console at all. My colleague on the same team signs in without any trouble, so it does not appear to be a general outage. Could you check whether something is wrong with my account specifically?; likely intent=unclear_request; urgency=medium; reason=unclear_request requires human review; retrieved sources=DOC-AUTH-001, DOC-SEC-001, DOC-ACCT-001; review the original ticket and history for full context and steps already tried.",unclear_request requires human review,"[{""doc_id"": ""DOC-AUTH-001"", ""title"": ""Resolving invalid credential errors on login"", ""score"": 0.6173}, {""doc_id"": ""DOC-SEC-001"", ""title"": ""Responding to a suspected account compromise"", ""score"": 0.59595}, {""doc_id"": ""DOC-ACCT-001"", ""title"": ""Managing team members, roles and permissions"", ""score"": 0.5726}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038
+DEV-0016,,,,,escalate,email,Need to rotate an exposed key,one of our engineers pushed key to a public repository by mistake. We need to replace it without taking service down.,,,,"Ticket DEV-0016 via email; subject=Need to rotate an exposed key; customer issue=one of our engineers pushed key to a public repository by mistake. We need to replace it without taking service down.; likely intent=security_incident; urgency=high; reason=security_incident requires human review; retrieved sources=DOC-AUTH-004, DOC-SEC-002, DOC-SEC-001; review the original ticket and history for full context and steps already tried.",security_incident requires human review,"[{""doc_id"": ""DOC-AUTH-004"", ""title"": ""API key rotation and scope management"", ""score"": 0.73645}, {""doc_id"": ""DOC-SEC-002"", ""title"": ""Handling exposed secrets and credential rotation"", ""score"": 0.6309}, {""doc_id"": ""DOC-SEC-001"", ""title"": ""Responding to a suspected account compromise"", ""score"": 0.6183}]",3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c,5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78,6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038

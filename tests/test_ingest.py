@@ -38,3 +38,15 @@ def test_evaluation_labels_do_not_override_explicit_policy_flag():
         "policy_flags": {"must_escalate": True},
     })
     assert policy_ticket["policy_must_escalate"] is True
+
+
+def test_trusted_must_not_auto_respond_flag_is_enforced_and_invalid_flags_fail_closed():
+    base = {"ticket_id": "T5", "channel": "email", "body": "Pagination help"}
+    ticket, errors = normalize_ticket({
+        **base, "policy_flags": {"must_not_auto_respond": True},
+    })
+    assert ticket["policy_must_escalate"] is True
+    assert not errors
+
+    _, errors = normalize_ticket({**base, "policy_flags": {"must_escalate": "false"}})
+    assert "policy flags must be boolean" in errors

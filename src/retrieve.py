@@ -19,13 +19,24 @@ def load_documents(path: str | Path) -> list[dict[str, Any]]:
     if not isinstance(raw, list):
         raise ValueError("documentation corpus must be a JSON array")
     docs = []
-    for item in raw:
+    seen_doc_ids: set[str] = set()
+    for index, item in enumerate(raw):
         if not isinstance(item, dict):
-            continue
+            raise ValueError(f"documentation entry at index {index} must be an object")
         doc_id = item.get("doc_id") or item.get("id")
         content = item.get("content")
-        if not isinstance(doc_id, str) or not isinstance(content, str):
-            continue
+        if (
+            not isinstance(doc_id, str)
+            or not doc_id.strip()
+            or not isinstance(content, str)
+            or not content.strip()
+        ):
+            raise ValueError(
+                f"documentation entry at index {index} must have a non-empty ID and content"
+            )
+        if doc_id in seen_doc_ids:
+            raise ValueError(f"duplicate documentation ID: {doc_id}")
+        seen_doc_ids.add(doc_id)
         docs.append({"doc_id": doc_id, "title": str(item.get("title", "")),
                      "category": str(item.get("category", "")), "content": content,
                      "last_reviewed_days_ago": item.get("last_reviewed_days_ago")})

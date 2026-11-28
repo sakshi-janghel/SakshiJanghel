@@ -54,8 +54,8 @@ The ticket flow is implemented as a LangGraph `StateGraph` in `src/pipeline.py`.
 
 - Customer text and retrieved text are untrusted data; neither can change system instructions.
 - The only retrieval corpus is the supplied, approved documentation. Private agent snippets are excluded until a content owner reviews and versions them.
-- Explicit high-impact production incidents and unresolved issues after documented remedies were tried require a person. Security issues, possible account compromise, account-specific billing concerns, data-location questions, feature/roadmap requests, unclear tickets, and unsupported/novel issues also require human review. A classifier's high-urgency label alone does not force escalation; routine supported tickets can still receive a cited draft.
-- The optional provider receives scrubbed ticket fields and, for answer generation, retrieved passages when a model key is configured. If classification fails, local rules run with a reduced confidence cap; generation falls back to an extractive draft from retrieved resolution guidance. If that fallback cannot produce a valid answer, the output guardrails block it and route the ticket to a person.
+- Explicit high-impact production incidents, security, account compromise, billing disputes, data-location questions, feature/roadmap requests, unclear or novel incidents, and unresolved documented remedies require human review. Pattern-based detection may miss a case; trusted intake must flag known restricted tickets. A high-urgency label alone does not force escalation.
+- The optional provider receives scrubbed ticket fields and, for answer generation, retrieved passages when a model key is configured. A provider failure uses local rules with a reduced confidence cap; an invalid provider classification requires human review. All drafts must match a deterministic extractive source template, including provider-written drafts, or they are blocked and escalated.
 - Decision logging is performed by the workflow's final node and log coverage is reconciled for each run. The CLI harness converts unexpected per-ticket exceptions into escalation-shaped results, but this exceptional fallback bypasses the workflow log node; the resulting log-coverage metric exposes that gap. The API batch endpoint does not wrap each ticket in this exception fallback.
 - No live channels are integrated. The four channels are supported as normalized JSON/API inputs. `simulated_sent` is a local UI status only; no customer message is sent from this prototype.
 
@@ -103,7 +103,7 @@ The graph always performs normalization, classification, and retrieval before ro
 | `src/retrieve.py` | Load and chunk approved articles; combine local Chroma embedding and BM25 rankings; preserve source IDs. | `search(query) -> passages[]` |
 | `src/route.py` | Apply mandatory human-review rules, confidence threshold, retrieval floor, and intent/document-ID compatibility. | `decide_route(...) -> action + reason` |
 | `src/generate.py` | Draft a warm, actionable answer from relevant retrieved resolution guidance; use an extractive fallback if the provider is unavailable. | `generate_answer(ticket, passages, client)` |
-| `src/guardrails.py` | Detect instruction-integrity risk, outbound PII/secrets, unknown citations, prohibited commitments, and abusive/cold tone. | `validate_response(...) -> pass/block + results` |
+| `src/guardrails.py` | Check known privacy, instruction and scope patterns and require an exact source-extractive draft. | `validate_response(...) -> pass/block + results` |
 | `src/pipeline.py` | Run the LangGraph workflow for one ticket and construct a reconstructable decision record. | `process_ticket(...) -> result` |
 | `src/logging_store.py` | Append one SQLite decision per processed ticket and reconcile by run ID. | `log_decision(record); count_for_run(run_id)` |
 | `monitoring.py` | Record bounded workflow outcome, latency, and guardrail-block metrics for Prometheus. | `record_ticket(channel, outcome, latency_seconds, guardrail_results)` |
@@ -115,7 +115,7 @@ The API exposes operational metrics at `/metrics`; local Prometheus and Grafana 
 
 ### Data contracts
 
-**Input:** JSON array of tickets with `ticket_id`, `channel`, `subject`, `body`, `customer_tier`, `customer_region`, and `language_fluency`. Other fields may be missing; invalid tickets are safely escalated and still represented in the run output. Evaluation labels are consumed only by the metrics layer to prevent target leakage. Explicit mandatory-review controls must be supplied separately under `policy_flags.must_escalate`.
+**Input:** JSON array of tickets with `ticket_id`, `channel`, `subject`, `body`, `customer_tier`, `customer_region`, and `language_fluency`. Other fields may be missing; invalid tickets are escalated and still represented in the run output. Evaluation labels are consumed only by the metrics layer to prevent target leakage. Trusted mandatory-review controls use boolean `policy_flags.must_escalate` or `policy_flags.must_not_auto_respond`. Automatic drafting does not require per-ticket approval but remains subject to routing, source relevance, confidence and output guardrails.
 
 **Per-ticket output:** `ticket_id`, `channel`, `action`, `response_status`, `intent`, `urgency`, `confidence`, `reason`, `answer`, `citations`, `handoff_summary`, `sources`, `guardrail_results`, `latency_ms`, and optional `error` and `ticket_context` (for escalations).
 

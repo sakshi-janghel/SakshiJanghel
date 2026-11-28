@@ -38,8 +38,6 @@
     h1 { margin: 0; font-size: 1.55rem; }
     h2 { margin: 0 0 12px; font-size: 1.15rem; }
     p { line-height: 1.5; }
-    .notice { margin: 0 0 18px; color: #40516a; }
-
     .upload-row {
       display: flex;
       flex-wrap: wrap;
@@ -137,10 +135,6 @@
   <main>
     <section class="panel" aria-labelledby="upload-title">
       <h2 id="upload-title">Upload a ticket dataset</h2>
-      <p class="notice">
-        Eligible auto-responses are marked <strong>Sent (simulated)</strong> for this project demonstration.
-        No customer message is transmitted and no ticket resolution is confirmed. Escalations stay in this UI for human review.
-      </p>
       <form id="upload-form">
         <div class="upload-row">
           <label for="ticket-file">
@@ -149,6 +143,19 @@
           </label>
           <button id="run-button" type="submit">Process dataset</button>
         </div>
+        <details>
+          <summary>Use existing independent reviews (optional)</summary>
+          <p class="hint">Select both completed review packets and the original results they reviewed. The batch must match their dataset, documentation, routing population and reviewed drafts. No new review form is required.</p>
+          <label for="reference-file">Original reviewed results JSON
+            <input id="reference-file" type="file" accept=".json,application/json">
+          </label>
+          <label for="review-file-1">Reviewer 1 JSON
+            <input id="review-file-1" type="file" accept=".json,application/json">
+          </label>
+          <label for="review-file-2">Reviewer 2 JSON
+            <input id="review-file-2" type="file" accept=".json,application/json">
+          </label>
+        </details>
       </form>
       <p class="hint">Select a JSON file containing an array of ticket objects. Maximum file size: 10 MB.</p>
       <p id="status" role="status" aria-live="polite"></p>
@@ -271,6 +278,7 @@
       const business = metrics.business_outcomes || {};
       const technical = metrics.technical || {};
       const governance = metrics.governance || {};
+      const scenario = metrics.illustrative_fcr_scenario;
       const latency = technical.latency_ms || {};
       const interpretation = document.querySelector("#metrics-interpretation");
       const medianLatency = latency.median === null || latency.median === undefined
@@ -284,7 +292,8 @@
         `${metricValue(volume.escalated)} were escalated for local human review. ` +
         `No customer messages were transmitted. Median workflow processing latency was ${medianLatency}; ` +
         `this is not arrival-to-first-reply time. Real first-contact resolution and reply time require observed outcomes; ` +
-        `customer satisfaction is a human-scored proxy only when review annotations are supplied.`;
+        `customer satisfaction is a human-scored proxy only when review annotations are supplied. ` +
+        `${metrics.review_evidence_message || ""}`;
 
       const content = document.querySelector("#metrics-content");
       content.replaceChildren();
@@ -296,8 +305,11 @@
         ["Decision-log coverage", metricValue(metrics.decision_log_coverage, true)],
         ["Escalation rate", metricValue(business.escalation_rate, true)],
         ["First-contact resolution", metricValue(business.first_contact_resolution?.value), business.first_contact_resolution?.reason],
+        ["Illustrative automated-resolution scenario (not actual FCR)",
+          scenario ? `${(scenario.value * 100).toFixed(2)}%` : "Unavailable",
+          scenario ? `(${scenario.drafts}/${scenario.tickets}) × (${scenario.passing_drafts}/${scenario.reviewed_drafts}). ${scenario.notes}` : metrics.review_evidence_message],
         ["Actual first-reply time", metricValue(business.first_reply_time_minutes?.mean), business.first_reply_time_minutes?.reason],
-        ["Customer satisfaction", metricValue(business.customer_satisfaction_proxy?.value), business.customer_satisfaction_proxy?.reason],
+        ["Human review score (not live CSAT)", metricValue(business.customer_satisfaction_proxy?.value), "Average independent reviewer score out of 5; not a customer survey."],
       ]);
       appendMetricGroup(content, "Technical quality", [
         ["Intent accuracy", metricValue(technical.intent?.accuracy, true)],
@@ -323,15 +335,21 @@
         const percentMeasures = new Set([
           "First contact resolution",
           "Escalation rate",
-          "Classification precision (macro)",
+          "Historical repeat-contact rate",
+          "Intent classification precision (macro)",
           "Hallucination rate",
           "Semantic citation accuracy",
+          "Availability",
+          "Decision-log coverage",
+          "Illustrative automated-resolution scenario (not actual FCR)",
         ]);
         const values = [
           item.measure,
           item.baseline,
           item.target,
-          percentMeasures.has(item.measure) && typeof item.achieved === "number"
+          item.measure === "Illustrative automated-resolution scenario (not actual FCR)" && typeof item.achieved === "number"
+            ? `${(item.achieved * 100).toFixed(2)}%`
+            : percentMeasures.has(item.measure) && typeof item.achieved === "number"
             ? metricValue(item.achieved, true)
             : metricValue(item.achieved),
           item.target_status,
@@ -542,9 +560,10 @@
       }
 
       let tickets;
+      let datasetText;
       try {
-        const text = (await file.text()).replace(/^\uFEFF/, "");
-        tickets = JSON.parse(text);
+        datasetText = await file.text();
+        tickets = JSON.parse(datasetText.replace(/^\uFEFF/, ""));
       } catch {
         showStatus("Could not read the file as valid JSON.", "error");
         return;
@@ -554,14 +573,29 @@
         return;
       }
 
+      const reviewFiles = ["#reference-file", "#review-file-1", "#review-file-2"]
+        .map((selector) => document.querySelector(selector).files[0]);
+      if (reviewFiles.some(Boolean) && !reviewFiles.every(Boolean)) {
+        showStatus("Select the original reviewed results and both review files, or leave all three empty.", "error");
+        return;
+      }
+      if (reviewFiles.some((reviewFile) => reviewFile && reviewFile.size > MAX_FILE_BYTES)) {
+        showStatus("Each review evidence file must be at most 10 MB.", "error");
+        return;
+      }
       runButton.disabled = true;
       resultsSection.hidden = true;
       showStatus(`Processing ${tickets.length} tickets. Please wait…`, "info");
       try {
+        const evidence = reviewFiles.every(Boolean) ? await Promise.all(reviewFiles.map((reviewFile) => reviewFile.text())) : null;
         const response = await fetch("/v1/tickets/batch", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ tickets, source_filename: file.name }),
+          body: JSON.stringify({
+            tickets,
+            source_filename: file.name,
+            ...(evidence ? { dataset_text: datasetText, reference_results_text: evidence[0], review_texts: evidence.slice(1) } : {}),
+          }),
         });
         const payload = await response.json();
         if (!response.ok) {
@@ -572,7 +606,11 @@
           throw new Error("The server returned an invalid batch result.");
         }
         renderResults(payload);
-        showStatus("Batch complete. Auto-responses are marked sent in simulation only; escalations remain local for human review. Results and metrics were saved.", "success");
+        if (evidence && !payload.metrics?.illustrative_fcr_scenario) {
+          showStatus(`Batch complete and saved. ${payload.metrics?.review_evidence_message || "Review evidence was not applied."}`, "error");
+        } else {
+          showStatus("Batch complete. Auto-responses are marked sent in simulation only; escalations remain local for human review. Results and metrics were saved.", "success");
+        }
       } catch (error) {
         showStatus(error instanceof Error ? error.message : "The batch could not be processed.", "error");
       } finally {

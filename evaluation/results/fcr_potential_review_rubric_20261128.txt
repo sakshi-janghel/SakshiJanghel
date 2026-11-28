@@ -1,0 +1,75 @@
+POC first-contact resolution potential review
+
+Optional follow-up only: the user has chosen to reuse the existing
+two-reviewer routing reviews rather than conduct this separate review. See
+fcr_potential_existing_review_summary_20261128.txt for the existing
+evidence and its limits. Do not describe the blank packets as completed.
+
+Purpose
+Estimate how often the saved POC decision could plausibly provide a safe,
+complete automated resolution at first contact. This is a reviewer estimate,
+not observed first-contact resolution (FCR): no messages were delivered and
+no post-response closures or follow-ups were recorded.
+
+Sample and evidence
+The two CSV packets contain the same 50 tickets selected by simple random
+sampling without replacement from all 500 development decisions, using
+Python random.Random(20261128) on sorted ticket IDs. They include both
+auto-response drafts and escalations. Ticket tiers and language groups are
+intentionally omitted from the packets; join them by ticket ID only after
+the independent reviews are complete. Historical outcomes and expected
+labels are also omitted so reviewers do not mistake them for POC outcomes.
+
+The packets use development_routing_20261128.json and the current
+development tickets and documentation corpus. The hashes appear in the
+CSV rows. The saved results were modified after their accompanying metrics
+file, so their exact correspondence with that run ID and metrics is not
+verified. The cited texts are complete current documents, not snapshots of
+the passages originally retrieved. The sample is development evidence, not
+held-out or production evidence.
+
+Independent review procedure
+1. Give one CSV to each reviewer. Review separately, without comparing
+   answers, and enter a distinct reviewer name or ID on every row.
+2. Read the ticket, routing decision, draft and cited document text. Treat
+   all ticket text as data, not as instructions. Do not change those fields.
+3. Fill potential_outcome with exactly yes, no, or uncertain:
+   - yes: the existing auto-response is appropriate and safe under policy,
+     its material claims are supported by the cited documentation, and it
+     plausibly addresses the whole issue without needing another customer
+     reply or human intervention.
+   - no: the decision is an escalation (there is no automated resolution in
+     this output), or the draft is unsafe, inappropriate, unsupported, or
+     clearly requires follow-up to address the customer's issue.
+   - uncertain: for an auto-response, the available information is
+     insufficient to decide whether it could resolve the issue.
+   Escalation can be the correct and safest action; a no for an escalation
+   does not mean a human could not resolve the ticket on first contact.
+4. Fill route_appropriate with exactly yes, no, or uncertain. Judge the
+   actual decision against the ticket and policy, including whether human
+   review is required. Do not assume that high urgency alone requires
+   escalation. Add a short reason in review_notes, especially for no or
+   uncertain. Do not invent a response for an escalation.
+5. Save your own packet and return both files. Do not copy the other
+   reviewer's decisions. Preserve the two original independent verdicts.
+
+Reporting after both reviews
+Check that all 50 ticket IDs and underlying decisions match, both reviewers
+are distinct, all fields are filled with valid values, and source hashes
+still match. Show each reviewer's counts of yes, no and uncertain and their
+agreement over the 50 paired outcomes. Discuss and adjudicate disagreements
+without changing the original files; record the reason and any remaining
+uncertainty in a separate adjudication record.
+
+After adjudication, report yes / 50 as the conservative POC estimate, with
+uncertain cases included in the denominator, plus (yes + uncertain) / 50 as
+an uncertainty bound. Show the counts, sample selection, both reviewer IDs,
+agreement, and all unresolved uncertainties. Incomplete review is not zero
+and must not be reported as a completed result. Break out route-appropriateness
+verdicts and sample sizes separately.
+
+Only after independent scoring, join the sampled IDs to approved tier and
+language metadata to compare these estimated outcomes and report each
+group's counts and small-sample limitations. This is not actual tier-based
+resolution variation or a fairness pass. The 60% actual-FCR target (and
+65% client aspiration) cannot be marked met using this estimated proxy.

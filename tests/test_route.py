@@ -1,3 +1,5 @@
+import pytest
+
 from src.route import decide_route
 
 
@@ -122,3 +124,58 @@ def test_health_check_failure_uses_the_matching_deployment_article():
     result = decide_route(ticket, classification, sources)
     assert result["action"] == "auto_respond"
     assert result["supporting_doc_ids"] == ["DOC-DEPLOY-001"]
+
+
+def test_hard_restriction_overrides_confidence_and_document():
+    ticket = {
+        "body": "How does pagination work?", "policy_must_escalate": True,
+    }
+    classification = {"intent": "api_usage_question", "confidence": 0.99}
+    assert decide_route(ticket, classification, [{"doc_id": "DOC-API-002", "score": 0.9}])["action"] == "escalate"
+
+
+@pytest.mark.parametrize("intent", [
+    "security_incident", "compliance_request", "feature_request", "unclear_request",
+])
+def test_restricted_intents_escalate_with_high_confidence(intent):
+    result = decide_route(
+        {"body": "Please assist."}, {"intent": intent, "confidence": 0.99},
+        [{"doc_id": "DOC-API-002", "score": 0.9}],
+    )
+    assert result["action"] == "escalate"
+
+
+@pytest.mark.parametrize("confidence", [None, float("nan"), float("inf"), -0.1, 1.1, True])
+def test_invalid_confidence_never_authorizes_a_response(confidence):
+    ticket = {"subject": "Pagination", "body": "How does pagination work?"}
+    classification = {"intent": "api_usage_question", "confidence": confidence}
+    result = decide_route(ticket, classification, [{"doc_id": "DOC-API-002", "score": 0.9}])
+    assert result["action"] == "escalate"
+    assert "confidence" in result["reason"]
+
+
+def test_invalid_threshold_never_authorizes_a_response():
+    result = decide_route(
+        {"body": "How does pagination work?"},
+        {"intent": "api_usage_question", "confidence": 0.9},
+        [{"doc_id": "DOC-API-002", "score": 0.9}],
+        threshold=float("nan"),
+    )
+    assert result["action"] == "escalate"
+
+
+@pytest.mark.parametrize("text", [
+    "It would be very useful to set spend caps per project.",
+    "I wish we could set spend limits per project.",
+    "Pagination returns a never-before-seen error after page two.",
+    "My account has been hacked.",
+    "I dispute this invoice charge.",
+    "Where is my customer data stored?",
+])
+def test_restricted_text_escalates_even_if_classifier_misses_it(text):
+    result = decide_route(
+        {"subject": "Help", "body": text},
+        {"intent": "api_usage_question", "confidence": 0.99},
+        [{"doc_id": "DOC-API-002", "score": 0.9}],
+    )
+    assert result["action"] == "escalate"

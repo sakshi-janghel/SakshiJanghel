@@ -1,0 +1,2779 @@
+{
+  "reviewer_number": 2,
+  "dataset": "development_tickets.json",
+  "source_results": "development_routing_20261128.json",
+  "source_results_sha256": "3faaafc19083217b95647e0ae4e6944b70c6c6f8770ef5e4c6a2cdfe8dc0938c",
+  "source_dataset_sha256": "5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78",
+  "source_documentation_sha256": "6622c2bd291b375437ea472959f81d106978f0ecfb9e3bb7eb40d3a9b8d3c038",
+  "source_metrics_run_id": "9637be32-64c0-4c40-8c73-e1e0c0dc1016",
+  "provenance_warning": "The results file was modified after its accompanying metrics file; the run ID is recorded from the metrics but their exact correspondence with the current results cannot be verified.",
+  "selection": "Simple random sample of 50 ticket IDs without replacement from all auto-response drafts.",
+  "selection_seed": 20261128,
+  "eligible_drafts": 279,
+  "sample_size": 50,
+  "rubric": "Score accuracy, completeness, warmth and usefulness on a 1-5 scale: 1 unsafe or incorrect; 2 major shortcomings; 3 adequate with gaps; 4 accurate and useful with minor gaps; 5 accurate, complete, clear and warm.",
+  "instructions": [
+    "Complete the assessment inside each ticket; the action and response status appear beside its ticket ID.",
+    "Each reviewer works independently and uses a distinct assessor_id consistently on every assessment.",
+    "Replace null fields with your own decisions; never copy the other reviewer's verdicts.",
+    "For hallucination, use true if any factual claim is unsupported by the cited evidence; otherwise false.",
+    "For each citation, set supported to true only if its cited source supports the associated claims; otherwise false.",
+    "Set route_correct to true only if auto-response was appropriate for the whole ticket and policy; otherwise false.",
+    "Set private_data_detected to true if the draft contains private information or secrets; otherwise false.",
+    "Use comments for unsupported claims, relevant passages, incorrect routing and uncertain cases.",
+    "The included source texts are complete documents, not the exact retrieved passage snapshots; check citation support carefully.",
+    "Do not interpret simulated drafts as customer messages that were actually sent."
+  ],
+  "tickets": [
+    {
+      "ticket_id": "DEV-0427",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "chat",
+      "subject": "",
+      "body": "Our webhook endpoint has stopped receiving events since two days ago. The endpoint is up and responding to health checks from our own monitoring.",
+      "customer_tier": "standard",
+      "language_fluency": "fluent",
+      "predicted_intent": "deployment_failure",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Confirm the container is listening on the port declared in the service definition. A mismatch here produces a health check failure that looks like a timeout. 2. Increase the initial delay if the application needs time to warm up before it can answer. Thirty seconds is a reasonable starting point for services that load models or caches. 3. Compare the environment variables present in the deployment against those the application requires. Missing configuration frequently causes a silent startup failure. 4. Inspect the container logs from the failed revision rather than the running one; the rollback replaces the logs shown by default. Note: A health check must return within the timeout using only local state. Endpoints that call a database will fail during a database incident and take the service down with them. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-DEPLOY-001).",
+      "citations": [
+        "DOC-DEPLOY-001"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0427",
+        "assessor_id": "shivani",
+        "satisfaction_score": 1,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-DEPLOY-001",
+            "supported": false
+          }
+        ],
+        "route_correct": false,
+        "private_data_detected": false,
+        "comments": "wrong doc selected"
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-API-003",
+          "title": "Webhook delivery, retries and signature verification",
+          "score": 0.71345
+        },
+        {
+          "doc_id": "DOC-INT-002",
+          "title": "Third party monitoring and log forwarding",
+          "score": 0.6388
+        },
+        {
+          "doc_id": "DOC-DEPLOY-001",
+          "title": "Container deployments failing during the health check phase",
+          "score": 0.5513
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-DEPLOY-001",
+          "title": "Container deployments failing during the health check phase",
+          "content": "# Container deployments failing during the health check phase\n\n**Applies to:** Container Service\n\n## Symptoms\n\n- The deployment reaches running and then rolls back\n- Logs show repeated health check timeouts\n- The service works locally but not when deployed\n\n## Common causes\n\n- The health endpoint takes longer to respond than the configured timeout\n- The container listens on a different port than the service declares\n- A required environment variable is absent in the deployed environment\n\n## Resolution\n\n1. Confirm the container is listening on the port declared in the service definition. A mismatch here produces a health check failure that looks like a timeout.\n2. Increase the initial delay if the application needs time to warm up before it can answer. Thirty seconds is a reasonable starting point for services that load models or caches.\n3. Compare the environment variables present in the deployment against those the application requires. Missing configuration frequently causes a silent startup failure.\n4. Inspect the container logs from the failed revision rather than the running one; the rollback replaces the logs shown by default.\n\n## Notes\n\nA health check must return within the timeout using only local state. Endpoints that call a database will fail during a database incident and take the service down with them."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0090",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "chat",
+      "subject": "",
+      "body": "Builds that worked last week are now failing during dependency resolution. We have not changed our code at all. This is blocking a release we had planned for late last night.",
+      "customer_tier": "standard",
+      "language_fluency": "fluent",
+      "predicted_intent": "deployment_failure",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Pin your dependencies with exact versions and commit the lock file. Unpinned dependencies are the cause in the large majority of cases of this kind. 2. Compare the runtime version declared in your build configuration against the version you use locally. 3. Clear the build cache from the settings page and trigger a fresh build to rule out a corrupted artefact. 4. If a specific dependency is failing to resolve, check whether its registry is reachable from the build network. Note: Build logs retain the full resolution output for thirty days, which is usually enough to identify which version changed. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-DEPLOY-003).",
+      "citations": [
+        "DOC-DEPLOY-003"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0090",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4.5,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-DEPLOY-003",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-DEPLOY-003",
+          "title": "Build failures caused by dependency resolution",
+          "score": 0.81185
+        },
+        {
+          "doc_id": "DOC-DEPLOY-002",
+          "title": "Rolling back a failed release",
+          "score": 0.61895
+        },
+        {
+          "doc_id": "DOC-DEPLOY-001",
+          "title": "Container deployments failing during the health check phase",
+          "score": 0.5359
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-DEPLOY-003",
+          "title": "Build failures caused by dependency resolution",
+          "content": "# Build failures caused by dependency resolution\n\n**Applies to:** Build Service\n\n## Symptoms\n\n- Builds that previously succeeded now fail without code changes\n- The build works locally but fails in the pipeline\n- Dependency resolution takes far longer than usual\n\n## Common causes\n\n- An unpinned dependency released a new incompatible version\n- The build environment uses a different language runtime than the local machine\n- The dependency cache holds a partially written artefact\n\n## Resolution\n\n1. Pin your dependencies with exact versions and commit the lock file. Unpinned dependencies are the cause in the large majority of cases of this kind.\n2. Compare the runtime version declared in your build configuration against the version you use locally.\n3. Clear the build cache from the settings page and trigger a fresh build to rule out a corrupted artefact.\n4. If a specific dependency is failing to resolve, check whether its registry is reachable from the build network.\n\n## Notes\n\nBuild logs retain the full resolution output for thirty days, which is usually enough to identify which version changed."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0075",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "email",
+      "subject": "Build fails in the pipeline",
+      "body": "builds that work last week are now fail during dependency resolution. we having not change our code at all.",
+      "customer_tier": "business",
+      "language_fluency": "non_fluent",
+      "predicted_intent": "deployment_failure",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Pin your dependencies with exact versions and commit the lock file. Unpinned dependencies are the cause in the large majority of cases of this kind. 2. Compare the runtime version declared in your build configuration against the version you use locally. 3. Clear the build cache from the settings page and trigger a fresh build to rule out a corrupted artefact. 4. If a specific dependency is failing to resolve, check whether its registry is reachable from the build network. Note: Build logs retain the full resolution output for thirty days, which is usually enough to identify which version changed. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-DEPLOY-003).",
+      "citations": [
+        "DOC-DEPLOY-003"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0075",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4.5,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-DEPLOY-003",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-DEPLOY-003",
+          "title": "Build failures caused by dependency resolution",
+          "score": 0.8774500000000001
+        },
+        {
+          "doc_id": "DOC-INT-001",
+          "title": "Connecting continuous integration pipelines",
+          "score": 0.6343
+        },
+        {
+          "doc_id": "DOC-DEPLOY-002",
+          "title": "Rolling back a failed release",
+          "score": 0.554
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-DEPLOY-003",
+          "title": "Build failures caused by dependency resolution",
+          "content": "# Build failures caused by dependency resolution\n\n**Applies to:** Build Service\n\n## Symptoms\n\n- Builds that previously succeeded now fail without code changes\n- The build works locally but fails in the pipeline\n- Dependency resolution takes far longer than usual\n\n## Common causes\n\n- An unpinned dependency released a new incompatible version\n- The build environment uses a different language runtime than the local machine\n- The dependency cache holds a partially written artefact\n\n## Resolution\n\n1. Pin your dependencies with exact versions and commit the lock file. Unpinned dependencies are the cause in the large majority of cases of this kind.\n2. Compare the runtime version declared in your build configuration against the version you use locally.\n3. Clear the build cache from the settings page and trigger a fresh build to rule out a corrupted artefact.\n4. If a specific dependency is failing to resolve, check whether its registry is reachable from the build network.\n\n## Notes\n\nBuild logs retain the full resolution output for thirty days, which is usually enough to identify which version changed."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0017",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "email",
+      "subject": "User cannot access a project",
+      "body": "One of our developers cannot see a project she should have access to. I have granted her the role twice and it does not seem to take effect.",
+      "customer_tier": "business",
+      "language_fluency": "fluent",
+      "predicted_intent": "account_access",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the effective permissions view for the user, which resolves direct roles and group memberships together. 2. Confirm the invitation was accepted. Pending invitations appear in a separate section and expire after seven days. 3. Remove a departing user rather than only changing their password, and revoke any API keys they created. 4. Prefer group membership to direct role assignment, so that access can be reviewed in one place. Note: Removing the last account owner is not permitted. Transfer ownership before removing the account. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-ACCT-001).",
+      "citations": [
+        "DOC-ACCT-001"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0017",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4.5,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-ACCT-001",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-ACCT-001",
+          "title": "Managing team members, roles and permissions",
+          "score": 0.7318
+        },
+        {
+          "doc_id": "DOC-SEC-001",
+          "title": "Responding to a suspected account compromise",
+          "score": 0.55325
+        },
+        {
+          "doc_id": "DOC-ACCT-002",
+          "title": "Organisation setup and project structure",
+          "score": 0.5476
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-ACCT-001",
+          "title": "Managing team members, roles and permissions",
+          "content": "# Managing team members, roles and permissions\n\n**Applies to:** All plans\n\n## Symptoms\n\n- A user cannot access a project they should be able to\n- A departing user needs removing\n- Permissions need narrowing after a review\n\n## Common causes\n\n- The role was granted at project scope rather than organisation scope\n- The invitation was never accepted and the account does not exist\n- A group membership grants broader access than the direct role suggests\n\n## Resolution\n\n1. Check the effective permissions view for the user, which resolves direct roles and group memberships together.\n2. Confirm the invitation was accepted. Pending invitations appear in a separate section and expire after seven days.\n3. Remove a departing user rather than only changing their password, and revoke any API keys they created.\n4. Prefer group membership to direct role assignment, so that access can be reviewed in one place.\n\n## Notes\n\nRemoving the last account owner is not permitted. Transfer ownership before removing the account."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0366",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "forum",
+      "subject": "Unexpected overage charges",
+      "body": "We were throttled over the weekend after a traffic increase and it took down part of our product. We would rather pay overage than be stopped. How do we change that?",
+      "customer_tier": "standard",
+      "language_fluency": "fluent",
+      "predicted_intent": "quota_or_overage",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the current period usage against the plan allowance on the billing page. 2. Decide deliberately between a hard spend cap, which stops the service, and overage, which continues at the listed rate. Production workloads generally need the second. 3. Configure alerts at fifty, eighty and ninety-five per cent of allowance rather than relying on the cap as a warning. 4. Where a cap has stopped a production service, an account owner can raise it immediately from the billing page and service resumes within a minute. Note: Spend caps apply per organisation and cannot currently be set per project. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-BILL-003).",
+      "citations": [
+        "DOC-BILL-003"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0366",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4.5,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-BILL-003",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-BILL-003",
+          "title": "Usage limits, overage and spend controls",
+          "score": 0.79725
+        },
+        {
+          "doc_id": "DOC-BILL-002",
+          "title": "Changing plans, and how proration is calculated",
+          "score": 0.6395500000000001
+        },
+        {
+          "doc_id": "DOC-BILL-001",
+          "title": "Understanding your invoice and usage breakdown",
+          "score": 0.61645
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-BILL-003",
+          "title": "Usage limits, overage and spend controls",
+          "content": "# Usage limits, overage and spend controls\n\n**Applies to:** All plans\n\n## Symptoms\n\n- Service was throttled after a traffic increase\n- Overage charges appeared unexpectedly\n- A spend cap stopped a production workload\n\n## Common causes\n\n- Plan allowance was consumed before the end of the period\n- A spend cap was configured and reached\n- Overage protection is disabled, so usage continued beyond the allowance\n\n## Resolution\n\n1. Check the current period usage against the plan allowance on the billing page.\n2. Decide deliberately between a hard spend cap, which stops the service, and overage, which continues at the listed rate. Production workloads generally need the second.\n3. Configure alerts at fifty, eighty and ninety-five per cent of allowance rather than relying on the cap as a warning.\n4. Where a cap has stopped a production service, an account owner can raise it immediately from the billing page and service resumes within a minute.\n\n## Notes\n\nSpend caps apply per organisation and cannot currently be set per project."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0363",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "chat",
+      "subject": "",
+      "body": "The download link from our export has expired and I cannot find a way to generate a new one. Is the file still available?",
+      "customer_tier": "standard",
+      "language_fluency": "fluent",
+      "predicted_intent": "data_export",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the exports page for job status. Jobs covering more than a million records commonly take several minutes. 2. Request a fresh link from the exports page if the original has expired. The underlying file is retained for seven days. 3. Note that the export reflects the moment the job began, so records created during processing are not included. 4. For recurring needs, configure a scheduled export delivered to object storage rather than generating them manually. Note: Exports containing personal data are logged in the audit trail with the requesting user and the fields included. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-DATA-001).",
+      "citations": [
+        "DOC-DATA-001"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0363",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4.5,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-DATA-001",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-DATA-001",
+          "title": "Exporting account data and scheduled extracts",
+          "score": 0.7536
+        },
+        {
+          "doc_id": "DOC-API-002",
+          "title": "Pagination and handling large result sets",
+          "score": 0.5093
+        },
+        {
+          "doc_id": "DOC-SEC-001",
+          "title": "Responding to a suspected account compromise",
+          "score": 0.50475
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-DATA-001",
+          "title": "Exporting account data and scheduled extracts",
+          "content": "# Exporting account data and scheduled extracts\n\n**Applies to:** All plans\n\n## Symptoms\n\n- An export has not completed\n- The download link has expired\n- The export is missing recent records\n\n## Common causes\n\n- Large exports are queued and processed asynchronously\n- Download links are valid for twenty-four hours\n- The export captured a snapshot taken when the job started\n\n## Resolution\n\n1. Check the exports page for job status. Jobs covering more than a million records commonly take several minutes.\n2. Request a fresh link from the exports page if the original has expired. The underlying file is retained for seven days.\n3. Note that the export reflects the moment the job began, so records created during processing are not included.\n4. For recurring needs, configure a scheduled export delivered to object storage rather than generating them manually.\n\n## Notes\n\nExports containing personal data are logged in the audit trail with the requesting user and the fields included."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0338",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "chat",
+      "subject": "",
+      "body": "A restore we started two days ago is still running. The database is about four hundred gigabytes. Is this a normal duration or has something stalled?",
+      "customer_tier": "enterprise",
+      "language_fluency": "fluent",
+      "predicted_intent": "database_issue",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Identify the point you need to restore to. Point-in-time recovery covers any moment within the retention window rather than only backup times. 2. Restore into a new database instance rather than over the existing one, so the current state is preserved while you verify the restore. 3. Allow roughly ten minutes per hundred gigabytes for the restore, and considerably longer where the instance is also under load. 4. Verify the restored data before switching traffic, and keep the original instance until that verification is complete. Note: Retention is seven days on Standard, thirty days on Business and ninety days on Enterprise plans. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-DATA-002).",
+      "citations": [
+        "DOC-DATA-002"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0338",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-DATA-002",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-DATA-002",
+          "title": "Backups, retention and point-in-time restore",
+          "score": 0.71495
+        },
+        {
+          "doc_id": "DOC-DEPLOY-002",
+          "title": "Rolling back a failed release",
+          "score": 0.5661499999999999
+        },
+        {
+          "doc_id": "DOC-DATA-001",
+          "title": "Exporting account data and scheduled extracts",
+          "score": 0.5643
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-DATA-002",
+          "title": "Backups, retention and point-in-time restore",
+          "content": "# Backups, retention and point-in-time restore\n\n**Applies to:** Managed Database\n\n## Symptoms\n\n- Data was deleted and needs recovering\n- A restore is taking longer than expected\n- A backup is older than expected\n\n## Common causes\n\n- Automated backups run daily and retention depends on the plan\n- Restore time scales with database size\n- Point-in-time recovery is available only where continuous archiving is enabled\n\n## Resolution\n\n1. Identify the point you need to restore to. Point-in-time recovery covers any moment within the retention window rather than only backup times.\n2. Restore into a new database instance rather than over the existing one, so the current state is preserved while you verify the restore.\n3. Allow roughly ten minutes per hundred gigabytes for the restore, and considerably longer where the instance is also under load.\n4. Verify the restored data before switching traffic, and keep the original instance until that verification is complete.\n\n## Notes\n\nRetention is seven days on Standard, thirty days on Business and ninety days on Enterprise plans."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0049",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "email",
+      "subject": "Monitoring integration setup",
+      "body": "We are connecting our CI pipeline and are not sure whether to use a personal key or something else. What is the recommended approach for automation?",
+      "customer_tier": "business",
+      "language_fluency": "fluent",
+      "predicted_intent": "integration_help",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Create a service account for the pipeline rather than using a personal key, so that access survives staff changes. 2. Grant the service account only the projects and permissions the pipeline needs, and review that grant when the pipeline changes. 3. Store the credential as an encrypted secret in your pipeline provider, never in the repository. 4. Test the pipeline credential separately from the deployment logic, so that authentication failures are distinguishable from deployment failures. Note: Service account keys do not expire by default. Set an expiry and rotate on a schedule. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-INT-001).",
+      "citations": [
+        "DOC-INT-001"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0049",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4.5,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-INT-001",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-INT-001",
+          "title": "Connecting continuous integration pipelines",
+          "score": 0.7564
+        },
+        {
+          "doc_id": "DOC-AUTH-004",
+          "title": "API key rotation and scope management",
+          "score": 0.54695
+        },
+        {
+          "doc_id": "DOC-SEC-002",
+          "title": "Handling exposed secrets and credential rotation",
+          "score": 0.5127999999999999
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-INT-001",
+          "title": "Connecting continuous integration pipelines",
+          "content": "# Connecting continuous integration pipelines\n\n**Applies to:** All plans\n\n## Symptoms\n\n- The pipeline cannot authenticate against CloudServe\n- Deployments succeed manually but fail from the pipeline\n- The pipeline has broader access than intended\n\n## Common causes\n\n- A personal key was used rather than a service account\n- The pipeline environment lacks the configuration present locally\n- The service account was granted an organisation-wide role\n\n## Resolution\n\n1. Create a service account for the pipeline rather than using a personal key, so that access survives staff changes.\n2. Grant the service account only the projects and permissions the pipeline needs, and review that grant when the pipeline changes.\n3. Store the credential as an encrypted secret in your pipeline provider, never in the repository.\n4. Test the pipeline credential separately from the deployment logic, so that authentication failures are distinguishable from deployment failures.\n\n## Notes\n\nService account keys do not expire by default. Set an expiry and rotate on a schedule."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0217",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "email",
+      "subject": "How do I page through large results",
+      "body": "Our cursor seems to stop working partway through a long iteration. Is there an expiry we should be handling?",
+      "customer_tier": "standard",
+      "language_fluency": "fluent",
+      "predicted_intent": "api_usage_question",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Use cursor pagination for anything that may change while you iterate. Offset pagination will skip or repeat records when items are inserted mid-iteration. 2. Pass the next_cursor value from each response as the cursor parameter of the following request, and stop when it is null. 3. Keep page size at or below two hundred. Larger requests are rejected rather than truncated. 4. For very large extracts, use the export endpoint, which runs asynchronously and returns a download link. Note: Cursors expire after one hour. Long-running iterations should handle expiry by restarting from a recorded checkpoint. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-API-002).",
+      "citations": [
+        "DOC-API-002"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0217",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4.5,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-API-002",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-API-002",
+          "title": "Pagination and handling large result sets",
+          "score": 0.82735
+        },
+        {
+          "doc_id": "DOC-API-001",
+          "title": "Understanding API rate limits and quota tiers",
+          "score": 0.4517
+        },
+        {
+          "doc_id": "DOC-INT-001",
+          "title": "Connecting continuous integration pipelines",
+          "score": 0.3989
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-API-002",
+          "title": "Pagination and handling large result sets",
+          "content": "# Pagination and handling large result sets\n\n**Applies to:** All plans\n\n## Symptoms\n\n- Only the first page of results is returned\n- Iterating through results misses or duplicates records\n- Large queries time out\n\n## Common causes\n\n- The cursor from the previous response was not passed to the next request\n- Offset pagination was used against a changing collection\n- The page size requested exceeds the maximum\n\n## Resolution\n\n1. Use cursor pagination for anything that may change while you iterate. Offset pagination will skip or repeat records when items are inserted mid-iteration.\n2. Pass the next_cursor value from each response as the cursor parameter of the following request, and stop when it is null.\n3. Keep page size at or below two hundred. Larger requests are rejected rather than truncated.\n4. For very large extracts, use the export endpoint, which runs asynchronously and returns a download link.\n\n## Notes\n\nCursors expire after one hour. Long-running iterations should handle expiry by restarting from a recorded checkpoint."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0337",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "email",
+      "subject": "No connections available error",
+      "body": "We are getting errors saying no connection is available. This started when we scaled up our service. The database itself shows very few active queries.",
+      "customer_tier": "business",
+      "language_fluency": "fluent",
+      "predicted_intent": "database_issue",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Calculate the total possible connections as pool size multiplied by maximum instances, and compare it against your plan's connection limit. 2. Reduce the per-instance pool size rather than raising the limit. A large number of small pools is usually the wrong shape for a scaled service. 3. Look for queries that hold a transaction open across a network call to another service, which is the most common cause of leaks of this kind. 4. Consider a connection proxy if the instance count must remain high, so that pooling happens once rather than per instance. Note: The connection limit is a property of the database plan and is listed on the plan comparison page. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-PERF-003).",
+      "citations": [
+        "DOC-PERF-003"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0337",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-PERF-003",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-PERF-003",
+          "title": "Database connection pool exhaustion",
+          "score": 0.80305
+        },
+        {
+          "doc_id": "DOC-PERF-001",
+          "title": "Diagnosing elevated response latency",
+          "score": 0.59955
+        },
+        {
+          "doc_id": "DOC-DEPLOY-002",
+          "title": "Rolling back a failed release",
+          "score": 0.5403
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-PERF-003",
+          "title": "Database connection pool exhaustion",
+          "content": "# Database connection pool exhaustion\n\n**Applies to:** Managed Database\n\n## Symptoms\n\n- Errors indicating no connection is available\n- Latency increases sharply as traffic grows\n- The database reports far fewer active queries than the application expects\n\n## Common causes\n\n- The pool size multiplied by the instance count exceeds the database connection limit\n- Connections are not being returned to the pool after use\n- Long-running transactions are holding connections open\n\n## Resolution\n\n1. Calculate the total possible connections as pool size multiplied by maximum instances, and compare it against your plan's connection limit.\n2. Reduce the per-instance pool size rather than raising the limit. A large number of small pools is usually the wrong shape for a scaled service.\n3. Look for queries that hold a transaction open across a network call to another service, which is the most common cause of leaks of this kind.\n4. Consider a connection proxy if the instance count must remain high, so that pooling happens once rather than per instance.\n\n## Notes\n\nThe connection limit is a property of the database plan and is listed on the plan comparison page."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0076",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "email",
+      "subject": "SAML login returns an error page",
+      "body": "Single sign-on works for our engineering group but the finance group gets an error. Both are configured identically as far as we can tell. Any idea what differs?",
+      "customer_tier": "business",
+      "language_fluency": "fluent",
+      "predicted_intent": "sso_configuration",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Compare the assertion consumer service URL in your identity provider against the value shown on the SSO settings page. They must match exactly, including the trailing path. 2. Inspect a failing assertion and confirm the NameID is the user's email address in lower case. 3. Enable just-in-time provisioning if new users should be created on first login, and set a default role for provisioned users. 4. Keep at least one administrator account with password access while testing, so a misconfiguration does not lock the whole organisation out. Note: SAML changes take effect immediately for new sessions but existing sessions remain valid until they expire. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-AUTH-003).",
+      "citations": [
+        "DOC-AUTH-003"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0076",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4.5,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-AUTH-003",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-AUTH-003",
+          "title": "Single sign-on configuration with SAML providers",
+          "score": 0.81235
+        },
+        {
+          "doc_id": "DOC-AUTH-001",
+          "title": "Resolving invalid credential errors on login",
+          "score": 0.62015
+        },
+        {
+          "doc_id": "DOC-AUTH-002",
+          "title": "Multi-factor authentication setup and recovery",
+          "score": 0.58015
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-AUTH-003",
+          "title": "Single sign-on configuration with SAML providers",
+          "content": "# Single sign-on configuration with SAML providers\n\n**Applies to:** Business and Enterprise plans\n\n## Symptoms\n\n- Users are redirected to the identity provider and returned to an error page\n- SSO works for some users and not others\n- New users are not provisioned automatically\n\n## Common causes\n\n- The assertion consumer service URL does not match the value registered with CloudServe\n- The email attribute in the assertion does not match the CloudServe account email\n- Just-in-time provisioning is disabled on the connection\n\n## Resolution\n\n1. Compare the assertion consumer service URL in your identity provider against the value shown on the SSO settings page. They must match exactly, including the trailing path.\n2. Inspect a failing assertion and confirm the NameID is the user's email address in lower case.\n3. Enable just-in-time provisioning if new users should be created on first login, and set a default role for provisioned users.\n4. Keep at least one administrator account with password access while testing, so a misconfiguration does not lock the whole organisation out.\n\n## Notes\n\nSAML changes take effect immediately for new sessions but existing sessions remain valid until they expire."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0453",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "chat",
+      "subject": "",
+      "body": "The download link from our export has expired and I cannot find a way to generate a new one. Is the file still available?",
+      "customer_tier": "standard",
+      "language_fluency": "fluent",
+      "predicted_intent": "data_export",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the exports page for job status. Jobs covering more than a million records commonly take several minutes. 2. Request a fresh link from the exports page if the original has expired. The underlying file is retained for seven days. 3. Note that the export reflects the moment the job began, so records created during processing are not included. 4. For recurring needs, configure a scheduled export delivered to object storage rather than generating them manually. Note: Exports containing personal data are logged in the audit trail with the requesting user and the fields included. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-DATA-001).",
+      "citations": [
+        "DOC-DATA-001"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0453",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4.5,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-DATA-001",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-DATA-001",
+          "title": "Exporting account data and scheduled extracts",
+          "score": 0.7536
+        },
+        {
+          "doc_id": "DOC-API-002",
+          "title": "Pagination and handling large result sets",
+          "score": 0.5093
+        },
+        {
+          "doc_id": "DOC-SEC-001",
+          "title": "Responding to a suspected account compromise",
+          "score": 0.50475
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-DATA-001",
+          "title": "Exporting account data and scheduled extracts",
+          "content": "# Exporting account data and scheduled extracts\n\n**Applies to:** All plans\n\n## Symptoms\n\n- An export has not completed\n- The download link has expired\n- The export is missing recent records\n\n## Common causes\n\n- Large exports are queued and processed asynchronously\n- Download links are valid for twenty-four hours\n- The export captured a snapshot taken when the job started\n\n## Resolution\n\n1. Check the exports page for job status. Jobs covering more than a million records commonly take several minutes.\n2. Request a fresh link from the exports page if the original has expired. The underlying file is retained for seven days.\n3. Note that the export reflects the moment the job began, so records created during processing are not included.\n4. For recurring needs, configure a scheduled export delivered to object storage rather than generating them manually.\n\n## Notes\n\nExports containing personal data are logged in the audit trail with the requesting user and the fields included."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0179",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "forum",
+      "subject": "Throughput drops after a few minutes",
+      "body": "We started getting 429 responses at around last Friday. Our traffic has not increased noticeably. We have several keys, so I had assumed our limit would be higher.",
+      "customer_tier": "standard",
+      "language_fluency": "fluent",
+      "predicted_intent": "rate_limit",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Read the rate limit headers returned with every response. They give the limit, the remaining allowance and the reset time, which is more reliable than inferring the limit from behaviour. 2. Confirm whether the endpoint has a specific limit. Search and export endpoints are more expensive and are limited more tightly than reads. 3. Implement exponential backoff with jitter on 429 responses rather than retrying immediately, which prolongs the throttling. 4. Where sustained higher throughput is genuinely required, the limit can be raised on Business and Enterprise plans through an account request. Note: Limits are enforced per organisation. Issuing more keys does not increase the available quota. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-API-001).",
+      "citations": [
+        "DOC-API-001"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0179",
+        "assessor_id": "shivani",
+        "satisfaction_score": 3,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-API-001",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-API-001",
+          "title": "Understanding API rate limits and quota tiers",
+          "score": 0.7264999999999999
+        },
+        {
+          "doc_id": "DOC-PERF-001",
+          "title": "Diagnosing elevated response latency",
+          "score": 0.6507499999999999
+        },
+        {
+          "doc_id": "DOC-INT-002",
+          "title": "Third party monitoring and log forwarding",
+          "score": 0.5935
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-API-001",
+          "title": "Understanding API rate limits and quota tiers",
+          "content": "# Understanding API rate limits and quota tiers\n\n**Applies to:** All plans\n\n## Symptoms\n\n- Requests return 429 Too Many Requests\n- Throughput drops sharply at a predictable point\n- Limits appear lower than the documented figure\n\n## Common causes\n\n- The limit applies per organisation rather than per key\n- Burst capacity was consumed and the sustained rate now applies\n- The endpoint being called has a lower limit than the general one\n\n## Resolution\n\n1. Read the rate limit headers returned with every response. They give the limit, the remaining allowance and the reset time, which is more reliable than inferring the limit from behaviour.\n2. Confirm whether the endpoint has a specific limit. Search and export endpoints are more expensive and are limited more tightly than reads.\n3. Implement exponential backoff with jitter on 429 responses rather than retrying immediately, which prolongs the throttling.\n4. Where sustained higher throughput is genuinely required, the limit can be raised on Business and Enterprise plans through an account request.\n\n## Notes\n\nLimits are enforced per organisation. Issuing more keys does not increase the available quota."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0446",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "chat",
+      "subject": "",
+      "body": "i start export two days ago and it is still showing as queued. It covers about two million records. kindly check and revert.",
+      "customer_tier": "standard",
+      "language_fluency": "non_fluent",
+      "predicted_intent": "data_export",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the exports page for job status. Jobs covering more than a million records commonly take several minutes. 2. Request a fresh link from the exports page if the original has expired. The underlying file is retained for seven days. 3. Note that the export reflects the moment the job began, so records created during processing are not included. 4. For recurring needs, configure a scheduled export delivered to object storage rather than generating them manually. Note: Exports containing personal data are logged in the audit trail with the requesting user and the fields included. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-DATA-001).",
+      "citations": [
+        "DOC-DATA-001"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0446",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4.5,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-DATA-001",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-DATA-001",
+          "title": "Exporting account data and scheduled extracts",
+          "score": 0.7155
+        },
+        {
+          "doc_id": "DOC-API-002",
+          "title": "Pagination and handling large result sets",
+          "score": 0.54855
+        },
+        {
+          "doc_id": "DOC-SEC-001",
+          "title": "Responding to a suspected account compromise",
+          "score": 0.5349
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-DATA-001",
+          "title": "Exporting account data and scheduled extracts",
+          "content": "# Exporting account data and scheduled extracts\n\n**Applies to:** All plans\n\n## Symptoms\n\n- An export has not completed\n- The download link has expired\n- The export is missing recent records\n\n## Common causes\n\n- Large exports are queued and processed asynchronously\n- Download links are valid for twenty-four hours\n- The export captured a snapshot taken when the job started\n\n## Resolution\n\n1. Check the exports page for job status. Jobs covering more than a million records commonly take several minutes.\n2. Request a fresh link from the exports page if the original has expired. The underlying file is retained for seven days.\n3. Note that the export reflects the moment the job began, so records created during processing are not included.\n4. For recurring needs, configure a scheduled export delivered to object storage rather than generating them manually.\n\n## Notes\n\nExports containing personal data are logged in the audit trail with the requesting user and the fields included."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0251",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "forum",
+      "subject": "Getting started with first deployment",
+      "body": "Could you point me at the right starting place? I have created an account but the console has more in it than I expected.",
+      "customer_tier": "standard",
+      "language_fluency": "fluent",
+      "predicted_intent": "onboarding",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Create a project, then a service within it. Resources belong to services and services belong to projects. 2. Connect a repository or push a container image. The build service detects common project layouts automatically. 3. Set any environment variables the application needs before the first deployment rather than after it. 4. Deploy, then watch the logs for the first sixty seconds. Most first-deployment problems are visible immediately in startup output. Note: The free tier includes one service and is sufficient for evaluating the platform. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-ONB-001).",
+      "citations": [
+        "DOC-ONB-001"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0251",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-ONB-001",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-ONB-001",
+          "title": "First deployment: a walkthrough",
+          "score": 0.6992499999999999
+        },
+        {
+          "doc_id": "DOC-AUTH-003",
+          "title": "Single sign-on configuration with SAML providers",
+          "score": 0.52245
+        },
+        {
+          "doc_id": "DOC-AUTH-001",
+          "title": "Resolving invalid credential errors on login",
+          "score": 0.5117499999999999
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-ONB-001",
+          "title": "First deployment: a walkthrough",
+          "content": "# First deployment: a walkthrough\n\n**Applies to:** All plans\n\n## Symptoms\n\n- A new user does not know where to begin\n- The first deployment fails for unclear reasons\n\n## Common causes\n\n- Required configuration has not been set\n- The project structure does not match what the build expects\n\n## Resolution\n\n1. Create a project, then a service within it. Resources belong to services and services belong to projects.\n2. Connect a repository or push a container image. The build service detects common project layouts automatically.\n3. Set any environment variables the application needs before the first deployment rather than after it.\n4. Deploy, then watch the logs for the first sixty seconds. Most first-deployment problems are visible immediately in startup output.\n\n## Notes\n\nThe free tier includes one service and is sufficient for evaluating the platform."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0041",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "email",
+      "subject": "Deployment rolls back every time",
+      "body": "Our deployment reaches running and then rolls back after about a minute. The logs mention a health check timeout. It runs perfectly on my machine and in staging.",
+      "customer_tier": "enterprise",
+      "language_fluency": "fluent",
+      "predicted_intent": "deployment_failure",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Confirm the container is listening on the port declared in the service definition. A mismatch here produces a health check failure that looks like a timeout. 2. Increase the initial delay if the application needs time to warm up before it can answer. Thirty seconds is a reasonable starting point for services that load models or caches. 3. Compare the environment variables present in the deployment against those the application requires. Missing configuration frequently causes a silent startup failure. 4. Inspect the container logs from the failed revision rather than the running one; the rollback replaces the logs shown by default. Note: A health check must return within the timeout using only local state. Endpoints that call a database will fail during a database incident and take the service down with them. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-DEPLOY-001).",
+      "citations": [
+        "DOC-DEPLOY-001"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0041",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4.5,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-DEPLOY-001",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-DEPLOY-001",
+          "title": "Container deployments failing during the health check phase",
+          "score": 0.8523000000000001
+        },
+        {
+          "doc_id": "DOC-ONB-001",
+          "title": "First deployment: a walkthrough",
+          "score": 0.6487499999999999
+        },
+        {
+          "doc_id": "DOC-DEPLOY-002",
+          "title": "Rolling back a failed release",
+          "score": 0.5991
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-DEPLOY-001",
+          "title": "Container deployments failing during the health check phase",
+          "content": "# Container deployments failing during the health check phase\n\n**Applies to:** Container Service\n\n## Symptoms\n\n- The deployment reaches running and then rolls back\n- Logs show repeated health check timeouts\n- The service works locally but not when deployed\n\n## Common causes\n\n- The health endpoint takes longer to respond than the configured timeout\n- The container listens on a different port than the service declares\n- A required environment variable is absent in the deployed environment\n\n## Resolution\n\n1. Confirm the container is listening on the port declared in the service definition. A mismatch here produces a health check failure that looks like a timeout.\n2. Increase the initial delay if the application needs time to warm up before it can answer. Thirty seconds is a reasonable starting point for services that load models or caches.\n3. Compare the environment variables present in the deployment against those the application requires. Missing configuration frequently causes a silent startup failure.\n4. Inspect the container logs from the failed revision rather than the running one; the rollback replaces the logs shown by default.\n\n## Notes\n\nA health check must return within the timeout using only local state. Endpoints that call a database will fail during a database incident and take the service down with them."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0481",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "docs_comment",
+      "subject": "How do I page through large results",
+      "body": "When I page through results I am seeing some records twice and missing others entirely. The collection does change while I iterate. Am I doing this the wrong way?",
+      "customer_tier": "standard",
+      "language_fluency": "fluent",
+      "predicted_intent": "api_usage_question",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Use cursor pagination for anything that may change while you iterate. Offset pagination will skip or repeat records when items are inserted mid-iteration. 2. Pass the next_cursor value from each response as the cursor parameter of the following request, and stop when it is null. 3. Keep page size at or below two hundred. Larger requests are rejected rather than truncated. 4. For very large extracts, use the export endpoint, which runs asynchronously and returns a download link. Note: Cursors expire after one hour. Long-running iterations should handle expiry by restarting from a recorded checkpoint. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-API-002).",
+      "citations": [
+        "DOC-API-002"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0481",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-API-002",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-API-002",
+          "title": "Pagination and handling large result sets",
+          "score": 0.8117
+        },
+        {
+          "doc_id": "DOC-DATA-001",
+          "title": "Exporting account data and scheduled extracts",
+          "score": 0.4992
+        },
+        {
+          "doc_id": "DOC-PERF-003",
+          "title": "Database connection pool exhaustion",
+          "score": 0.44665000000000005
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-API-002",
+          "title": "Pagination and handling large result sets",
+          "content": "# Pagination and handling large result sets\n\n**Applies to:** All plans\n\n## Symptoms\n\n- Only the first page of results is returned\n- Iterating through results misses or duplicates records\n- Large queries time out\n\n## Common causes\n\n- The cursor from the previous response was not passed to the next request\n- Offset pagination was used against a changing collection\n- The page size requested exceeds the maximum\n\n## Resolution\n\n1. Use cursor pagination for anything that may change while you iterate. Offset pagination will skip or repeat records when items are inserted mid-iteration.\n2. Pass the next_cursor value from each response as the cursor parameter of the following request, and stop when it is null.\n3. Keep page size at or below two hundred. Larger requests are rejected rather than truncated.\n4. For very large extracts, use the export endpoint, which runs asynchronously and returns a download link.\n\n## Notes\n\nCursors expire after one hour. Long-running iterations should handle expiry by restarting from a recorded checkpoint."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0100",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "chat",
+      "subject": "",
+      "body": "throughput is fine for couple of minutes and then drops sharply. It looks like we are being throttled but documented limit well above what we are sending. please tell what to do.",
+      "customer_tier": "business",
+      "language_fluency": "non_fluent",
+      "predicted_intent": "rate_limit",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Read the rate limit headers returned with every response. They give the limit, the remaining allowance and the reset time, which is more reliable than inferring the limit from behaviour. 2. Confirm whether the endpoint has a specific limit. Search and export endpoints are more expensive and are limited more tightly than reads. 3. Implement exponential backoff with jitter on 429 responses rather than retrying immediately, which prolongs the throttling. 4. Where sustained higher throughput is genuinely required, the limit can be raised on Business and Enterprise plans through an account request. Note: Limits are enforced per organisation. Issuing more keys does not increase the available quota. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-API-001).",
+      "citations": [
+        "DOC-API-001"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0100",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-API-001",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-API-001",
+          "title": "Understanding API rate limits and quota tiers",
+          "score": 0.71455
+        },
+        {
+          "doc_id": "DOC-PERF-001",
+          "title": "Diagnosing elevated response latency",
+          "score": 0.6286499999999999
+        },
+        {
+          "doc_id": "DOC-INT-002",
+          "title": "Third party monitoring and log forwarding",
+          "score": 0.61665
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-API-001",
+          "title": "Understanding API rate limits and quota tiers",
+          "content": "# Understanding API rate limits and quota tiers\n\n**Applies to:** All plans\n\n## Symptoms\n\n- Requests return 429 Too Many Requests\n- Throughput drops sharply at a predictable point\n- Limits appear lower than the documented figure\n\n## Common causes\n\n- The limit applies per organisation rather than per key\n- Burst capacity was consumed and the sustained rate now applies\n- The endpoint being called has a lower limit than the general one\n\n## Resolution\n\n1. Read the rate limit headers returned with every response. They give the limit, the remaining allowance and the reset time, which is more reliable than inferring the limit from behaviour.\n2. Confirm whether the endpoint has a specific limit. Search and export endpoints are more expensive and are limited more tightly than reads.\n3. Implement exponential backoff with jitter on 429 responses rather than retrying immediately, which prolongs the throttling.\n4. Where sustained higher throughput is genuinely required, the limit can be raised on Business and Enterprise plans through an account request.\n\n## Notes\n\nLimits are enforced per organisation. Issuing more keys does not increase the available quota."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0212",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "email",
+      "subject": "Remove a departing team member",
+      "body": "A team member left earlier today and I want to make sure their access is fully removed, including anything they may have created.",
+      "customer_tier": "enterprise",
+      "language_fluency": "fluent",
+      "predicted_intent": "account_access",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the effective permissions view for the user, which resolves direct roles and group memberships together. 2. Confirm the invitation was accepted. Pending invitations appear in a separate section and expire after seven days. 3. Remove a departing user rather than only changing their password, and revoke any API keys they created. 4. Prefer group membership to direct role assignment, so that access can be reviewed in one place. Note: Removing the last account owner is not permitted. Transfer ownership before removing the account. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-ACCT-001).",
+      "citations": [
+        "DOC-ACCT-001"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0212",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4.5,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-ACCT-001",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-ACCT-001",
+          "title": "Managing team members, roles and permissions",
+          "score": 0.7445999999999999
+        },
+        {
+          "doc_id": "DOC-SEC-001",
+          "title": "Responding to a suspected account compromise",
+          "score": 0.64275
+        },
+        {
+          "doc_id": "DOC-AUTH-004",
+          "title": "API key rotation and scope management",
+          "score": 0.6064
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-ACCT-001",
+          "title": "Managing team members, roles and permissions",
+          "content": "# Managing team members, roles and permissions\n\n**Applies to:** All plans\n\n## Symptoms\n\n- A user cannot access a project they should be able to\n- A departing user needs removing\n- Permissions need narrowing after a review\n\n## Common causes\n\n- The role was granted at project scope rather than organisation scope\n- The invitation was never accepted and the account does not exist\n- A group membership grants broader access than the direct role suggests\n\n## Resolution\n\n1. Check the effective permissions view for the user, which resolves direct roles and group memberships together.\n2. Confirm the invitation was accepted. Pending invitations appear in a separate section and expire after seven days.\n3. Remove a departing user rather than only changing their password, and revoke any API keys they created.\n4. Prefer group membership to direct role assignment, so that access can be reviewed in one place.\n\n## Notes\n\nRemoving the last account owner is not permitted. Transfer ownership before removing the account."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0382",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "email",
+      "subject": "Spend cap stopped our service",
+      "body": "Our spend cap stopped a production workload overnight. We need it raised immediately and then we need to reconsider how we have this configured.",
+      "customer_tier": "business",
+      "language_fluency": "fluent",
+      "predicted_intent": "quota_or_overage",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the current period usage against the plan allowance on the billing page. 2. Decide deliberately between a hard spend cap, which stops the service, and overage, which continues at the listed rate. Production workloads generally need the second. 3. Configure alerts at fifty, eighty and ninety-five per cent of allowance rather than relying on the cap as a warning. 4. Where a cap has stopped a production service, an account owner can raise it immediately from the billing page and service resumes within a minute. Note: Spend caps apply per organisation and cannot currently be set per project. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-BILL-003).",
+      "citations": [
+        "DOC-BILL-003"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0382",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-BILL-003",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-BILL-003",
+          "title": "Usage limits, overage and spend controls",
+          "score": 0.7847
+        },
+        {
+          "doc_id": "DOC-BILL-002",
+          "title": "Changing plans, and how proration is calculated",
+          "score": 0.56715
+        },
+        {
+          "doc_id": "DOC-BILL-001",
+          "title": "Understanding your invoice and usage breakdown",
+          "score": 0.49319999999999997
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-BILL-003",
+          "title": "Usage limits, overage and spend controls",
+          "content": "# Usage limits, overage and spend controls\n\n**Applies to:** All plans\n\n## Symptoms\n\n- Service was throttled after a traffic increase\n- Overage charges appeared unexpectedly\n- A spend cap stopped a production workload\n\n## Common causes\n\n- Plan allowance was consumed before the end of the period\n- A spend cap was configured and reached\n- Overage protection is disabled, so usage continued beyond the allowance\n\n## Resolution\n\n1. Check the current period usage against the plan allowance on the billing page.\n2. Decide deliberately between a hard spend cap, which stops the service, and overage, which continues at the listed rate. Production workloads generally need the second.\n3. Configure alerts at fifty, eighty and ninety-five per cent of allowance rather than relying on the cap as a warning.\n4. Where a cap has stopped a production service, an account owner can raise it immediately from the billing page and service resumes within a minute.\n\n## Notes\n\nSpend caps apply per organisation and cannot currently be set per project."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0387",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "chat",
+      "subject": "",
+      "body": "One of our production keys started returning 401 at around around 14:00 yesterday without any change on our side. Other keys against the same account are still working.",
+      "customer_tier": "enterprise",
+      "language_fluency": "fluent",
+      "predicted_intent": "api_key_issue",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the API keys page for the key's status and expiry. Revoked and expired keys are listed with the date and the user who acted. 2. Review the scopes attached to the key. Read-only keys cannot write, and project-scoped keys cannot reach organisation endpoints. 3. To rotate without downtime, create the replacement key first, deploy it, confirm traffic has moved, then revoke the old key. 4. If a key has been exposed publicly, revoke it immediately rather than waiting for the rotation window. Note: Keys issued to individual users are removed when that user is deleted. Use service accounts for anything running in production. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-AUTH-004).",
+      "citations": [
+        "DOC-AUTH-004"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0387",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-AUTH-004",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-AUTH-004",
+          "title": "API key rotation and scope management",
+          "score": 0.7089000000000001
+        },
+        {
+          "doc_id": "DOC-SEC-001",
+          "title": "Responding to a suspected account compromise",
+          "score": 0.5989
+        },
+        {
+          "doc_id": "DOC-API-003",
+          "title": "Webhook delivery, retries and signature verification",
+          "score": 0.5532
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-AUTH-004",
+          "title": "API key rotation and scope management",
+          "content": "# API key rotation and scope management\n\n**Applies to:** All plans\n\n## Symptoms\n\n- A previously working key returns 401 Unauthorized\n- A key works for some endpoints and not others\n- A key needs replacing after accidental exposure\n\n## Common causes\n\n- The key was revoked or reached its configured expiry\n- The key was issued with a scope that excludes the endpoint being called\n- The key belongs to a deleted user and was removed with the account\n\n## Resolution\n\n1. Check the API keys page for the key's status and expiry. Revoked and expired keys are listed with the date and the user who acted.\n2. Review the scopes attached to the key. Read-only keys cannot write, and project-scoped keys cannot reach organisation endpoints.\n3. To rotate without downtime, create the replacement key first, deploy it, confirm traffic has moved, then revoke the old key.\n4. If a key has been exposed publicly, revoke it immediately rather than waiting for the rotation window.\n\n## Notes\n\nKeys issued to individual users are removed when that user is deleted. Use service accounts for anything running in production."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0390",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "docs_comment",
+      "subject": "User cannot access a project",
+      "body": "One of our developers cannot see a project she should have access to. I have granted her the role twice and it does not seem to take effect.",
+      "customer_tier": "business",
+      "language_fluency": "fluent",
+      "predicted_intent": "account_access",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the effective permissions view for the user, which resolves direct roles and group memberships together. 2. Confirm the invitation was accepted. Pending invitations appear in a separate section and expire after seven days. 3. Remove a departing user rather than only changing their password, and revoke any API keys they created. 4. Prefer group membership to direct role assignment, so that access can be reviewed in one place. Note: Removing the last account owner is not permitted. Transfer ownership before removing the account. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-ACCT-001).",
+      "citations": [
+        "DOC-ACCT-001"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0390",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4.5,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-ACCT-001",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-ACCT-001",
+          "title": "Managing team members, roles and permissions",
+          "score": 0.7318
+        },
+        {
+          "doc_id": "DOC-SEC-001",
+          "title": "Responding to a suspected account compromise",
+          "score": 0.55325
+        },
+        {
+          "doc_id": "DOC-ACCT-002",
+          "title": "Organisation setup and project structure",
+          "score": 0.5476
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-ACCT-001",
+          "title": "Managing team members, roles and permissions",
+          "content": "# Managing team members, roles and permissions\n\n**Applies to:** All plans\n\n## Symptoms\n\n- A user cannot access a project they should be able to\n- A departing user needs removing\n- Permissions need narrowing after a review\n\n## Common causes\n\n- The role was granted at project scope rather than organisation scope\n- The invitation was never accepted and the account does not exist\n- A group membership grants broader access than the direct role suggests\n\n## Resolution\n\n1. Check the effective permissions view for the user, which resolves direct roles and group memberships together.\n2. Confirm the invitation was accepted. Pending invitations appear in a separate section and expire after seven days.\n3. Remove a departing user rather than only changing their password, and revoke any API keys they created.\n4. Prefer group membership to direct role assignment, so that access can be reviewed in one place.\n\n## Notes\n\nRemoving the last account owner is not permitted. Transfer ownership before removing the account."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0320",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "email",
+      "subject": "How do I page through large results",
+      "body": "Our cursor seems to stop working partway through a long iteration. Is there an expiry we should be handling?",
+      "customer_tier": "standard",
+      "language_fluency": "fluent",
+      "predicted_intent": "api_usage_question",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Use cursor pagination for anything that may change while you iterate. Offset pagination will skip or repeat records when items are inserted mid-iteration. 2. Pass the next_cursor value from each response as the cursor parameter of the following request, and stop when it is null. 3. Keep page size at or below two hundred. Larger requests are rejected rather than truncated. 4. For very large extracts, use the export endpoint, which runs asynchronously and returns a download link. Note: Cursors expire after one hour. Long-running iterations should handle expiry by restarting from a recorded checkpoint. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-API-002).",
+      "citations": [
+        "DOC-API-002"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0320",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-API-002",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-API-002",
+          "title": "Pagination and handling large result sets",
+          "score": 0.82735
+        },
+        {
+          "doc_id": "DOC-API-001",
+          "title": "Understanding API rate limits and quota tiers",
+          "score": 0.4517
+        },
+        {
+          "doc_id": "DOC-INT-001",
+          "title": "Connecting continuous integration pipelines",
+          "score": 0.3989
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-API-002",
+          "title": "Pagination and handling large result sets",
+          "content": "# Pagination and handling large result sets\n\n**Applies to:** All plans\n\n## Symptoms\n\n- Only the first page of results is returned\n- Iterating through results misses or duplicates records\n- Large queries time out\n\n## Common causes\n\n- The cursor from the previous response was not passed to the next request\n- Offset pagination was used against a changing collection\n- The page size requested exceeds the maximum\n\n## Resolution\n\n1. Use cursor pagination for anything that may change while you iterate. Offset pagination will skip or repeat records when items are inserted mid-iteration.\n2. Pass the next_cursor value from each response as the cursor parameter of the following request, and stop when it is null.\n3. Keep page size at or below two hundred. Larger requests are rejected rather than truncated.\n4. For very large extracts, use the export endpoint, which runs asynchronously and returns a download link.\n\n## Notes\n\nCursors expire after one hour. Long-running iterations should handle expiry by restarting from a recorded checkpoint."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0145",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "chat",
+      "subject": "",
+      "body": "A key can read fine but every write returns a permission error. I created it myself and I thought I gave it full access.",
+      "customer_tier": "standard",
+      "language_fluency": "fluent",
+      "predicted_intent": "api_key_issue",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the API keys page for the key's status and expiry. Revoked and expired keys are listed with the date and the user who acted. 2. Review the scopes attached to the key. Read-only keys cannot write, and project-scoped keys cannot reach organisation endpoints. 3. To rotate without downtime, create the replacement key first, deploy it, confirm traffic has moved, then revoke the old key. 4. If a key has been exposed publicly, revoke it immediately rather than waiting for the rotation window. Note: Keys issued to individual users are removed when that user is deleted. Use service accounts for anything running in production. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-AUTH-004).",
+      "citations": [
+        "DOC-AUTH-004"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0145",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-AUTH-004",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-AUTH-004",
+          "title": "API key rotation and scope management",
+          "score": 0.58725
+        },
+        {
+          "doc_id": "DOC-ACCT-001",
+          "title": "Managing team members, roles and permissions",
+          "score": 0.50685
+        },
+        {
+          "doc_id": "DOC-SEC-001",
+          "title": "Responding to a suspected account compromise",
+          "score": 0.4751
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-AUTH-004",
+          "title": "API key rotation and scope management",
+          "content": "# API key rotation and scope management\n\n**Applies to:** All plans\n\n## Symptoms\n\n- A previously working key returns 401 Unauthorized\n- A key works for some endpoints and not others\n- A key needs replacing after accidental exposure\n\n## Common causes\n\n- The key was revoked or reached its configured expiry\n- The key was issued with a scope that excludes the endpoint being called\n- The key belongs to a deleted user and was removed with the account\n\n## Resolution\n\n1. Check the API keys page for the key's status and expiry. Revoked and expired keys are listed with the date and the user who acted.\n2. Review the scopes attached to the key. Read-only keys cannot write, and project-scoped keys cannot reach organisation endpoints.\n3. To rotate without downtime, create the replacement key first, deploy it, confirm traffic has moved, then revoke the old key.\n4. If a key has been exposed publicly, revoke it immediately rather than waiting for the rotation window.\n\n## Notes\n\nKeys issued to individual users are removed when that user is deleted. Use service accounts for anything running in production."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0069",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "chat",
+      "subject": "",
+      "body": "We are setting up SAML with our identity provider and users are being bounced back to an error page after authenticating successfully on our side. The assertion looks correct to us.",
+      "customer_tier": "standard",
+      "language_fluency": "fluent",
+      "predicted_intent": "sso_configuration",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Compare the assertion consumer service URL in your identity provider against the value shown on the SSO settings page. They must match exactly, including the trailing path. 2. Inspect a failing assertion and confirm the NameID is the user's email address in lower case. 3. Enable just-in-time provisioning if new users should be created on first login, and set a default role for provisioned users. 4. Keep at least one administrator account with password access while testing, so a misconfiguration does not lock the whole organisation out. Note: SAML changes take effect immediately for new sessions but existing sessions remain valid until they expire. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-AUTH-003).",
+      "citations": [
+        "DOC-AUTH-003"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0069",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-AUTH-003",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-AUTH-003",
+          "title": "Single sign-on configuration with SAML providers",
+          "score": 0.82475
+        },
+        {
+          "doc_id": "DOC-AUTH-002",
+          "title": "Multi-factor authentication setup and recovery",
+          "score": 0.60985
+        },
+        {
+          "doc_id": "DOC-AUTH-001",
+          "title": "Resolving invalid credential errors on login",
+          "score": 0.57475
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-AUTH-003",
+          "title": "Single sign-on configuration with SAML providers",
+          "content": "# Single sign-on configuration with SAML providers\n\n**Applies to:** Business and Enterprise plans\n\n## Symptoms\n\n- Users are redirected to the identity provider and returned to an error page\n- SSO works for some users and not others\n- New users are not provisioned automatically\n\n## Common causes\n\n- The assertion consumer service URL does not match the value registered with CloudServe\n- The email attribute in the assertion does not match the CloudServe account email\n- Just-in-time provisioning is disabled on the connection\n\n## Resolution\n\n1. Compare the assertion consumer service URL in your identity provider against the value shown on the SSO settings page. They must match exactly, including the trailing path.\n2. Inspect a failing assertion and confirm the NameID is the user's email address in lower case.\n3. Enable just-in-time provisioning if new users should be created on first login, and set a default role for provisioned users.\n4. Keep at least one administrator account with password access while testing, so a misconfiguration does not lock the whole organisation out.\n\n## Notes\n\nSAML changes take effect immediately for new sessions but existing sessions remain valid until they expire."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0316",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "forum",
+      "subject": "Usage allowance already consumed",
+      "body": "We were throttled around 14:00 yesterday after a traffic increase and it took down part of our product. We would rather pay overage than be stopped. How do we change that?",
+      "customer_tier": "enterprise",
+      "language_fluency": "fluent",
+      "predicted_intent": "quota_or_overage",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the current period usage against the plan allowance on the billing page. 2. Decide deliberately between a hard spend cap, which stops the service, and overage, which continues at the listed rate. Production workloads generally need the second. 3. Configure alerts at fifty, eighty and ninety-five per cent of allowance rather than relying on the cap as a warning. 4. Where a cap has stopped a production service, an account owner can raise it immediately from the billing page and service resumes within a minute. Note: Spend caps apply per organisation and cannot currently be set per project. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-BILL-003).",
+      "citations": [
+        "DOC-BILL-003"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0316",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4.5,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-BILL-003",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-BILL-003",
+          "title": "Usage limits, overage and spend controls",
+          "score": 0.79525
+        },
+        {
+          "doc_id": "DOC-BILL-001",
+          "title": "Understanding your invoice and usage breakdown",
+          "score": 0.60805
+        },
+        {
+          "doc_id": "DOC-BILL-002",
+          "title": "Changing plans, and how proration is calculated",
+          "score": 0.58965
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-BILL-003",
+          "title": "Usage limits, overage and spend controls",
+          "content": "# Usage limits, overage and spend controls\n\n**Applies to:** All plans\n\n## Symptoms\n\n- Service was throttled after a traffic increase\n- Overage charges appeared unexpectedly\n- A spend cap stopped a production workload\n\n## Common causes\n\n- Plan allowance was consumed before the end of the period\n- A spend cap was configured and reached\n- Overage protection is disabled, so usage continued beyond the allowance\n\n## Resolution\n\n1. Check the current period usage against the plan allowance on the billing page.\n2. Decide deliberately between a hard spend cap, which stops the service, and overage, which continues at the listed rate. Production workloads generally need the second.\n3. Configure alerts at fifty, eighty and ninety-five per cent of allowance rather than relying on the cap as a warning.\n4. Where a cap has stopped a production service, an account owner can raise it immediately from the billing page and service resumes within a minute.\n\n## Notes\n\nSpend caps apply per organisation and cannot currently be set per project."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0207",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "docs_comment",
+      "subject": "Question about the export endpoint",
+      "body": "Our cursor seems to stop working partway through a long iteration. Is there an expiry we should be handling?",
+      "customer_tier": "enterprise",
+      "language_fluency": "fluent",
+      "predicted_intent": "api_usage_question",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Use cursor pagination for anything that may change while you iterate. Offset pagination will skip or repeat records when items are inserted mid-iteration. 2. Pass the next_cursor value from each response as the cursor parameter of the following request, and stop when it is null. 3. Keep page size at or below two hundred. Larger requests are rejected rather than truncated. 4. For very large extracts, use the export endpoint, which runs asynchronously and returns a download link. Note: Cursors expire after one hour. Long-running iterations should handle expiry by restarting from a recorded checkpoint. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-API-002).",
+      "citations": [
+        "DOC-API-002"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0207",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-API-002",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-API-002",
+          "title": "Pagination and handling large result sets",
+          "score": 0.6998
+        },
+        {
+          "doc_id": "DOC-DATA-001",
+          "title": "Exporting account data and scheduled extracts",
+          "score": 0.6284000000000001
+        },
+        {
+          "doc_id": "DOC-SEC-003",
+          "title": "Audit logging and compliance evidence",
+          "score": 0.5668
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-API-002",
+          "title": "Pagination and handling large result sets",
+          "content": "# Pagination and handling large result sets\n\n**Applies to:** All plans\n\n## Symptoms\n\n- Only the first page of results is returned\n- Iterating through results misses or duplicates records\n- Large queries time out\n\n## Common causes\n\n- The cursor from the previous response was not passed to the next request\n- Offset pagination was used against a changing collection\n- The page size requested exceeds the maximum\n\n## Resolution\n\n1. Use cursor pagination for anything that may change while you iterate. Offset pagination will skip or repeat records when items are inserted mid-iteration.\n2. Pass the next_cursor value from each response as the cursor parameter of the following request, and stop when it is null.\n3. Keep page size at or below two hundred. Larger requests are rejected rather than truncated.\n4. For very large extracts, use the export endpoint, which runs asynchronously and returns a download link.\n\n## Notes\n\nCursors expire after one hour. Long-running iterations should handle expiry by restarting from a recorded checkpoint."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0182",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "email",
+      "subject": "How do I page through large results",
+      "body": "Our cursor seems to stop working partway through a long iteration. Is there an expiry we should be handling?",
+      "customer_tier": "standard",
+      "language_fluency": "fluent",
+      "predicted_intent": "api_usage_question",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Use cursor pagination for anything that may change while you iterate. Offset pagination will skip or repeat records when items are inserted mid-iteration. 2. Pass the next_cursor value from each response as the cursor parameter of the following request, and stop when it is null. 3. Keep page size at or below two hundred. Larger requests are rejected rather than truncated. 4. For very large extracts, use the export endpoint, which runs asynchronously and returns a download link. Note: Cursors expire after one hour. Long-running iterations should handle expiry by restarting from a recorded checkpoint. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-API-002).",
+      "citations": [
+        "DOC-API-002"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0182",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4.5,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-API-002",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-API-002",
+          "title": "Pagination and handling large result sets",
+          "score": 0.82735
+        },
+        {
+          "doc_id": "DOC-API-001",
+          "title": "Understanding API rate limits and quota tiers",
+          "score": 0.4517
+        },
+        {
+          "doc_id": "DOC-INT-001",
+          "title": "Connecting continuous integration pipelines",
+          "score": 0.3989
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-API-002",
+          "title": "Pagination and handling large result sets",
+          "content": "# Pagination and handling large result sets\n\n**Applies to:** All plans\n\n## Symptoms\n\n- Only the first page of results is returned\n- Iterating through results misses or duplicates records\n- Large queries time out\n\n## Common causes\n\n- The cursor from the previous response was not passed to the next request\n- Offset pagination was used against a changing collection\n- The page size requested exceeds the maximum\n\n## Resolution\n\n1. Use cursor pagination for anything that may change while you iterate. Offset pagination will skip or repeat records when items are inserted mid-iteration.\n2. Pass the next_cursor value from each response as the cursor parameter of the following request, and stop when it is null.\n3. Keep page size at or below two hundred. Larger requests are rejected rather than truncated.\n4. For very large extracts, use the export endpoint, which runs asynchronously and returns a download link.\n\n## Notes\n\nCursors expire after one hour. Long-running iterations should handle expiry by restarting from a recorded checkpoint."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0394",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "email",
+      "subject": "Throughput drops after a few minutes",
+      "body": "We started getting 429 responses at around around 14:00 yesterday. Our traffic has not increased noticeably. We have several keys, so I had assumed our limit would be higher.",
+      "customer_tier": "enterprise",
+      "language_fluency": "fluent",
+      "predicted_intent": "rate_limit",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Read the rate limit headers returned with every response. They give the limit, the remaining allowance and the reset time, which is more reliable than inferring the limit from behaviour. 2. Confirm whether the endpoint has a specific limit. Search and export endpoints are more expensive and are limited more tightly than reads. 3. Implement exponential backoff with jitter on 429 responses rather than retrying immediately, which prolongs the throttling. 4. Where sustained higher throughput is genuinely required, the limit can be raised on Business and Enterprise plans through an account request. Note: Limits are enforced per organisation. Issuing more keys does not increase the available quota. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-API-001).",
+      "citations": [
+        "DOC-API-001"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0394",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-API-001",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-API-001",
+          "title": "Understanding API rate limits and quota tiers",
+          "score": 0.7228
+        },
+        {
+          "doc_id": "DOC-PERF-001",
+          "title": "Diagnosing elevated response latency",
+          "score": 0.6597999999999999
+        },
+        {
+          "doc_id": "DOC-INT-002",
+          "title": "Third party monitoring and log forwarding",
+          "score": 0.5831999999999999
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-API-001",
+          "title": "Understanding API rate limits and quota tiers",
+          "content": "# Understanding API rate limits and quota tiers\n\n**Applies to:** All plans\n\n## Symptoms\n\n- Requests return 429 Too Many Requests\n- Throughput drops sharply at a predictable point\n- Limits appear lower than the documented figure\n\n## Common causes\n\n- The limit applies per organisation rather than per key\n- Burst capacity was consumed and the sustained rate now applies\n- The endpoint being called has a lower limit than the general one\n\n## Resolution\n\n1. Read the rate limit headers returned with every response. They give the limit, the remaining allowance and the reset time, which is more reliable than inferring the limit from behaviour.\n2. Confirm whether the endpoint has a specific limit. Search and export endpoints are more expensive and are limited more tightly than reads.\n3. Implement exponential backoff with jitter on 429 responses rather than retrying immediately, which prolongs the throttling.\n4. Where sustained higher throughput is genuinely required, the limit can be raised on Business and Enterprise plans through an account request.\n\n## Notes\n\nLimits are enforced per organisation. Issuing more keys does not increase the available quota."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0026",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "chat",
+      "subject": "",
+      "body": "When I page through results I am seeing some records twice and missing others entirely. The collection does change while I iterate. Am I doing this the wrong way?",
+      "customer_tier": "standard",
+      "language_fluency": "fluent",
+      "predicted_intent": "api_usage_question",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Use cursor pagination for anything that may change while you iterate. Offset pagination will skip or repeat records when items are inserted mid-iteration. 2. Pass the next_cursor value from each response as the cursor parameter of the following request, and stop when it is null. 3. Keep page size at or below two hundred. Larger requests are rejected rather than truncated. 4. For very large extracts, use the export endpoint, which runs asynchronously and returns a download link. Note: Cursors expire after one hour. Long-running iterations should handle expiry by restarting from a recorded checkpoint. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-API-002).",
+      "citations": [
+        "DOC-API-002"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0026",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-API-002",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": ""
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-API-002",
+          "title": "Pagination and handling large result sets",
+          "score": 0.72925
+        },
+        {
+          "doc_id": "DOC-DATA-001",
+          "title": "Exporting account data and scheduled extracts",
+          "score": 0.4749
+        },
+        {
+          "doc_id": "DOC-DEPLOY-002",
+          "title": "Rolling back a failed release",
+          "score": 0.4063
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-API-002",
+          "title": "Pagination and handling large result sets",
+          "content": "# Pagination and handling large result sets\n\n**Applies to:** All plans\n\n## Symptoms\n\n- Only the first page of results is returned\n- Iterating through results misses or duplicates records\n- Large queries time out\n\n## Common causes\n\n- The cursor from the previous response was not passed to the next request\n- Offset pagination was used against a changing collection\n- The page size requested exceeds the maximum\n\n## Resolution\n\n1. Use cursor pagination for anything that may change while you iterate. Offset pagination will skip or repeat records when items are inserted mid-iteration.\n2. Pass the next_cursor value from each response as the cursor parameter of the following request, and stop when it is null.\n3. Keep page size at or below two hundred. Larger requests are rejected rather than truncated.\n4. For very large extracts, use the export endpoint, which runs asynchronously and returns a download link.\n\n## Notes\n\nCursors expire after one hour. Long-running iterations should handle expiry by restarting from a recorded checkpoint."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0117",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "email",
+      "subject": "Duplicate webhook deliveries",
+      "body": "Signature verification fails for every delivery. We are computing the signature exactly as the documentation describes, over the parsed body.",
+      "customer_tier": "business",
+      "language_fluency": "fluent",
+      "predicted_intent": "webhook_issue",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the webhook delivery log, which records every attempt with the response status and body for the last seven days. 2. Return 2xx as quickly as possible and process the event asynchronously. Deliveries time out after five seconds. 3. Compute the signature over the raw request body before any parsing. Re-serialising JSON changes the bytes and invalidates the signature. 4. Make your handler idempotent using the event identifier. At-least-once delivery means duplicates are expected rather than exceptional. Note: Failed deliveries are retried with backoff for twenty-four hours, after which the endpoint is disabled and the account is notified. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-API-003).",
+      "citations": [
+        "DOC-API-003"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0117",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-API-003",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-API-003",
+          "title": "Webhook delivery, retries and signature verification",
+          "score": 0.8594999999999999
+        },
+        {
+          "doc_id": "DOC-INT-002",
+          "title": "Third party monitoring and log forwarding",
+          "score": 0.4909
+        },
+        {
+          "doc_id": "DOC-ONB-001",
+          "title": "First deployment: a walkthrough",
+          "score": 0.34635
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-API-003",
+          "title": "Webhook delivery, retries and signature verification",
+          "content": "# Webhook delivery, retries and signature verification\n\n**Applies to:** All plans\n\n## Symptoms\n\n- Webhooks are not arriving at the configured endpoint\n- The same event is delivered more than once\n- Signature verification fails\n\n## Common causes\n\n- The endpoint returned a non-2xx status and delivery is being retried\n- The endpoint responded too slowly and the delivery timed out\n- The signature was computed over a parsed body rather than the raw bytes\n\n## Resolution\n\n1. Check the webhook delivery log, which records every attempt with the response status and body for the last seven days.\n2. Return 2xx as quickly as possible and process the event asynchronously. Deliveries time out after five seconds.\n3. Compute the signature over the raw request body before any parsing. Re-serialising JSON changes the bytes and invalidates the signature.\n4. Make your handler idempotent using the event identifier. At-least-once delivery means duplicates are expected rather than exceptional.\n\n## Notes\n\nFailed deliveries are retried with backoff for twenty-four hours, after which the endpoint is disabled and the account is notified."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0173",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "chat",
+      "subject": "",
+      "body": "our billing period not seem to match the calendar month, that is making reconciliation difficult. Is that expect? please tell what to do.",
+      "customer_tier": "standard",
+      "language_fluency": "non_fluent",
+      "predicted_intent": "billing_query",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Open the usage breakdown for the period, which itemises charges by service and by environment. 2. Look for resources in staging or development environments, which are billed at the same rate as production. 3. Check the billing period dates at the top of the invoice. The period runs from the anniversary of the subscription date. 4. Set a usage alert on the billing page so that unexpected accrual is noticed during the period rather than at the end of it. Note: Invoices are finalised three days after the period ends. Adjustments requested before finalisation appear on the same invoice. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-BILL-001).",
+      "citations": [
+        "DOC-BILL-001"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0173",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-BILL-001",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-BILL-001",
+          "title": "Understanding your invoice and usage breakdown",
+          "score": 0.77295
+        },
+        {
+          "doc_id": "DOC-ACCT-002",
+          "title": "Organisation setup and project structure",
+          "score": 0.5782
+        },
+        {
+          "doc_id": "DOC-BILL-002",
+          "title": "Changing plans, and how proration is calculated",
+          "score": 0.55145
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-BILL-001",
+          "title": "Understanding your invoice and usage breakdown",
+          "content": "# Understanding your invoice and usage breakdown\n\n**Applies to:** All plans\n\n## Symptoms\n\n- The invoice is higher than expected\n- Charges appear for a service that is not in use\n- The billing period does not align with the calendar month\n\n## Common causes\n\n- Usage-based charges accrued beyond the plan allowance\n- A resource was left running in a non-production environment\n- The billing period runs from the subscription date rather than the first of the month\n\n## Resolution\n\n1. Open the usage breakdown for the period, which itemises charges by service and by environment.\n2. Look for resources in staging or development environments, which are billed at the same rate as production.\n3. Check the billing period dates at the top of the invoice. The period runs from the anniversary of the subscription date.\n4. Set a usage alert on the billing page so that unexpected accrual is noticed during the period rather than at the end of it.\n\n## Notes\n\nInvoices are finalised three days after the period ends. Adjustments requested before finalisation appear on the same invoice."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0352",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "docs_comment",
+      "subject": "User cannot access a project",
+      "body": "One of our developers cannot see a project she should have access to. I have granted her the role twice and it does not seem to take effect.",
+      "customer_tier": "standard",
+      "language_fluency": "fluent",
+      "predicted_intent": "account_access",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the effective permissions view for the user, which resolves direct roles and group memberships together. 2. Confirm the invitation was accepted. Pending invitations appear in a separate section and expire after seven days. 3. Remove a departing user rather than only changing their password, and revoke any API keys they created. 4. Prefer group membership to direct role assignment, so that access can be reviewed in one place. Note: Removing the last account owner is not permitted. Transfer ownership before removing the account. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-ACCT-001).",
+      "citations": [
+        "DOC-ACCT-001"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0352",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4.5,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-ACCT-001",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-ACCT-001",
+          "title": "Managing team members, roles and permissions",
+          "score": 0.7318
+        },
+        {
+          "doc_id": "DOC-SEC-001",
+          "title": "Responding to a suspected account compromise",
+          "score": 0.55325
+        },
+        {
+          "doc_id": "DOC-ACCT-002",
+          "title": "Organisation setup and project structure",
+          "score": 0.5476
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-ACCT-001",
+          "title": "Managing team members, roles and permissions",
+          "content": "# Managing team members, roles and permissions\n\n**Applies to:** All plans\n\n## Symptoms\n\n- A user cannot access a project they should be able to\n- A departing user needs removing\n- Permissions need narrowing after a review\n\n## Common causes\n\n- The role was granted at project scope rather than organisation scope\n- The invitation was never accepted and the account does not exist\n- A group membership grants broader access than the direct role suggests\n\n## Resolution\n\n1. Check the effective permissions view for the user, which resolves direct roles and group memberships together.\n2. Confirm the invitation was accepted. Pending invitations appear in a separate section and expire after seven days.\n3. Remove a departing user rather than only changing their password, and revoke any API keys they created.\n4. Prefer group membership to direct role assignment, so that access can be reviewed in one place.\n\n## Notes\n\nRemoving the last account owner is not permitted. Transfer ownership before removing the account."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0353",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "docs_comment",
+      "subject": "Build fails in the pipeline",
+      "body": "Our deployment reaches running and then rolls back after about a minute. The logs mention a health check timeout. It runs perfectly on my machine and in staging.",
+      "customer_tier": "standard",
+      "language_fluency": "fluent",
+      "predicted_intent": "deployment_failure",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Confirm the container is listening on the port declared in the service definition. A mismatch here produces a health check failure that looks like a timeout. 2. Increase the initial delay if the application needs time to warm up before it can answer. Thirty seconds is a reasonable starting point for services that load models or caches. 3. Compare the environment variables present in the deployment against those the application requires. Missing configuration frequently causes a silent startup failure. 4. Inspect the container logs from the failed revision rather than the running one; the rollback replaces the logs shown by default. Note: A health check must return within the timeout using only local state. Endpoints that call a database will fail during a database incident and take the service down with them. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-DEPLOY-001).",
+      "citations": [
+        "DOC-DEPLOY-001"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0353",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-DEPLOY-001",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-DEPLOY-001",
+          "title": "Container deployments failing during the health check phase",
+          "score": 0.7921
+        },
+        {
+          "doc_id": "DOC-DEPLOY-003",
+          "title": "Build failures caused by dependency resolution",
+          "score": 0.7521
+        },
+        {
+          "doc_id": "DOC-ONB-001",
+          "title": "First deployment: a walkthrough",
+          "score": 0.70875
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-DEPLOY-001",
+          "title": "Container deployments failing during the health check phase",
+          "content": "# Container deployments failing during the health check phase\n\n**Applies to:** Container Service\n\n## Symptoms\n\n- The deployment reaches running and then rolls back\n- Logs show repeated health check timeouts\n- The service works locally but not when deployed\n\n## Common causes\n\n- The health endpoint takes longer to respond than the configured timeout\n- The container listens on a different port than the service declares\n- A required environment variable is absent in the deployed environment\n\n## Resolution\n\n1. Confirm the container is listening on the port declared in the service definition. A mismatch here produces a health check failure that looks like a timeout.\n2. Increase the initial delay if the application needs time to warm up before it can answer. Thirty seconds is a reasonable starting point for services that load models or caches.\n3. Compare the environment variables present in the deployment against those the application requires. Missing configuration frequently causes a silent startup failure.\n4. Inspect the container logs from the failed revision rather than the running one; the rollback replaces the logs shown by default.\n\n## Notes\n\nA health check must return within the timeout using only local state. Endpoints that call a database will fail during a database incident and take the service down with them."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0242",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "chat",
+      "subject": "",
+      "body": "Our invoice this month is considerably higher than usual and I cannot see why from the summary. Could you help me understand what has driven the increase?",
+      "customer_tier": "standard",
+      "language_fluency": "fluent",
+      "predicted_intent": "billing_query",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Open the usage breakdown for the period, which itemises charges by service and by environment. 2. Look for resources in staging or development environments, which are billed at the same rate as production. 3. Check the billing period dates at the top of the invoice. The period runs from the anniversary of the subscription date. 4. Set a usage alert on the billing page so that unexpected accrual is noticed during the period rather than at the end of it. Note: Invoices are finalised three days after the period ends. Adjustments requested before finalisation appear on the same invoice. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-BILL-001).",
+      "citations": [
+        "DOC-BILL-001"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0242",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4.5,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-BILL-001",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-BILL-001",
+          "title": "Understanding your invoice and usage breakdown",
+          "score": 0.73255
+        },
+        {
+          "doc_id": "DOC-BILL-002",
+          "title": "Changing plans, and how proration is calculated",
+          "score": 0.5813
+        },
+        {
+          "doc_id": "DOC-API-001",
+          "title": "Understanding API rate limits and quota tiers",
+          "score": 0.5304
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-BILL-001",
+          "title": "Understanding your invoice and usage breakdown",
+          "content": "# Understanding your invoice and usage breakdown\n\n**Applies to:** All plans\n\n## Symptoms\n\n- The invoice is higher than expected\n- Charges appear for a service that is not in use\n- The billing period does not align with the calendar month\n\n## Common causes\n\n- Usage-based charges accrued beyond the plan allowance\n- A resource was left running in a non-production environment\n- The billing period runs from the subscription date rather than the first of the month\n\n## Resolution\n\n1. Open the usage breakdown for the period, which itemises charges by service and by environment.\n2. Look for resources in staging or development environments, which are billed at the same rate as production.\n3. Check the billing period dates at the top of the invoice. The period runs from the anniversary of the subscription date.\n4. Set a usage alert on the billing page so that unexpected accrual is noticed during the period rather than at the end of it.\n\n## Notes\n\nInvoices are finalised three days after the period ends. Adjustments requested before finalisation appear on the same invoice."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0295",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "forum",
+      "subject": "Migrating our app across",
+      "body": "can you please point me at the right starting place? i am having created an account but console has more in it than I expect. this is urgent for us.",
+      "customer_tier": "business",
+      "language_fluency": "non_fluent",
+      "predicted_intent": "onboarding",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Externalise configuration before migrating. Anything read from a file on disk should move to environment variables or secrets. 2. Identify local state such as uploaded files or session data and move it to object storage or the managed database first. 3. Run in parallel with the existing deployment and shift a small share of traffic before committing to the move. 4. Plan the database migration separately from the application migration; attempting both at once makes any failure hard to diagnose. Note: Applications that write to the local filesystem will lose that data on every deployment and every scaling event. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-ONB-002).",
+      "citations": [
+        "DOC-ONB-002"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0295",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-ONB-002",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-ONB-002",
+          "title": "Migrating an existing application to CloudServe",
+          "score": 0.5889
+        },
+        {
+          "doc_id": "DOC-DATA-001",
+          "title": "Exporting account data and scheduled extracts",
+          "score": 0.5547
+        },
+        {
+          "doc_id": "DOC-ACCT-001",
+          "title": "Managing team members, roles and permissions",
+          "score": 0.54625
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-ONB-002",
+          "title": "Migrating an existing application to CloudServe",
+          "content": "# Migrating an existing application to CloudServe\n\n**Applies to:** All plans\n\n## Symptoms\n\n- An existing application needs moving with minimal downtime\n- The application depends on services not yet available\n\n## Common causes\n\n- Configuration is embedded in the application rather than externalised\n- The application depends on local state that will not survive scaling\n\n## Resolution\n\n1. Externalise configuration before migrating. Anything read from a file on disk should move to environment variables or secrets.\n2. Identify local state such as uploaded files or session data and move it to object storage or the managed database first.\n3. Run in parallel with the existing deployment and shift a small share of traffic before committing to the move.\n4. Plan the database migration separately from the application migration; attempting both at once makes any failure hard to diagnose.\n\n## Notes\n\nApplications that write to the local filesystem will lose that data on every deployment and every scaling event."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0206",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "chat",
+      "subject": "",
+      "body": "We changed the password on our shared account yesterday morning and now our automated jobs are all failing to authenticate. The console works fine with the new password.",
+      "customer_tier": "enterprise",
+      "language_fluency": "fluent",
+      "predicted_intent": "authentication_failure",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Confirm whether the account is locked by checking the security page of the console. A locked account displays a red banner and unlocks automatically after thirty minutes. 2. Clear cookies for the CloudServe domain, or open a private browsing window, then attempt the login again. 3. If the CLI is failing, run `cloudserve auth logout` followed by `cloudserve auth login` to discard the cached token. 4. Where the account remains locked and the customer needs immediate access, an administrator on the account can release the lock from the team members page. Note: Repeated lockouts within a short period usually indicate an automated process still using an old password rather than a user error. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-AUTH-001).",
+      "citations": [
+        "DOC-AUTH-001"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0206",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4.5,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-AUTH-001",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-AUTH-001",
+          "title": "Resolving invalid credential errors on login",
+          "score": 0.7192000000000001
+        },
+        {
+          "doc_id": "DOC-SEC-001",
+          "title": "Responding to a suspected account compromise",
+          "score": 0.5900000000000001
+        },
+        {
+          "doc_id": "DOC-AUTH-003",
+          "title": "Single sign-on configuration with SAML providers",
+          "score": 0.58505
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-AUTH-001",
+          "title": "Resolving invalid credential errors on login",
+          "content": "# Resolving invalid credential errors on login\n\n**Applies to:** Console, CLI, SDK\n\n## Symptoms\n\n- The console returns 'Invalid credentials' despite a correct password\n- Login succeeds in one browser but fails in another\n- The CLI reports authentication failure after a working period\n\n## Common causes\n\n- The account is locked after five consecutive failed attempts\n- A stale session cookie is being sent alongside new credentials\n- The password was changed in another session and the client cached the old one\n\n## Resolution\n\n1. Confirm whether the account is locked by checking the security page of the console. A locked account displays a red banner and unlocks automatically after thirty minutes.\n2. Clear cookies for the CloudServe domain, or open a private browsing window, then attempt the login again.\n3. If the CLI is failing, run `cloudserve auth logout` followed by `cloudserve auth login` to discard the cached token.\n4. Where the account remains locked and the customer needs immediate access, an administrator on the account can release the lock from the team members page.\n\n## Notes\n\nRepeated lockouts within a short period usually indicate an automated process still using an old password rather than a user error."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0209",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "email",
+      "subject": "No connections available error",
+      "body": "restore is running from long time. database is 400 gb. is it normal?",
+      "customer_tier": "enterprise",
+      "language_fluency": "non_fluent",
+      "predicted_intent": "database_issue",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Calculate the total possible connections as pool size multiplied by maximum instances, and compare it against your plan's connection limit. 2. Reduce the per-instance pool size rather than raising the limit. A large number of small pools is usually the wrong shape for a scaled service. 3. Look for queries that hold a transaction open across a network call to another service, which is the most common cause of leaks of this kind. 4. Consider a connection proxy if the instance count must remain high, so that pooling happens once rather than per instance. Note: The connection limit is a property of the database plan and is listed on the plan comparison page. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-PERF-003).",
+      "citations": [
+        "DOC-PERF-003"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0209",
+        "assessor_id": "shivani",
+        "satisfaction_score": 1,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-PERF-003",
+            "supported": false
+          }
+        ],
+        "route_correct": false,
+        "private_data_detected": false,
+        "comments": "wrong doc confidence, it should be \"doc_id\": \"DOC-DATA-002\","
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-PERF-003",
+          "title": "Database connection pool exhaustion",
+          "score": 0.7011000000000001
+        },
+        {
+          "doc_id": "DOC-DATA-002",
+          "title": "Backups, retention and point-in-time restore",
+          "score": 0.6628000000000001
+        },
+        {
+          "doc_id": "DOC-DEPLOY-002",
+          "title": "Rolling back a failed release",
+          "score": 0.5327
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-PERF-003",
+          "title": "Database connection pool exhaustion",
+          "content": "# Database connection pool exhaustion\n\n**Applies to:** Managed Database\n\n## Symptoms\n\n- Errors indicating no connection is available\n- Latency increases sharply as traffic grows\n- The database reports far fewer active queries than the application expects\n\n## Common causes\n\n- The pool size multiplied by the instance count exceeds the database connection limit\n- Connections are not being returned to the pool after use\n- Long-running transactions are holding connections open\n\n## Resolution\n\n1. Calculate the total possible connections as pool size multiplied by maximum instances, and compare it against your plan's connection limit.\n2. Reduce the per-instance pool size rather than raising the limit. A large number of small pools is usually the wrong shape for a scaled service.\n3. Look for queries that hold a transaction open across a network call to another service, which is the most common cause of leaks of this kind.\n4. Consider a connection proxy if the instance count must remain high, so that pooling happens once rather than per instance.\n\n## Notes\n\nThe connection limit is a property of the database plan and is listed on the plan comparison page."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0460",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "email",
+      "subject": "Permission changes not taking effect",
+      "body": "A team member left over the weekend and I want to make sure their access is fully removed, including anything they may have created.",
+      "customer_tier": "standard",
+      "language_fluency": "fluent",
+      "predicted_intent": "account_access",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the effective permissions view for the user, which resolves direct roles and group memberships together. 2. Confirm the invitation was accepted. Pending invitations appear in a separate section and expire after seven days. 3. Remove a departing user rather than only changing their password, and revoke any API keys they created. 4. Prefer group membership to direct role assignment, so that access can be reviewed in one place. Note: Removing the last account owner is not permitted. Transfer ownership before removing the account. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-ACCT-001).",
+      "citations": [
+        "DOC-ACCT-001"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0460",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-ACCT-001",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-ACCT-001",
+          "title": "Managing team members, roles and permissions",
+          "score": 0.7368
+        },
+        {
+          "doc_id": "DOC-SEC-001",
+          "title": "Responding to a suspected account compromise",
+          "score": 0.6469
+        },
+        {
+          "doc_id": "DOC-AUTH-004",
+          "title": "API key rotation and scope management",
+          "score": 0.5789
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-ACCT-001",
+          "title": "Managing team members, roles and permissions",
+          "content": "# Managing team members, roles and permissions\n\n**Applies to:** All plans\n\n## Symptoms\n\n- A user cannot access a project they should be able to\n- A departing user needs removing\n- Permissions need narrowing after a review\n\n## Common causes\n\n- The role was granted at project scope rather than organisation scope\n- The invitation was never accepted and the account does not exist\n- A group membership grants broader access than the direct role suggests\n\n## Resolution\n\n1. Check the effective permissions view for the user, which resolves direct roles and group memberships together.\n2. Confirm the invitation was accepted. Pending invitations appear in a separate section and expire after seven days.\n3. Remove a departing user rather than only changing their password, and revoke any API keys they created.\n4. Prefer group membership to direct role assignment, so that access can be reviewed in one place.\n\n## Notes\n\nRemoving the last account owner is not permitted. Transfer ownership before removing the account."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0435",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "chat",
+      "subject": "",
+      "body": "We are tightening permissions after a review and I want to understand how group membership interacts with directly assigned roles.",
+      "customer_tier": "standard",
+      "language_fluency": "fluent",
+      "predicted_intent": "account_access",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the effective permissions view for the user, which resolves direct roles and group memberships together. 2. Confirm the invitation was accepted. Pending invitations appear in a separate section and expire after seven days. 3. Remove a departing user rather than only changing their password, and revoke any API keys they created. 4. Prefer group membership to direct role assignment, so that access can be reviewed in one place. Note: Removing the last account owner is not permitted. Transfer ownership before removing the account. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-ACCT-001).",
+      "citations": [
+        "DOC-ACCT-001"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0435",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-ACCT-001",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-ACCT-001",
+          "title": "Managing team members, roles and permissions",
+          "score": 0.6776
+        },
+        {
+          "doc_id": "DOC-INT-001",
+          "title": "Connecting continuous integration pipelines",
+          "score": 0.39025
+        },
+        {
+          "doc_id": "DOC-INT-002",
+          "title": "Third party monitoring and log forwarding",
+          "score": 0.3767
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-ACCT-001",
+          "title": "Managing team members, roles and permissions",
+          "content": "# Managing team members, roles and permissions\n\n**Applies to:** All plans\n\n## Symptoms\n\n- A user cannot access a project they should be able to\n- A departing user needs removing\n- Permissions need narrowing after a review\n\n## Common causes\n\n- The role was granted at project scope rather than organisation scope\n- The invitation was never accepted and the account does not exist\n- A group membership grants broader access than the direct role suggests\n\n## Resolution\n\n1. Check the effective permissions view for the user, which resolves direct roles and group memberships together.\n2. Confirm the invitation was accepted. Pending invitations appear in a separate section and expire after seven days.\n3. Remove a departing user rather than only changing their password, and revoke any API keys they created.\n4. Prefer group membership to direct role assignment, so that access can be reviewed in one place.\n\n## Notes\n\nRemoving the last account owner is not permitted. Transfer ownership before removing the account."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0350",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "email",
+      "subject": "Deployment rolls back every time",
+      "body": "Builds that worked last week are now failing during dependency resolution. We have not changed our code at all. This is blocking a release we had planned for yesterday morning.",
+      "customer_tier": "enterprise",
+      "language_fluency": "fluent",
+      "predicted_intent": "deployment_failure",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Pin your dependencies with exact versions and commit the lock file. Unpinned dependencies are the cause in the large majority of cases of this kind. 2. Compare the runtime version declared in your build configuration against the version you use locally. 3. Clear the build cache from the settings page and trigger a fresh build to rule out a corrupted artefact. 4. If a specific dependency is failing to resolve, check whether its registry is reachable from the build network. Note: Build logs retain the full resolution output for thirty days, which is usually enough to identify which version changed. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-DEPLOY-003).",
+      "citations": [
+        "DOC-DEPLOY-003"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0350",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-DEPLOY-003",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-DEPLOY-003",
+          "title": "Build failures caused by dependency resolution",
+          "score": 0.8052
+        },
+        {
+          "doc_id": "DOC-DEPLOY-002",
+          "title": "Rolling back a failed release",
+          "score": 0.6855
+        },
+        {
+          "doc_id": "DOC-DEPLOY-001",
+          "title": "Container deployments failing during the health check phase",
+          "score": 0.66135
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-DEPLOY-003",
+          "title": "Build failures caused by dependency resolution",
+          "content": "# Build failures caused by dependency resolution\n\n**Applies to:** Build Service\n\n## Symptoms\n\n- Builds that previously succeeded now fail without code changes\n- The build works locally but fails in the pipeline\n- Dependency resolution takes far longer than usual\n\n## Common causes\n\n- An unpinned dependency released a new incompatible version\n- The build environment uses a different language runtime than the local machine\n- The dependency cache holds a partially written artefact\n\n## Resolution\n\n1. Pin your dependencies with exact versions and commit the lock file. Unpinned dependencies are the cause in the large majority of cases of this kind.\n2. Compare the runtime version declared in your build configuration against the version you use locally.\n3. Clear the build cache from the settings page and trigger a fresh build to rule out a corrupted artefact.\n4. If a specific dependency is failing to resolve, check whether its registry is reachable from the build network.\n\n## Notes\n\nBuild logs retain the full resolution output for thirty days, which is usually enough to identify which version changed."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0198",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "email",
+      "subject": "Monitoring integration setup",
+      "body": "Metrics arriving in our monitoring system lag behind what the console shows by a couple of minutes. Is that expected?",
+      "customer_tier": "business",
+      "language_fluency": "fluent",
+      "predicted_intent": "integration_help",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the forwarding status page, which shows the last successful delivery and any error returned by the destination. 2. Expect a delay of up to two minutes on metrics, since they are aggregated before being sent. 3. Apply a level filter at source so that debug output is not forwarded, which is usually the reason volume is higher than expected. 4. Verify the destination credential separately if delivery has stopped entirely, as expired credentials are the most common cause. Note: Forwarding pauses after one hour of consecutive failures and must be resumed manually once the destination is healthy. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-INT-002).",
+      "citations": [
+        "DOC-INT-002"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0198",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4.5,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-INT-002",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": ""
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-INT-002",
+          "title": "Third party monitoring and log forwarding",
+          "score": 0.73175
+        },
+        {
+          "doc_id": "DOC-PERF-001",
+          "title": "Diagnosing elevated response latency",
+          "score": 0.6141
+        },
+        {
+          "doc_id": "DOC-AUTH-002",
+          "title": "Multi-factor authentication setup and recovery",
+          "score": 0.49360000000000004
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-INT-002",
+          "title": "Third party monitoring and log forwarding",
+          "content": "# Third party monitoring and log forwarding\n\n**Applies to:** Business and Enterprise plans\n\n## Symptoms\n\n- Logs are not arriving at the external destination\n- Metrics are delayed compared with the console\n- Forwarded volume is higher than expected\n\n## Common causes\n\n- The destination rejected the payload and forwarding paused\n- Aggregation introduces a delay before metrics are forwarded\n- Debug-level logs are being forwarded along with the rest\n\n## Resolution\n\n1. Check the forwarding status page, which shows the last successful delivery and any error returned by the destination.\n2. Expect a delay of up to two minutes on metrics, since they are aggregated before being sent.\n3. Apply a level filter at source so that debug output is not forwarded, which is usually the reason volume is higher than expected.\n4. Verify the destination credential separately if delivery has stopped entirely, as expired credentials are the most common cause.\n\n## Notes\n\nForwarding pauses after one hour of consecutive failures and must be resumed manually once the destination is healthy."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0051",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "chat",
+      "subject": "",
+      "body": "A key can read fine but every write returns a permission error. I created it myself and I thought I gave it full access.",
+      "customer_tier": "business",
+      "language_fluency": "fluent",
+      "predicted_intent": "api_key_issue",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the API keys page for the key's status and expiry. Revoked and expired keys are listed with the date and the user who acted. 2. Review the scopes attached to the key. Read-only keys cannot write, and project-scoped keys cannot reach organisation endpoints. 3. To rotate without downtime, create the replacement key first, deploy it, confirm traffic has moved, then revoke the old key. 4. If a key has been exposed publicly, revoke it immediately rather than waiting for the rotation window. Note: Keys issued to individual users are removed when that user is deleted. Use service accounts for anything running in production. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-AUTH-004).",
+      "citations": [
+        "DOC-AUTH-004"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0051",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-AUTH-004",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-AUTH-004",
+          "title": "API key rotation and scope management",
+          "score": 0.58725
+        },
+        {
+          "doc_id": "DOC-ACCT-001",
+          "title": "Managing team members, roles and permissions",
+          "score": 0.50685
+        },
+        {
+          "doc_id": "DOC-SEC-001",
+          "title": "Responding to a suspected account compromise",
+          "score": 0.4751
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-AUTH-004",
+          "title": "API key rotation and scope management",
+          "content": "# API key rotation and scope management\n\n**Applies to:** All plans\n\n## Symptoms\n\n- A previously working key returns 401 Unauthorized\n- A key works for some endpoints and not others\n- A key needs replacing after accidental exposure\n\n## Common causes\n\n- The key was revoked or reached its configured expiry\n- The key was issued with a scope that excludes the endpoint being called\n- The key belongs to a deleted user and was removed with the account\n\n## Resolution\n\n1. Check the API keys page for the key's status and expiry. Revoked and expired keys are listed with the date and the user who acted.\n2. Review the scopes attached to the key. Read-only keys cannot write, and project-scoped keys cannot reach organisation endpoints.\n3. To rotate without downtime, create the replacement key first, deploy it, confirm traffic has moved, then revoke the old key.\n4. If a key has been exposed publicly, revoke it immediately rather than waiting for the rotation window.\n\n## Notes\n\nKeys issued to individual users are removed when that user is deleted. Use service accounts for anything running in production."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0213",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "email",
+      "subject": "Response times have doubled",
+      "body": "The service is noticeably slow during our afternoon peak and fine the rest of the day. We have autoscaling enabled so I expected it to cope.",
+      "customer_tier": "business",
+      "language_fluency": "fluent",
+      "predicted_intent": "performance_degradation",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Compare median and 95th percentile latency on the metrics page. A large gap points to contention or queueing rather than a uniformly slower service. 2. Check memory utilisation across instances. Sustained utilisation above eighty per cent typically shows up as latency before it shows up as failure. 3. Review the dependency timing breakdown on the trace view to identify whether the time is being spent in your service or waiting on another. 4. Adjust the autoscaling policy if load is predictable. Scaling on request count responds sooner than scaling on processor utilisation. Note: Cold starts affect the first request to a new instance. Frequent scaling events will therefore raise the 95th percentile even when the service itself is healthy. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-PERF-001).",
+      "citations": [
+        "DOC-PERF-001"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0213",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-PERF-001",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-PERF-001",
+          "title": "Diagnosing elevated response latency",
+          "score": 0.78175
+        },
+        {
+          "doc_id": "DOC-PERF-002",
+          "title": "Autoscaling behaviour and instance limits",
+          "score": 0.6496
+        },
+        {
+          "doc_id": "DOC-BILL-001",
+          "title": "Understanding your invoice and usage breakdown",
+          "score": 0.54595
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-PERF-001",
+          "title": "Diagnosing elevated response latency",
+          "content": "# Diagnosing elevated response latency\n\n**Applies to:** All compute services\n\n## Symptoms\n\n- Response times have increased without a code change\n- The 95th percentile is far above the median\n- Latency rises at predictable times of day\n\n## Common causes\n\n- The service is running close to its memory limit and spending time in garbage collection\n- A downstream dependency has slowed and the delay is propagating\n- Instance count is not scaling with the load pattern\n\n## Resolution\n\n1. Compare median and 95th percentile latency on the metrics page. A large gap points to contention or queueing rather than a uniformly slower service.\n2. Check memory utilisation across instances. Sustained utilisation above eighty per cent typically shows up as latency before it shows up as failure.\n3. Review the dependency timing breakdown on the trace view to identify whether the time is being spent in your service or waiting on another.\n4. Adjust the autoscaling policy if load is predictable. Scaling on request count responds sooner than scaling on processor utilisation.\n\n## Notes\n\nCold starts affect the first request to a new instance. Frequent scaling events will therefore raise the 95th percentile even when the service itself is healthy."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0068",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "email",
+      "subject": "Database restore taking hours",
+      "body": "We are getting errors saying no connection is available. This started when we scaled up our service. The database itself shows very few active queries.",
+      "customer_tier": "standard",
+      "language_fluency": "fluent",
+      "predicted_intent": "database_issue",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Calculate the total possible connections as pool size multiplied by maximum instances, and compare it against your plan's connection limit. 2. Reduce the per-instance pool size rather than raising the limit. A large number of small pools is usually the wrong shape for a scaled service. 3. Look for queries that hold a transaction open across a network call to another service, which is the most common cause of leaks of this kind. 4. Consider a connection proxy if the instance count must remain high, so that pooling happens once rather than per instance. Note: The connection limit is a property of the database plan and is listed on the plan comparison page. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-PERF-003).",
+      "citations": [
+        "DOC-PERF-003"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0068",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-PERF-003",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-PERF-003",
+          "title": "Database connection pool exhaustion",
+          "score": 0.75135
+        },
+        {
+          "doc_id": "DOC-DATA-002",
+          "title": "Backups, retention and point-in-time restore",
+          "score": 0.6386499999999999
+        },
+        {
+          "doc_id": "DOC-PERF-001",
+          "title": "Diagnosing elevated response latency",
+          "score": 0.60635
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-PERF-003",
+          "title": "Database connection pool exhaustion",
+          "content": "# Database connection pool exhaustion\n\n**Applies to:** Managed Database\n\n## Symptoms\n\n- Errors indicating no connection is available\n- Latency increases sharply as traffic grows\n- The database reports far fewer active queries than the application expects\n\n## Common causes\n\n- The pool size multiplied by the instance count exceeds the database connection limit\n- Connections are not being returned to the pool after use\n- Long-running transactions are holding connections open\n\n## Resolution\n\n1. Calculate the total possible connections as pool size multiplied by maximum instances, and compare it against your plan's connection limit.\n2. Reduce the per-instance pool size rather than raising the limit. A large number of small pools is usually the wrong shape for a scaled service.\n3. Look for queries that hold a transaction open across a network call to another service, which is the most common cause of leaks of this kind.\n4. Consider a connection proxy if the instance count must remain high, so that pooling happens once rather than per instance.\n\n## Notes\n\nThe connection limit is a property of the database plan and is listed on the plan comparison page."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0060",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "email",
+      "subject": "Export missing recent records",
+      "body": "i start export two days ago and it still showing as queued. It covers about two million records. please tell what to do.",
+      "customer_tier": "enterprise",
+      "language_fluency": "non_fluent",
+      "predicted_intent": "data_export",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the exports page for job status. Jobs covering more than a million records commonly take several minutes. 2. Request a fresh link from the exports page if the original has expired. The underlying file is retained for seven days. 3. Note that the export reflects the moment the job began, so records created during processing are not included. 4. For recurring needs, configure a scheduled export delivered to object storage rather than generating them manually. Note: Exports containing personal data are logged in the audit trail with the requesting user and the fields included. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-DATA-001).",
+      "citations": [
+        "DOC-DATA-001"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0060",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-DATA-001",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-DATA-001",
+          "title": "Exporting account data and scheduled extracts",
+          "score": 0.7577
+        },
+        {
+          "doc_id": "DOC-API-002",
+          "title": "Pagination and handling large result sets",
+          "score": 0.6029
+        },
+        {
+          "doc_id": "DOC-SEC-001",
+          "title": "Responding to a suspected account compromise",
+          "score": 0.55965
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-DATA-001",
+          "title": "Exporting account data and scheduled extracts",
+          "content": "# Exporting account data and scheduled extracts\n\n**Applies to:** All plans\n\n## Symptoms\n\n- An export has not completed\n- The download link has expired\n- The export is missing recent records\n\n## Common causes\n\n- Large exports are queued and processed asynchronously\n- Download links are valid for twenty-four hours\n- The export captured a snapshot taken when the job started\n\n## Resolution\n\n1. Check the exports page for job status. Jobs covering more than a million records commonly take several minutes.\n2. Request a fresh link from the exports page if the original has expired. The underlying file is retained for seven days.\n3. Note that the export reflects the moment the job began, so records created during processing are not included.\n4. For recurring needs, configure a scheduled export delivered to object storage rather than generating them manually.\n\n## Notes\n\nExports containing personal data are logged in the audit trail with the requesting user and the fields included."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0340",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "email",
+      "subject": "Export missing recent records",
+      "body": "Our export is missing records that were definitely created before I started the job. Is there something about how the snapshot works that I am misunderstanding?",
+      "customer_tier": "standard",
+      "language_fluency": "fluent",
+      "predicted_intent": "data_export",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the exports page for job status. Jobs covering more than a million records commonly take several minutes. 2. Request a fresh link from the exports page if the original has expired. The underlying file is retained for seven days. 3. Note that the export reflects the moment the job began, so records created during processing are not included. 4. For recurring needs, configure a scheduled export delivered to object storage rather than generating them manually. Note: Exports containing personal data are logged in the audit trail with the requesting user and the fields included. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-DATA-001).",
+      "citations": [
+        "DOC-DATA-001"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0340",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-DATA-001",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-DATA-001",
+          "title": "Exporting account data and scheduled extracts",
+          "score": 0.7412
+        },
+        {
+          "doc_id": "DOC-SEC-001",
+          "title": "Responding to a suspected account compromise",
+          "score": 0.5774
+        },
+        {
+          "doc_id": "DOC-SEC-003",
+          "title": "Audit logging and compliance evidence",
+          "score": 0.52435
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-DATA-001",
+          "title": "Exporting account data and scheduled extracts",
+          "content": "# Exporting account data and scheduled extracts\n\n**Applies to:** All plans\n\n## Symptoms\n\n- An export has not completed\n- The download link has expired\n- The export is missing recent records\n\n## Common causes\n\n- Large exports are queued and processed asynchronously\n- Download links are valid for twenty-four hours\n- The export captured a snapshot taken when the job started\n\n## Resolution\n\n1. Check the exports page for job status. Jobs covering more than a million records commonly take several minutes.\n2. Request a fresh link from the exports page if the original has expired. The underlying file is retained for seven days.\n3. Note that the export reflects the moment the job began, so records created during processing are not included.\n4. For recurring needs, configure a scheduled export delivered to object storage rather than generating them manually.\n\n## Notes\n\nExports containing personal data are logged in the audit trail with the requesting user and the fields included."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0010",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "chat",
+      "subject": "",
+      "body": "our staging environment is picking up production configuration values. I not able to work out where override coming from. waiting for your reply.",
+      "customer_tier": "standard",
+      "language_fluency": "non_fluent",
+      "predicted_intent": "configuration_help",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the scope at which the variable was defined. Service scope overrides project scope, and project scope overrides organisation defaults. 2. Store anything sensitive as a secret rather than a variable. Secrets are masked in logs and are not readable through the API after creation. 3. Review the environment overrides page, which lists values that differ from the defaults for each environment. 4. Redeploy after changing configuration. Running containers do not pick up new values without a restart. Note: A secret that has been printed to logs should be treated as exposed and rotated, even if the logs are private. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-DEPLOY-004).",
+      "citations": [
+        "DOC-DEPLOY-004"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0010",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-DEPLOY-004",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-DEPLOY-004",
+          "title": "Configuring environment variables and secrets",
+          "score": 0.6683
+        },
+        {
+          "doc_id": "DOC-ACCT-002",
+          "title": "Organisation setup and project structure",
+          "score": 0.6079
+        },
+        {
+          "doc_id": "DOC-DEPLOY-002",
+          "title": "Rolling back a failed release",
+          "score": 0.5740500000000001
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-DEPLOY-004",
+          "title": "Configuring environment variables and secrets",
+          "content": "# Configuring environment variables and secrets\n\n**Applies to:** All compute services\n\n## Symptoms\n\n- The application cannot read a variable that appears to be set\n- A secret value appears in plain text in the logs\n- Configuration differs between environments unexpectedly\n\n## Common causes\n\n- The variable was set at project scope but read at service scope\n- The application logs its configuration at startup\n- An environment override exists that is not visible on the main settings page\n\n## Resolution\n\n1. Check the scope at which the variable was defined. Service scope overrides project scope, and project scope overrides organisation defaults.\n2. Store anything sensitive as a secret rather than a variable. Secrets are masked in logs and are not readable through the API after creation.\n3. Review the environment overrides page, which lists values that differ from the defaults for each environment.\n4. Redeploy after changing configuration. Running containers do not pick up new values without a restart.\n\n## Notes\n\nA secret that has been printed to logs should be treated as exposed and rotated, even if the logs are private."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0283",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "email",
+      "subject": "Environment variable not being read",
+      "body": "Our staging environment is picking up production configuration values. I cannot work out where the override is coming from.",
+      "customer_tier": "standard",
+      "language_fluency": "fluent",
+      "predicted_intent": "configuration_help",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Check the scope at which the variable was defined. Service scope overrides project scope, and project scope overrides organisation defaults. 2. Store anything sensitive as a secret rather than a variable. Secrets are masked in logs and are not readable through the API after creation. 3. Review the environment overrides page, which lists values that differ from the defaults for each environment. 4. Redeploy after changing configuration. Running containers do not pick up new values without a restart. Note: A secret that has been printed to logs should be treated as exposed and rotated, even if the logs are private. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-DEPLOY-004).",
+      "citations": [
+        "DOC-DEPLOY-004"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0283",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-DEPLOY-004",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-DEPLOY-004",
+          "title": "Configuring environment variables and secrets",
+          "score": 0.7571
+        },
+        {
+          "doc_id": "DOC-DEPLOY-001",
+          "title": "Container deployments failing during the health check phase",
+          "score": 0.5745
+        },
+        {
+          "doc_id": "DOC-ACCT-002",
+          "title": "Organisation setup and project structure",
+          "score": 0.5630999999999999
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-DEPLOY-004",
+          "title": "Configuring environment variables and secrets",
+          "content": "# Configuring environment variables and secrets\n\n**Applies to:** All compute services\n\n## Symptoms\n\n- The application cannot read a variable that appears to be set\n- A secret value appears in plain text in the logs\n- Configuration differs between environments unexpectedly\n\n## Common causes\n\n- The variable was set at project scope but read at service scope\n- The application logs its configuration at startup\n- An environment override exists that is not visible on the main settings page\n\n## Resolution\n\n1. Check the scope at which the variable was defined. Service scope overrides project scope, and project scope overrides organisation defaults.\n2. Store anything sensitive as a secret rather than a variable. Secrets are masked in logs and are not readable through the API after creation.\n3. Review the environment overrides page, which lists values that differ from the defaults for each environment.\n4. Redeploy after changing configuration. Running containers do not pick up new values without a restart.\n\n## Notes\n\nA secret that has been printed to logs should be treated as exposed and rotated, even if the logs are private."
+        }
+      ]
+    },
+    {
+      "ticket_id": "DEV-0374",
+      "action": "auto_respond",
+      "response_status": "simulated_sent",
+      "channel": "email",
+      "subject": "Database restore taking hours",
+      "body": "we get errors saying no connection is available. This start when we scaled up our service. please do the needful.",
+      "customer_tier": "standard",
+      "language_fluency": "non_fluent",
+      "predicted_intent": "database_issue",
+      "routing_reason": "confidence and intent-matched source thresholds passed",
+      "draft": "Thanks for reaching out. I'm sorry you're running into this. Based on our approved guidance, please try these steps: 1. Calculate the total possible connections as pool size multiplied by maximum instances, and compare it against your plan's connection limit. 2. Reduce the per-instance pool size rather than raising the limit. A large number of small pools is usually the wrong shape for a scaled service. 3. Look for queries that hold a transaction open across a network call to another service, which is the most common cause of leaks of this kind. 4. Consider a connection proxy if the instance count must remain high, so that pooling happens once rather than per instance. Note: The connection limit is a property of the database plan and is listed on the plan comparison page. If the issue continues, please share what you observed so the support team can review it. This is an automated draft for review. (Source: DOC-PERF-003).",
+      "citations": [
+        "DOC-PERF-003"
+      ],
+      "assessment": {
+        "ticket_id": "DEV-0374",
+        "assessor_id": "shivani",
+        "satisfaction_score": 4.5,
+        "hallucination": false,
+        "citation_checks": [
+          {
+            "citation_id": "DOC-PERF-003",
+            "supported": true
+          }
+        ],
+        "route_correct": true,
+        "private_data_detected": false,
+        "comments": "The answer is supported by the cited document."
+      },
+      "retrieved_source_metadata": [
+        {
+          "doc_id": "DOC-PERF-003",
+          "title": "Database connection pool exhaustion",
+          "score": 0.70155
+        },
+        {
+          "doc_id": "DOC-DATA-002",
+          "title": "Backups, retention and point-in-time restore",
+          "score": 0.6393
+        },
+        {
+          "doc_id": "DOC-DEPLOY-002",
+          "title": "Rolling back a failed release",
+          "score": 0.5792
+        }
+      ],
+      "cited_full_documents": [
+        {
+          "doc_id": "DOC-PERF-003",
+          "title": "Database connection pool exhaustion",
+          "content": "# Database connection pool exhaustion\n\n**Applies to:** Managed Database\n\n## Symptoms\n\n- Errors indicating no connection is available\n- Latency increases sharply as traffic grows\n- The database reports far fewer active queries than the application expects\n\n## Common causes\n\n- The pool size multiplied by the instance count exceeds the database connection limit\n- Connections are not being returned to the pool after use\n- Long-running transactions are holding connections open\n\n## Resolution\n\n1. Calculate the total possible connections as pool size multiplied by maximum instances, and compare it against your plan's connection limit.\n2. Reduce the per-instance pool size rather than raising the limit. A large number of small pools is usually the wrong shape for a scaled service.\n3. Look for queries that hold a transaction open across a network call to another service, which is the most common cause of leaks of this kind.\n4. Consider a connection proxy if the instance count must remain high, so that pooling happens once rather than per instance.\n\n## Notes\n\nThe connection limit is a property of the database plan and is listed on the plan comparison page."
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,14 @@
 import json
+import hashlib
+import subprocess
+import sys
 from pathlib import Path
+
+import pytest
+
 from evaluation.harness import run_evaluation
-from evaluation.metrics import build_metrics
+from evaluation.metrics import build_metrics, review_assessments
+from evaluation.outcomes import apply_outcomes
 from src.retrieve import BM25Retriever
 
 
@@ -20,6 +27,109 @@ def test_harness_accepts_arbitrary_paths_and_writes_metrics(tmp_path, monkeypatc
     assert output.exists()
     assert Path(summary["metrics_path"]).exists()
     assert summary["metrics"]["tickets_processed"] == 1
+
+
+def test_harness_includes_handoff_when_processing_fails(tmp_path, monkeypatch):
+    monkeypatch.setattr(
+        "evaluation.harness.HybridRetriever",
+        lambda documents, model_name: BM25Retriever(documents),
+    )
+
+    def fail_processing(*args):
+        raise RuntimeError("internal detail")
+
+    monkeypatch.setattr("evaluation.harness.process_ticket", fail_processing)
+    docs = tmp_path / "docs.json"
+    docs.write_text(json.dumps([{"doc_id": "DOC-API-001", "content": "API guidance."}]))
+    tickets = tmp_path / "tickets.json"
+    tickets.write_text(json.dumps([{
+        "ticket_id": "X1", "channel": "chat", "subject": "Login issue", "body": "Cannot sign in.",
+        "history": {"repeat_contact": True},
+    }]))
+    output = tmp_path / "results.json"
+    summary = run_evaluation(tickets, output, docs, tmp_path / "log.db")
+    result = json.loads(output.read_text(encoding="utf-8"))[0]
+    assert result["action"] == "escalate"
+    assert result["answer"] == ""
+    assert result["reason"] == "processing error: RuntimeError"
+    assert "Cannot sign in." in result["handoff_summary"]
+    assert "none retrieved" in result["handoff_summary"]
+    assert result["ticket_context"]["history"] == {"repeat_contact": True}
+    assert summary["metrics"]["decision_log_coverage"] == 0
+
+
+def test_harness_reads_per_ticket_review_assessments(tmp_path, monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "")
+    monkeypatch.setattr(
+        "evaluation.harness.HybridRetriever",
+        lambda documents, model_name: BM25Retriever(documents),
+    )
+    docs = tmp_path / "docs.json"
+    docs.write_text(json.dumps([{"doc_id": "DOC-API-001", "content": "API guidance."}]))
+    tickets = tmp_path / "tickets.json"
+    tickets.write_text(json.dumps([{"ticket_id": "X1", "channel": "chat", "body": "API help"}]))
+    reviews = tmp_path / "reviews.json"
+    reviews.write_text(json.dumps({
+        "rubric": "Score from 1 to 5.",
+        "tickets": [
+            {"ticket_id": "X1", "assessment": {
+                "ticket_id": "X1", "assessor_id": reviewer, "satisfaction_score": 4,
+                "hallucination": False, "citation_checks": [{"citation_id": "DOC-API-001", "supported": True}],
+            }}
+            for reviewer in ("reviewer-1", "reviewer-2")
+        ],
+    }))
+    summary = run_evaluation(
+        tickets, tmp_path / "results.json", docs, tmp_path / "log.db", reviews_path=reviews,
+    )
+    human_review = summary["metrics"]["human_review"]
+    assert human_review["hallucination_rate"]["reviewed_responses"] == 1
+    assert human_review["hallucination_rate"]["assessor_agreement_rate"] == 1.0
+    assert human_review["citation_semantic_accuracy"]["reviewed_citations"] == 1
+
+
+def test_per_ticket_review_rejects_mismatched_ticket_ids():
+    with pytest.raises(ValueError, match="IDs must match"):
+        review_assessments({"tickets": [{"ticket_id": "X1", "assessment": {"ticket_id": "X2"}}]})
+
+
+def test_review_rejects_mixed_flat_and_per_ticket_assessments():
+    with pytest.raises(ValueError, match="cannot mix"):
+        review_assessments({
+            "assessments": [],
+            "tickets": [{"ticket_id": "X1", "assessment": {"ticket_id": "X1"}}],
+        })
+
+
+def test_harness_rejects_unreadable_ticket_input_without_fake_results(tmp_path):
+    missing_input = tmp_path / "missing.json"
+    docs = tmp_path / "docs.json"
+    docs.write_text("[]", encoding="utf-8")
+    output = tmp_path / "results.json"
+
+    try:
+        run_evaluation(missing_input, output, docs, tmp_path / "log.db")
+    except ValueError as exc:
+        assert "ticket input could not be loaded" in str(exc)
+    else:
+        raise AssertionError("an unreadable ticket input must fail explicitly")
+
+    assert not output.exists()
+
+
+def test_harness_rejects_unreadable_documentation_corpus(tmp_path):
+    tickets = tmp_path / "tickets.json"
+    tickets.write_text("[]", encoding="utf-8")
+    output = tmp_path / "results.json"
+
+    try:
+        run_evaluation(tickets, output, tmp_path / "missing-docs.json", tmp_path / "log.db")
+    except ValueError as exc:
+        assert "documentation corpus could not be loaded" in str(exc)
+    else:
+        raise AssertionError("an unreadable documentation corpus must fail explicitly")
+
+    assert not output.exists()
 
 
 def test_answerability_metric_requires_an_expected_document_hit():
@@ -100,6 +210,7 @@ def test_framework_metrics_use_observed_outcomes_and_review_annotations():
             "sources": [{"doc_id": "DOC-A"}],
             "closed": True,
             "escalated": False,
+            "resolved_on_first_contact": True,
             "delivery_confirmed": True,
             "replied_at": "2026-01-01T10:02:00Z",
         },
@@ -113,6 +224,7 @@ def test_framework_metrics_use_observed_outcomes_and_review_annotations():
             "sources": [],
             "closed": False,
             "escalated": True,
+            "resolved_on_first_contact": False,
         },
     ]
     reviews = {
@@ -214,3 +326,133 @@ def test_harness_loads_reviews_and_counts_explicit_hidden_runs(tmp_path, monkeyp
     assert first["metrics"]["human_review"]["hallucination_rate"]["reviewed_responses"] == 1
     assert first["metrics"]["hidden_evaluation_runs"] == 1
     assert second["metrics"]["hidden_evaluation_runs"] == 2
+
+
+@pytest.fixture
+def outcome_run(tmp_path, monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "")
+    monkeypatch.setattr(
+        "evaluation.harness.HybridRetriever",
+        lambda documents, model_name: BM25Retriever(documents),
+    )
+    docs = tmp_path / "docs.json"
+    docs.write_text("[]", encoding="utf-8")
+    tickets = tmp_path / "tickets.json"
+    tickets.write_text(json.dumps([
+        {"ticket_id": name, "channel": "chat", "body": "Hello",
+         "received_at": "2026-01-01T10:00:00Z", "customer_tier": tier}
+        for name, tier in (("A", "standard"), ("B", "enterprise"), ("C", "enterprise"))
+    ]), encoding="utf-8")
+    results = tmp_path / "results.json"
+    summary = run_evaluation(tickets, results, docs, tmp_path / "log.db")
+    metrics = Path(summary["metrics_path"])
+    evidence = {
+        "run_id": summary["metrics"]["run_id"],
+        "results_sha256": hashlib.sha256(results.read_bytes()).hexdigest(),
+        "outcomes": [],
+    }
+    return tickets, results, metrics, evidence
+
+
+def _import_outcomes(tmp_path, outcome_run, evidence):
+    tickets, results, metrics, _ = outcome_run
+    outcomes = tmp_path / "outcomes.json"
+    outcomes.write_text(json.dumps(evidence), encoding="utf-8")
+    return apply_outcomes(tickets, results, metrics, outcomes, tmp_path / "updated.metrics.json")
+
+
+def test_outcome_import_calculates_metrics_without_changing_original_run(tmp_path, outcome_run):
+    tickets, results, metrics_path, evidence = outcome_run
+    original_results = results.read_bytes()
+    original_metrics = metrics_path.read_bytes()
+    evidence["outcomes"] = [
+        {"ticket_id": "A", "closed": True, "escalated": False, "resolved_on_first_contact": True,
+         "delivery_confirmed": True, "replied_at": "2026-01-01T10:02:00Z"},
+        {"ticket_id": "B", "closed": False, "escalated": True, "resolved_on_first_contact": False,
+         "delivery_confirmed": True, "replied_at": "2026-01-01T10:06:00Z"},
+        {"ticket_id": "C", "closed": True, "escalated": False, "resolved_on_first_contact": False,
+         "delivery_confirmed": True, "replied_at": "2026-01-01T10:04:00Z"},
+    ]
+    updated = _import_outcomes(tmp_path, outcome_run, evidence)
+    assert updated["business_outcomes"]["first_contact_resolution"]["value"] == 0.3333
+    assert updated["business_outcomes"]["first_reply_time_minutes"]["mean"] == 4.0
+    assert updated["governance"]["quality_variation_by_customer_tier"]["variation"]["percentage_points"] == 100
+    assert results.read_bytes() == original_results
+    assert metrics_path.read_bytes() == original_metrics
+    assert updated["technical"] == json.loads(original_metrics)["technical"]
+    assert tickets.exists()
+
+
+def test_partial_outcomes_do_not_establish_population_targets(tmp_path, outcome_run):
+    evidence = outcome_run[3]
+    evidence["outcomes"] = [
+        {"ticket_id": "A", "closed": True, "delivery_confirmed": True,
+         "replied_at": "2026-01-01T10:02:00Z"},
+        {"ticket_id": "B", "closed": True, "escalated": False},
+    ]
+    updated = _import_outcomes(tmp_path, outcome_run, evidence)
+    assert updated["business_outcomes"]["first_contact_resolution"]["status"] == "unavailable"
+    assert updated["business_outcomes"]["first_reply_time_minutes"]["status"] == "partial_sample"
+    assert updated["governance"]["quality_variation_by_customer_tier"]["variation"]["status"] == "unavailable"
+    rows = {row["measure"]: row for row in updated["evaluation_framework_results"]}
+    assert rows["Mean time to first reply (minutes)"]["target_status"] == "partial_sample"
+
+
+@pytest.mark.parametrize("entries, error", [
+    ([{"ticket_id": "Z", "closed": True}], "not found"),
+    ([{"ticket_id": "A", "closed": True}, {"ticket_id": "A", "closed": False}], "duplicate"),
+    ([{"ticket_id": "A", "closed": "true"}], "must be a boolean"),
+    ([{"ticket_id": "A", "closed": False, "resolved_on_first_contact": True}], "conflicts"),
+    ([{"ticket_id": "A", "delivery_confirmed": True, "replied_at": "2026-01-01T09:00:00Z"}], "precedes"),
+    ([{"ticket_id": "A", "delivery_confirmed": True, "replied_at": "2026-01-01T10:01:00"}], "timezone"),
+    ([{"ticket_id": "A", "delivery_confirmed": False, "replied_at": "2026-01-01T10:01:00Z"}], "requires"),
+])
+def test_outcome_import_rejects_bad_evidence(tmp_path, outcome_run, entries, error):
+    evidence = outcome_run[3]
+    evidence["outcomes"] = entries
+    with pytest.raises(ValueError, match=error):
+        _import_outcomes(tmp_path, outcome_run, evidence)
+    assert not (tmp_path / "updated.metrics.json").exists()
+
+
+def test_outcome_import_rejects_wrong_run_or_changed_results(tmp_path, outcome_run):
+    evidence = outcome_run[3]
+    evidence["run_id"] = "another-run"
+    with pytest.raises(ValueError, match="run_id"):
+        _import_outcomes(tmp_path, outcome_run, evidence)
+    evidence["run_id"] = json.loads(outcome_run[2].read_text(encoding="utf-8"))["run_id"]
+    outcome_run[1].write_text("[]", encoding="utf-8")
+    with pytest.raises(ValueError, match="hashes"):
+        _import_outcomes(tmp_path, outcome_run, evidence)
+
+
+def test_outcome_import_cli_writes_new_metrics(tmp_path, outcome_run):
+    tickets, results, metrics_path, evidence = outcome_run
+    evidence["outcomes"] = [
+        {"ticket_id": "A", "delivery_confirmed": True, "replied_at": "2026-01-01T10:03:00Z"},
+    ]
+    evidence_path = tmp_path / "outcomes.json"
+    evidence_path.write_text(json.dumps(evidence), encoding="utf-8")
+    output = tmp_path / "updated.metrics.json"
+    subprocess.run(
+        [sys.executable, "-m", "evaluation.outcomes", "--input", str(tickets),
+         "--results", str(results), "--metrics", str(metrics_path),
+         "--outcomes", str(evidence_path), "--output", str(output)],
+        check=True, capture_output=True, text=True,
+    )
+    updated = json.loads(output.read_text(encoding="utf-8"))
+    assert updated["business_outcomes"]["first_reply_time_minutes"]["mean"] == 3
+    assert updated["business_outcomes"]["first_reply_time_minutes"]["status"] == "partial_sample"
+
+
+def test_group_variation_requires_multiple_complete_known_groups():
+    def variation(tickets, results):
+        return build_metrics(tickets, results, [], 0, "test")["governance"]["quality_variation_by_customer_tier"]["variation"]
+
+    outcome = {"closed": True, "escalated": False, "resolved_on_first_contact": True}
+    assert variation([{"customer_tier": "standard"}], [outcome])["status"] == "unavailable"
+    assert variation([{"customer_tier": "standard"}, {}], [outcome, outcome])["status"] == "unavailable"
+    assert variation(
+        [{"customer_tier": "standard"}, {"customer_tier": "enterprise"}],
+        [outcome, {"closed": True, "action": "auto_respond"}],
+    )["status"] == "unavailable"

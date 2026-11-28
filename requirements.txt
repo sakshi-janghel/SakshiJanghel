@@ -7,6 +7,7 @@ requests==2.31.0
 numpy==1.26.4
 prometheus-client==0.18.0
 chromadb==0.4.24
+posthog==3.5.0
 sentence-transformers==3.4.1
 langchain-core==0.2.43
 langgraph==0.2.60

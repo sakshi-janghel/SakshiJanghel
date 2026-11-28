@@ -15,7 +15,7 @@ TICKETS = Counter(
 )
 LATENCY = Histogram(
     "cloudserve_ticket_processing_seconds",
-    "End-to-end support workflow processing time in seconds.",
+    "Support workflow processing time in seconds, measured before decision logging.",
     buckets=(0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10, 15, 30, 60),
 )
 GUARDRAIL = Counter(

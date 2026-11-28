@@ -1,4 +1,5 @@
 import asyncio
+import hashlib
 import json
 from pathlib import Path
 from time import perf_counter
@@ -91,6 +92,9 @@ def test_batch_endpoint_saves_results_and_metrics_and_returns_counts(monkeypatch
     assert metrics["volume"]["auto_response_drafts"] == 1
     assert metrics["volume"]["simulated_auto_sends"] == 1
     assert metrics["run_metadata"]["evaluation_set"] == "ui_batch"
+    assert metrics["run_metadata"]["results_sha256"] == hashlib.sha256(
+        (tmp_path / results_filename).read_bytes()
+    ).hexdigest()
     assert metrics["evaluation_framework_results"]
 
     download = _request("GET", f"/v1/evaluations/{metrics_filename}")
@@ -102,6 +106,35 @@ def test_batch_endpoint_rejects_non_array_tickets():
     response = _request("POST", "/v1/tickets/batch", json={"tickets": {"ticket_id": "T1"}})
 
     assert response.status_code == 422
+
+
+def test_batch_preserves_results_and_explains_unmatched_review_evidence(monkeypatch, tmp_path):
+    class FakeStore:
+        def count_for_run(self, run_id):
+            return 1
+
+    settings = SimpleNamespace(
+        output_dir=tmp_path, docs_path=tmp_path / "docs.json",
+        model_name="test", model_enabled=False,
+    )
+    monkeypatch.setattr(api, "_services", lambda: (settings, object(), FakeStore()))
+    monkeypatch.setattr(api, "process_ticket", lambda *args, **kwargs: {
+        "ticket_id": "A", "action": "escalate", "latency_ms": 1,
+        "response_status": "not_sent", "guardrail_results": {},
+    })
+    response = _request("POST", "/v1/tickets/batch", json={
+        "tickets": [{"ticket_id": "A"}],
+        "dataset_text": "[]",
+        "reference_results_text": "[]",
+        "review_texts": ["{}", "{}"],
+    })
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert "Review evidence was not applied" in payload["metrics"]["review_evidence_message"]
+    assert "illustrative_fcr_scenario" not in payload["metrics"]
+    assert payload["metrics"]["business_outcomes"]["first_contact_resolution"]["value"] is None
+    assert (tmp_path / payload["output_files"]["metrics"]).is_file()
 
 
 def test_escalation_result_contains_original_history_context():
